@@ -121,8 +121,6 @@ function lookFor(style: ArtStyle, coat: Coat): Record<string, unknown> | null {
   switch (style.id) {
     case 'soft':
       return { rimW: 2.2, rim: outlineFor(coat.base), inner: 0.24, innerW: 11 };
-    case 'sketch':
-      return { rimW: 1.6, rim: '#2a2531', line: '#2a2531', tint: '#fffaf1', tintAmt: 0.2 };
     case 'sticker':
       return { rimW: 7, rim: '#ffffff', shadow: 0.35, inner: 0.16, innerW: 11 };
     default:
@@ -296,7 +294,7 @@ export class CatRig {
       el('ellipse', { cx: 0, cy: 0, rx: 15.5, ry: 17.5 }, c);
     }
 
-    // Pencil hatching (Sketch style).
+    // Pencil hatching (unused by the current styles).
     const hatch = el('pattern', { id: `${id}-hatch`, patternUnits: 'userSpaceOnUse', width: 4.5, height: 4.5, patternTransform: 'rotate(38)' }, defs);
     this.hatchLine = el('line', { x1: 0, y1: 0, x2: 0, y2: 4.5, stroke: '#2a2531', 'stroke-width': 1.1, 'stroke-opacity': 0.4 }, hatch);
     // Die-cut border with a soft shadow (Sticker style).

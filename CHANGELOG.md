@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.3] - 2026-12-02
+
+- Removed the Sketch style, which looked like a less saturated Soft. A saved Sketch choice opens as Minimalist.
+
 ## [0.2.1] - 2026-12-02
 
 - Minimalist: petting sends up flat pink hearts; key-name chips and sleeping Zs are styled to match and use your
