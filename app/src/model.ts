@@ -21,6 +21,7 @@ export interface Settings {
   privacy: boolean;
   detectPasswords: boolean;
   greenScreen: boolean;
+  typingSpeed: boolean;
   clickThrough: boolean;
   alwaysOnTop: boolean;
   autostart: boolean;

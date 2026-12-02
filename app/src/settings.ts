@@ -295,6 +295,7 @@ function render() {
       toggleRow(L.daydream, 'daydream'),
       toggleRow(L.eyeFollow, 'eyeFollow'),
       toggleRow(L.keyLabels, 'keyLabels'),
+      toggleRow(L.typingSpeed, 'typingSpeed', L.typingSpeedHelp),
       selectRow(L.legend, 'legend', (['auto', 'us', 'es', 'fr', 'de'] as const).map((k): [string, string] => [k, L.legends[k]])),
       selectRow(L.mouseHand, 'mouseSide', [['right', L.right], ['left', L.left]]),
     ),

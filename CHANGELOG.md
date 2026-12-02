@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.7] - 2026-12-03
+
+- New optional setting, "Show typing speed" (off by default): a small words-per-minute badge above the cat while
+  you type. It counts presses only, never which keys, over the last 10 seconds, and keeps nothing.
+
 ## [0.2.6] - 2026-12-03
 
 - Fixed a freeze on Windows that left the settings window blank and stopped the cat from being dragged: the

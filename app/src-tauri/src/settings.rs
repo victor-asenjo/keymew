@@ -33,6 +33,8 @@ pub struct Settings {
     pub privacy: bool,
     pub detect_passwords: bool,
     pub green_screen: bool,
+    /// Show a live words-per-minute badge by the cat.
+    pub typing_speed: bool,
     pub click_through: bool,
     pub always_on_top: bool,
     pub autostart: bool,
@@ -64,6 +66,7 @@ impl Default for Settings {
             privacy: false,
             detect_passwords: true,
             green_screen: false,
+            typing_speed: false,
             click_through: false,
             always_on_top: true,
             autostart: false,

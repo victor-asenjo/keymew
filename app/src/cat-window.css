@@ -11,3 +11,10 @@ body.green { background: #00b140; }
 #stage [data-hit="body"] { cursor: move; }
 #stage [data-hit="head"] { cursor: pointer; }
 #stage.patting, #stage.patting * { cursor: grabbing; }
+#wpm {
+  position: fixed; left: 50%; top: 6px; transform: translateX(-50%);
+  font: 600 13px/1 'Segoe UI', system-ui, sans-serif; color: #17171b;
+  background: #ffd978; border: 2px solid #17171b; border-radius: 999px; padding: 4px 10px;
+  pointer-events: none; opacity: 0; transition: opacity 0.4s; font-variant-numeric: tabular-nums;
+}
+#wpm.on { opacity: 1; }

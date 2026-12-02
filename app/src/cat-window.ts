@@ -3,6 +3,7 @@ import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { Cat, type Platform } from '@keymew/cat';
+import { WpmMeter, countsAsTyping } from './wpm';
 import { brainOptions, legendOf, resolveCoat, resolveGear, type InputMsg, type Settings } from './model';
 
 const stage = document.getElementById('stage')!;
@@ -46,6 +47,18 @@ async function main() {
   };
   apply(settings);
 
+  // Typing speed badge: press times only, refreshed twice a second, hidden when idle.
+  const meter = new WpmMeter();
+  const badge = document.createElement('div');
+  badge.id = 'wpm';
+  badge.setAttribute('aria-live', 'off');
+  document.body.appendChild(badge);
+  setInterval(() => {
+    const wpm = settings.typingSpeed ? meter.wpm(performance.now()) : null;
+    badge.classList.toggle('on', wpm !== null);
+    if (wpm !== null) badge.textContent = `${wpm} WPM`;
+  }, 500);
+
   // Transient pointer state: only the latest value is kept, never a history.
   let last: { x: number; y: number } | null = null;
   let overCat = false;
@@ -83,6 +96,7 @@ async function main() {
   const handle = (m: InputMsg) => {
     switch (m.t) {
       case 'k':
+        if (m.d && settings.typingSpeed && countsAsTyping(m.c)) meter.press(performance.now());
         if (m.d) cat.keyDown(m.c, m.h);
         else cat.keyUp(m.c, m.h);
         break;
@@ -104,6 +118,7 @@ async function main() {
         break;
       case 'clear':
         cat.clearKeys();
+        meter.clear();
         break;
     }
   };

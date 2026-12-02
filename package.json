@@ -1,7 +1,7 @@
 {
   "name": "keymew-monorepo",
   "private": true,
-  "version": "0.2.6",
+  "version": "0.2.7",
   "description": "Keymew: a free, open-source, private desktop cat that types along with you.",
   "license": "MIT",
   "type": "module",

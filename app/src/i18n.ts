@@ -65,6 +65,8 @@ const en = {
   whatWeRead:
     'Keymew sees which key position went down, which mouse button you pressed and, for the eyes, where the pointer is. It keeps a key only while you hold it. Nothing is saved, logged or sent anywhere.',
   greenScreen: 'Green screen (for streaming)',
+  typingSpeed: 'Show typing speed',
+  typingSpeedHelp: 'A small words-per-minute badge by the cat while you type. Counts presses only, never which keys, and keeps nothing.',
   clickThrough: 'Lock: clicks pass through the cat',
   clickThroughHelp: (k: string) => `Shortcut: ${k}. While locked, use the tray icon or the shortcut to unlock.`,
   system: 'System',
@@ -147,6 +149,8 @@ const es: Dict = {
   whatWeRead:
     'Keymew ve qué posición de tecla se ha pulsado, qué botón del ratón y, para los ojos, dónde está el puntero. Solo recuerda una tecla mientras la mantienes pulsada. Nada se guarda, se registra ni se envía.',
   greenScreen: 'Pantalla verde (para streaming)',
+  typingSpeed: 'Mostrar velocidad de escritura',
+  typingSpeedHelp: 'Una pequeña etiqueta de palabras por minuto junto al gato mientras escribes. Solo cuenta pulsaciones, nunca qué teclas, y no guarda nada.',
   clickThrough: 'Bloquear: los clics atraviesan al gato',
   clickThroughHelp: (k: string) => `Atajo: ${k}. Con el bloqueo puesto, desbloquea con el icono de la bandeja o el atajo.`,
   system: 'Sistema',
