@@ -113,6 +113,23 @@ export function keyAccent(g: Gear): string {
   return mix(g.lit, g.keycap, 0.35);
 }
 
+/**
+ * How the 3D renderer draws each art style: an outer rim (px), inner edge shading for volume, a drop shadow,
+ * a paper tint and the colour of its outline lines. Minimalist is the renderer's own plain look.
+ */
+function lookFor(style: ArtStyle, coat: Coat): Record<string, unknown> | null {
+  switch (style.id) {
+    case 'soft':
+      return { rimW: 2.2, rim: outlineFor(coat.base), inner: 0.24, innerW: 11 };
+    case 'sketch':
+      return { rimW: 1.6, rim: '#2a2531', line: '#2a2531', tint: '#fffaf1', tintAmt: 0.2 };
+    case 'sticker':
+      return { rimW: 7, rim: '#ffffff', shadow: 0.35, inner: 0.16, innerW: 11 };
+    default:
+      return null;
+  }
+}
+
 interface Chip {
   g: SVGGElement;
   rect: SVGRectElement;
@@ -505,6 +522,7 @@ export class CatRig {
     if (this.coat) this.restyle();
     if (this.gear) this.regear();
     this.syncReferenceStyle();
+    this.syncReferenceOptions();
   }
 
   get artStyle(): ArtStyle {
@@ -697,7 +715,9 @@ export class CatRig {
   }
 
   private syncReferenceStyle() {
-    const active = this.referenceStyle && this.style.id === '3d';
+    // Every art style is drawn by the 3D renderer when it is available, each with its own look;
+    // the SVG drawing remains as the fallback (and as the invisible hit and effects layer).
+    const active = this.referenceStyle;
     if (!active) {
       this.referenceRenderer?.destroy();
       this.referenceLayer?.remove();
@@ -779,12 +799,14 @@ export class CatRig {
         }
       : {};
     const coatOptions = this.coat ? referenceCoatOptions(this.coat) : {};
+    const look = this.coat ? lookFor(this.style, this.coat) : null;
     this.referenceRenderer.setOptions({
       ...coatOptions,
       ...gearOptions,
       leftMouse: this.mouseSide === 'left',
       keyLabels: this.labels,
       labelFor: this.labelFor,
+      look,
     });
   }
 

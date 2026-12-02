@@ -58,3 +58,4 @@ Working log for Keymew 0.1. Machine-readable status: `implementation-status.json
 - macOS: compiled in CI only; needs real hardware testing.
 - Linux: CI-tested (Xvfb + strace); needs a physical desktop test, Wayland especially.
 - Multi-monitor: logic in place, only a single-monitor machine was available.
+- 0.2.2: all styles on the 3D renderer as shader looks; Flat removed; website style picker fixed; app-icon.png rebuilt.

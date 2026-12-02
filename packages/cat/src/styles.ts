@@ -1,7 +1,7 @@
 // The reference 3D renderer is the default; the four SVG styles remain available.
 import { mix, type Coat, type Gear } from './coats';
 
-export type ArtStyleId = '3d' | 'soft' | 'flat' | 'sketch' | 'sticker';
+export type ArtStyleId = '3d' | 'soft' | 'sketch' | 'sticker';
 
 export interface ArtStyle {
   id: ArtStyleId;
@@ -40,11 +40,6 @@ export const STYLES: readonly ArtStyle[] = [
     id: 'soft', name: { en: 'Soft', es: 'Suave' },
     outline: 3.2, ink: null, edge: -0.72, shading: true, chinShadow: true, hatch: false, eyes: 'big', sticker: false,
     blush: 1, tone: same,
-  },
-  {
-    id: 'flat', name: { en: 'Flat', es: 'Plano' },
-    outline: 1.4, ink: null, edge: -0.16, shading: false, chinShadow: false, hatch: false, eyes: 'bead', sticker: false,
-    blush: 1.25, tone: same,
   },
   {
     id: 'sketch', name: { en: 'Sketch', es: 'Boceto' },

@@ -1,8 +1,8 @@
 # Minimalist renderer assets
 
-`vendor/cat.js` is Keymew's Three.js renderer for the Minimalist style (the default), and `vendor/three.min.js` is
+`vendor/cat.js` is Keymew's Three.js renderer for every art style (Minimalist is the default; Soft, Sketch and Sticker are shader looks), and `vendor/three.min.js` is
 the Three.js build it runs on. Host pages load `three.min.js` before `cat.js`; the cat package drives the renderer
-through `window.createCat` (see `src/local-reference.ts`) and keeps the SVG rig for the other styles and as an
+through `window.createCat` (see `src/local-reference.ts`) and keeps the SVG rig as a fallback and an
 invisible hit layer.
 
 `cat.js` keeps the string table from its original build at the top; everything after it is readable source and is

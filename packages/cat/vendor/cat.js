@@ -54,11 +54,46 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
           px: { value: new THREE["Vector2"]() },
           rim: { value: new THREE.Color("#f1eee2") },
           on: { value: 0x1 },
+          // Keymew looks (art styles): rim width in device pixels, inner edge shading, drop shadow, paper tint.
+          rimW: { value: 0x1 },
+          inner: { value: 0x0 },
+          innerW: { value: 0x8 },
+          shadow: { value: 0x0 },
+          tint: { value: new THREE.Color("#fffaf1") },
+          tintAmt: { value: 0x0 },
         },
         vertexShader:
           "varying\x20vec2\x20v;\x20void\x20main()\x20{\x20v\x20=\x20uv;\x20gl_Position\x20=\x20vec4(position.xy,\x200.0,\x201.0);\x20}",
-        fragmentShader:
-          "uniform sampler2D map; uniform vec2 px; uniform vec3 rim; uniform float on; varying vec2 v; void main() { vec4 c = texture2D(map, v); float a = 0.0; for (int i = 0; i < 8; i++) { float k = float(i) * 0.7853982; a = max(a, texture2D(map, v + vec2(cos(k), sin(k)) * px).a); } a *= on; gl_FragColor = vec4(c.rgb + rim * a * (1.0 - c.a), c.a + a * (1.0 - c.a)); }",
+        fragmentShader: [
+          "uniform sampler2D map; uniform vec2 px; uniform vec3 rim; uniform float on;",
+          "uniform float rimW; uniform float inner; uniform float innerW; uniform float shadow;",
+          "uniform vec3 tint; uniform float tintAmt; varying vec2 v;",
+          "void main() {",
+          "  vec4 c = texture2D(map, v);",
+          "  float a = 0.0;",
+          "  for (int r = 1; r <= 3; r++) {",
+          "    float rr = rimW * float(r) / 3.0;",
+          "    for (int i = 0; i < 12; i++) { float k = float(i) * 0.5235988; a = max(a, texture2D(map, v + vec2(cos(k), sin(k)) * px * rr).a); }",
+          "  }",
+          "  a *= on;",
+          "  float e = 0.0;",
+          "  if (inner > 0.0) {",
+          "    for (int i = 0; i < 12; i++) { float k = float(i) * 0.5235988; e += 1.0 - texture2D(map, v + vec2(cos(k), sin(k)) * px * innerW).a; }",
+          "    e /= 12.0;",
+          "  }",
+          "  vec3 col = c.rgb * (1.0 - inner * e);",
+          "  col = mix(col, tint * c.a, tintAmt);",
+          "  vec4 o = vec4(col, c.a);",
+          "  o = vec4(o.rgb + rim * a * (1.0 - o.a), o.a + a * (1.0 - o.a));",
+          "  if (shadow > 0.0) {",
+          "    float s = 0.0; vec2 o0 = v + vec2(px.x * 1.5, px.y * (rimW * 0.5 + 3.0));",
+          "    for (int i = 0; i < 12; i++) { float k = float(i) * 0.5235988; s += texture2D(map, o0 + vec2(cos(k), sin(k)) * px * 3.0).a; }",
+          "    s = s / 12.0 * shadow;",
+          "    o = vec4(o.rgb, o.a + s * (1.0 - o.a));",
+          "  }",
+          "  gl_FragColor = o;",
+          "}",
+        ].join(String.fromCharCode(10)),
         depthTest: ![],
         depthWrite: ![],
         blending: THREE.NoBlending,
@@ -68,18 +103,36 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
       _0x148c31 = new THREE.OrthographicCamera(-0x1, 0x1, 0x1, -0x1, 0x0, 0x1);
     _0xb464f3.add(new THREE.Mesh(new THREE.PlaneGeometry(0x2, 0x2), _0x4d4c9a));
     let _0xb3b3da = 0x1;
+    // Keymew: the art-style look, null for the plain Minimalist rendering.
+    let kmLook = null;
     const _0x4bee32 = () => {
         const _0xddf1d2 = _0x59e468;
-        if (!_0x414c19) {
+        if (!_0x414c19 && !kmLook) {
           _0x2601a3.render(_0x593b4f, _0x1ff9d2);
           return;
         }
         const _0x3df35e = _0x2601a3.domElement.width,
           _0x2bb2e8 = _0x2601a3.domElement.height;
         if (_0x5199d0.width !== _0x3df35e || _0x5199d0.height !== _0x2bb2e8) _0x5199d0.setSize(_0x3df35e, _0x2bb2e8);
-        const _0x26cfd2 = _0xb3b3da * _0x2601a3.getPixelRatio();
-        ((_0x4d4c9a["uniforms"]["on"]["value"] = _0x414c19 ? 0x1 : 0x0),
-          _0x4d4c9a.uniforms["px"]["value"].set(_0x26cfd2 / _0x3df35e, _0x26cfd2 / _0x2bb2e8),
+        const _0x26cfd2 = _0x2601a3.getPixelRatio(),
+          U = _0x4d4c9a.uniforms;
+        if (kmLook) {
+          U.on.value = kmLook.rimW > 0 ? 1 : 0;
+          U.rimW.value = kmLook.rimW;
+          U.rim.value.set(kmLook.rim || "#ffffff");
+          U.inner.value = kmLook.inner || 0;
+          U.innerW.value = (kmLook.innerW || 8) * _0x26cfd2 / 2;
+          U.shadow.value = kmLook.shadow || 0;
+          U.tintAmt.value = kmLook.tintAmt || 0;
+          if (kmLook.tint) U.tint.value.set(kmLook.tint);
+        } else {
+          U.on.value = 1;
+          U.rimW.value = _0xb3b3da;
+          U.inner.value = 0;
+          U.shadow.value = 0;
+          U.tintAmt.value = 0;
+        }
+        ((U.px.value.set(_0x26cfd2 / _0x3df35e, _0x26cfd2 / _0x2bb2e8)),
           _0x2601a3["setRenderTarget"](_0x5199d0),
           _0x2601a3.render(_0x593b4f, _0x1ff9d2),
           _0x2601a3.setRenderTarget(null),
@@ -2619,6 +2672,9 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
         if ("sleepMinutes" in _0x2969e2 && !_0x4212c5.get("sleep"))
           _0x55a476 = _0x1fb722(+_0x2969e2["sleepMinutes"] || 0x5, 0x1, 0x78) * 0xea60;
         if ("outline" in _0x2969e2) _0x414c19 = _0x2969e2.outline === !![];
+        // Keymew: art-style look (rim, inner shading, shadow, tint) and the outline (line) colour.
+        if ("look" in _0x2969e2) kmLook = _0x2969e2.look || null;
+        if (kmLook && kmLook.line) _0x2f49f8.line.color.set(kmLook.line);
         if ("holdKeys" in _0x2969e2) _0x596272 = _0x2969e2.holdKeys !== ![];
         if ("mouseRange" in _0x2969e2) _0x540ec6 = _0x1fb722(+_0x2969e2.mouseRange || 0x1, 0.5, 2.5);
         "keyLabels" in _0x2969e2 &&

@@ -11,7 +11,7 @@ import { HEAD } from './geometry';
 export interface CatOptions extends Partial<Omit<BrainOptions, 'random'>> {
   coat?: Coat;
   gear?: Gear;
-  /** Art style: '3d' (default), 'soft', 'flat', 'sketch' or 'sticker'. */
+  /** Art style: '3d' (default), 'soft', 'sketch' or 'sticker'. */
   style?: ArtStyleId;
   /** Show floating key-name chips. */
   labels?: boolean;
