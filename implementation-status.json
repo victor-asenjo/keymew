@@ -1,6 +1,6 @@
 {
   "project": "keymew",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "updated": "2026-12-02",
   "legend": {
     "done": "implemented and verified",
@@ -37,24 +37,44 @@
     "website-live-demo": "done"
   },
   "platforms": {
-    "windows-x64": { "build": "done", "global-input": "done", "tested-on": "Windows 11 (debug build)" },
-    "macos-universal": { "build": "ci", "global-input": "awaiting-hardware" },
-    "linux-x64": { "build": "ci", "global-input": "x11 tested on Xvfb in CI; wayland via evdev opt-in" },
-    "linux-arm64": { "build": "ci", "global-input": "awaiting-hardware" }
+    "windows-x64": {
+      "build": "done",
+      "global-input": "done",
+      "tested-on": "Windows 11 (debug build)"
+    },
+    "macos-universal": {
+      "build": "ci",
+      "global-input": "awaiting-hardware"
+    },
+    "linux-x64": {
+      "build": "ci",
+      "global-input": "x11 tested on Xvfb in CI; wayland via evdev opt-in"
+    },
+    "linux-arm64": {
+      "build": "ci",
+      "global-input": "awaiting-hardware"
+    }
   },
   "tests": {
-    "vitest": 35,
-    "cargo": 21,
+    "vitest": 36,
+    "cargo": 22,
     "cargo-ignored-x11": 1,
     "privacy-check": "pass",
     "network-audit-windows": "0 tcp, 0 udp",
-    "network-audit-linux": "ci"
+    "network-audit-linux": "pass (strace, AF_UNIX only)"
   },
   "distribution": {
     "repository": "done (github.com/victor-asenjo/keymew)",
-    "release-v0.1.0": "todo",
+    "release-v0.1.0": "done (10 assets, links verified)",
     "website": "done (victor-asenjo.github.io/keymew)",
-    "portfolio-elpages": "todo",
-    "portfolio-personal": "todo"
+    "portfolio-elpages": "done (elpages.web.app #desktop)",
+    "portfolio-personal": "done (victor-asenjo.github.io #desktop)",
+    "release-v0.1.1": "building"
+  },
+  "resources-windows": {
+    "idle-cpu-one-core": "4.4%",
+    "mouse-moving-cpu-one-core": "25.7%",
+    "app-process-private-mb": 5.8,
+    "tree-private-mb": "160-170"
   }
 }

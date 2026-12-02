@@ -31,10 +31,24 @@ Working log for Keymew 0.1. Machine-readable status: `implementation-status.json
 - Event-driven idle: 33 % → 4.7 % of one core at true idle on Windows.
 - CI: the Linux network audit hung (leftover processes held the step's pipe); fixed, with job timeouts.
 
+### Distribution (2026-12-02 evening)
+- v0.1.0 released by CI: Windows NSIS installer (1.8 MB) + portable exe (6.7 MB), macOS universal DMG (5.1 MB),
+  Linux AppImage/deb/rpm for x86-64 and ARM64, SHA256SUMS.txt. All ten stable download links return 200; the
+  portable exe was downloaded, checksum-verified and live-tested (0 TCP/UDP).
+- 0.1.1: draw only on change, adaptive pointer rate (60 Hz near the cat, 10 Hz far), pointer-only motion at 24 fps.
+  Windows 11: mouse moving far away 60.9 % -> 25.7 % of one core; true idle 4.4 % (0.55 % of all cores).
+- Linux CI network audit passes (strace: only AF_UNIX sockets); X11 input test passes on Xvfb.
+- Website live at https://victor-asenjo.github.io/keymew/ (EN/ES, demo with styles, guide with real settings shots).
+- elPagès hub: "Desktop apps" section with Keymew, deployed. Incident: my first deploy came from a local clone five
+  commits behind GitHub and briefly removed the Search Console tag, the farm and Vela; I redeployed GitHub's state
+  within minutes, rebased, and deployed the merged result (all four present, verified live).
+- Portfolio: new Desktop section with Keymew, deployed through its own workflow (dispatched: GitHub was not starting
+  workflows on push events that evening; no force-push used).
+
 ### Next
-- Create the public repository, push, enable Pages, tag v0.1.0, verify release assets and the live site.
-- Windows installer screenshots for the install guide.
-- Portfolios: elPagès hub (`elpages-hub`, Firebase) and personal portfolio (`victor-asenjo.github.io`).
+- Test macOS (Input Monitoring flow, Secure Event Input) and a physical Linux desktop (X11 and Wayland) on real hardware.
+- Windows installer and SmartScreen screenshots for the guide (needs a clean machine or VM).
+- Optional: AT-SPI password detection on Linux; free code signing (SignPath Foundation) if accepted.
 
 ### Open / limits
 - macOS: compiled in CI only; needs real hardware testing.
