@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.4] - 2026-12-02
+
+- Coat portraits (the website coat cards, the app coat and style pickers) are drawn as the Minimalist face, with
+  each coat's pattern. Removed the unused old assets/mark.png and assets/mark.svg.
+- Website: body text uses Figtree (self-hosted, OFL) next to the Fredoka headings.
+
 ## [0.2.3] - 2026-12-02
 
 - Removed the Sketch style, which looked like a less saturated Soft. A saved Sketch choice opens as Minimalist.

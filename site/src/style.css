@@ -5,6 +5,13 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Figtree';
+  src: url('./fonts/figtree.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
 :root {
   /* One sunny desk: butter-yellow ground, ink figures, keycap white and one orange for the pressed key.
      Layout: a split opener (words left, the live cat right), then plain left-aligned rows. */
@@ -16,7 +23,7 @@
   --press: #ef7d2d;
   --rule: rgba(23, 23, 27, 0.16);
   --display: 'Fredoka', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif;
-  --body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --radius: 16px;
   color-scheme: light;
 }
