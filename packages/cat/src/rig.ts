@@ -86,8 +86,9 @@ function earInner(sx: number): string {
   return `M ${P(-74, -30)} C ${P(-77, -55)} ${P(-73, -78)} ${P(-66, -87)} Q ${P(-62, -90)} ${P(-58, -86)} C ${P(-50, -77)} ${P(-42, -67)} ${P(-33, -57)} Z`;
 }
 
+// A pear like the 3D cat's: narrow at the neck, round haunches, a soft flat seat.
 const BODY_PATH =
-  'M 166 164 C 136 184 108 236 116 270 C 120 280 280 280 284 270 C 292 236 264 184 234 164 C 218 154 182 154 166 164 Z';
+  'M 200 150 C 226 150 244 162 254 182 C 268 208 282 230 282 250 C 282 270 264 279 240 279 L 160 279 C 136 279 118 270 118 250 C 118 230 132 208 146 182 C 156 162 174 150 200 150 Z';
 const CHEST_PATH = 'M 200 176 C 224 180 240 214 238 276 L 162 276 C 160 214 176 180 200 176 Z';
 const MUZZLE_PATH =
   'M 0 -18 C 8 -9 13 3 19 13 C 34 15 53 26 55 42 C 57 60 30 72 0 72 C -30 72 -57 60 -55 42 C -53 26 -34 15 -19 13 C -13 3 -8 -9 0 -18 Z';
@@ -100,11 +101,17 @@ const HEART = 'M 0 4 C -6 -1 -9 -4 -9 -8 C -9 -11 -6.5 -13 -4 -13 C -2 -13 -0.6 
 const ZPATH = 'M -5 -6 L 5 -6 L -5 6 L 5 6';
 const FISH = 'M -9 0 C -5 -6 4 -6 7 0 C 4 6 -5 6 -9 0 Z M 7 0 L 12 -4.5 L 12 4.5 Z';
 
-const MOD_KEYS = new Set([
-  'Tab', 'CapsLock', 'ShiftLeft', 'ShiftRight', 'ControlLeft', 'ControlRight', 'MetaLeft', 'AltLeft',
-  'AltRight', 'ContextMenu', 'Backspace', 'Enter', 'Delete', 'PageUp', 'PageDown', 'End', 'Backquote',
-  'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
-]);
+/** Key colours as on the 3D keyboard: two accent keys, wide keys and Alt/Meta/Ctrl in the modifier colour. */
+function keyFace(code: string, g: Gear): string {
+  if (code === 'Enter' || code === 'Backquote') return keyAccent(g);
+  const def = KEYS.find((k) => k.code === code);
+  if (((def?.w ?? 1) > 1 && code !== 'Space') || /^(Alt|Meta|Control)/.test(code)) return g.mod;
+  return g.keycap;
+}
+
+export function keyAccent(g: Gear): string {
+  return mix(g.lit, g.keycap, 0.35);
+}
 
 interface Chip {
   g: SVGGElement;
@@ -216,6 +223,8 @@ export class CatRig {
   private hearts: Heart[] = [];
   private fx: SVGGElement;
   private irisStops: SVGStopElement[][] = [];
+  private bubbleParts: SVGElement[] = [];
+  private fish!: SVGPathElement;
   private host: HTMLElement;
   private referenceStyle: boolean;
   private referenceLayer: HTMLDivElement | null = null;
@@ -316,7 +325,7 @@ export class CatRig {
     el('ellipse', { cx: 172, cy: 200, rx: 40, ry: 34, fill: `url(#${id}-hl)`, opacity: 0.55, class: 'km-shade' }, bodyClipped);
     el('ellipse', { cx: CX, cy: 228, rx: 96, ry: 72, fill: `url(#${id}-rim)`, class: 'km-shade' }, bodyClipped);
     el('ellipse', { cx: 266, cy: 240, rx: 44, ry: 66, fill: `url(#${id}-hatch)`, class: 'km-hatch' }, bodyClipped);
-    el('ellipse', { cx: CX, cy: 196, rx: 70, ry: 16, fill: `url(#${id}-shadow)`, class: 'km-chin' }, bodyClipped);
+    el('ellipse', { cx: CX, cy: 166, rx: 44, ry: 11, fill: `url(#${id}-shadow)`, class: 'km-chin', opacity: 0.6 }, bodyClipped);
     el('path', { d: BODY_PATH, fill: 'none', 'stroke-width': 3.2, class: 'km-outline' }, this.bodyG);
     // Hind feet beside the body.
     this.feet = (['L', 'R'] as const).map((h) =>
@@ -327,22 +336,24 @@ export class CatRig {
     const kb = el('g', { 'data-hit': 'body' }, scene);
     const kbShadow = keyboardPoint(CX, KB_CASE.y + KB_CASE.h + 1.5);
     el('ellipse', { cx: kbShadow.x, cy: kbShadow.y, rx: KB_CASE.w * 0.5, ry: 7, fill: `url(#${id}-shadow)` }, kb);
-    this.kbLip = el('path', { d: keyboardCasePath(KB_CASE.lip), 'stroke-linejoin': 'round' }, kb);
-    this.kbCase = el('path', { d: keyboardCasePath(), 'stroke-linejoin': 'round' }, kb);
-    el('path', { d: keyboardCasePath(), fill: `url(#${id}-kb)` }, kb);
+    // Flat like the 3D keyboard: a thin slab with rounded corners and a darker edge below.
+    this.kbLip = el('path', { d: keyboardCasePath(KB_CASE.lip), 'stroke-linejoin': 'round', 'stroke-width': 4 }, kb);
+    this.kbCase = el('path', { d: keyboardCasePath(), 'stroke-linejoin': 'round', 'stroke-width': 4 }, kb);
     const keyRows = Array.from({ length: KB.rows }, (_, row) =>
       el('g', { transform: keyboardRowTransform(row) }, kb),
     );
     for (const k of KEYS) {
       // Turned 180°: the cat faces the viewer (see drawnX in keys.ts).
-      const x = KB.x0 + drawnX(k) * KB.unit + 0.9;
-      const y = KB.y0 + drawnRow(k) * KB.rowH + 0.8;
-      const w = k.w * KB.unit - 1.8;
-      const h = KB.rowH - 2.6;
+      const x = KB.x0 + drawnX(k) * KB.unit + 0.6;
+      const y = KB.y0 + drawnRow(k) * KB.rowH + 0.6;
+      const w = k.w * KB.unit - 1.2;
+      const h = KB.rowH - 1.9;
       const g = el('g', {}, keyRows[drawnRow(k)]);
-      const skirt = el('rect', { x, y: y + 1.2, width: w, height: h, rx: 1.6 }, g);
-      const face = el('rect', { x, y, width: w, height: h, rx: 1.6 }, g);
-      const glow = el('rect', { x, y, width: w, height: h, rx: 1.6, opacity: 0 }, g);
+      const skirt = el('rect', { x, y: y + 0.8, width: w, height: h, rx: 1.4 }, g);
+      const face = el('rect', { x, y, width: w, height: h, rx: 1.4 }, g);
+      const glow = el('rect', { x, y, width: w, height: h, rx: 1.4, opacity: 0 }, g);
+      // A small legend dot, as on the 3D keycaps.
+      el('circle', { cx: x + w / 2, cy: y + h / 2, r: 0.55, fill: '#4a473e', 'fill-opacity': 0.4 }, g);
       if (k.code === 'KeyF' || k.code === 'KeyJ') {
         el('rect', { x: x + w / 2 - 2.2, y: y + 0.7, width: 3.6, height: 0.9, rx: 0.5, fill: '#000', 'fill-opacity': 0.25 }, g);
       }
@@ -371,7 +382,7 @@ export class CatRig {
     // --- arms + paws ----------------------------------------------------------
     const armsG = el('g', { 'data-hit': 'body' }, scene);
     const mkArm = (): ArmParts => {
-      const edge = { fill: 'none', 'stroke-linecap': 'round', pathLength: 100, 'stroke-dasharray': '0 38 62' };
+      const edge = { fill: 'none', 'stroke-linecap': 'round', pathLength: 100, 'stroke-dasharray': '0 24 76' };
       return {
         // A tapered leg: filled shape, wide where it leaves the body, narrow at the paw.
         fill: el('path', {}, armsG),
@@ -458,10 +469,12 @@ export class CatRig {
     }
     this.thought = el('g', { opacity: 0 }, this.fx);
     const bub = { fill: '#ffffff', stroke: '#2a2440', 'stroke-width': 2 };
-    el('circle', { cx: 0, cy: 0, r: 3, ...bub }, this.thought);
-    el('circle', { cx: -9, cy: -10, r: 5, ...bub }, this.thought);
-    el('rect', { x: -48, y: -50, width: 50, height: 32, rx: 16, ...bub }, this.thought);
-    el('path', { d: FISH, transform: 'translate(-23 -34) scale(1.25)', fill: '#7cb9f3', stroke: '#2a2440', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, this.thought);
+    this.bubbleParts = [
+      el('circle', { cx: 0, cy: 0, r: 3, ...bub }, this.thought),
+      el('circle', { cx: -9, cy: -10, r: 5, ...bub }, this.thought),
+      el('rect', { x: -48, y: -50, width: 50, height: 32, rx: 16, ...bub }, this.thought),
+    ];
+    this.fish = el('path', { d: FISH, transform: 'translate(-23 -34) scale(1.25)', fill: '#7cb9f3', stroke: '#2a2440', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }, this.thought);
     el('circle', { cx: -28.5, cy: -35, r: 1.3, fill: '#2a2440' }, this.thought);
     for (let i = 0; i < 4; i++) {
       this.hearts.push({ path: el('path', { d: HEART, fill: '#ff6f8b', stroke: '#2a2440', 'stroke-width': 1.6, opacity: 0 }, this.fx), x: 0, at: 0, live: false });
@@ -510,7 +523,7 @@ export class CatRig {
     this.svg.querySelectorAll<SVGElement>('.km-outline').forEach((e) => attr(e, 'stroke-width', f(ow)));
     for (const e of [this.headFill, this.bodyFill, this.earLOuter, this.earROuter]) attr(e, 'stroke-width', f(ow));
     attr(this.tailOutline, 'stroke-width', f(11 + 1.4 * ow));
-    for (const h of ['L', 'R'] as const) attr(this.arms[h].pawOutline, 'stroke-width', f(1.3 * ow));
+    for (const h of ['L', 'R'] as const) attr(this.arms[h].pawOutline, 'stroke-width', f(0.9 * ow));
     for (const e of this.feet) attr(e, 'stroke-width', f(ow * 0.7));
     attr(this.scene, 'filter', st.sticker ? `url(#${this.id}-sticker)` : 'none');
     const dark = luminance(c.base) < 0.06;
@@ -566,8 +579,8 @@ export class CatRig {
     const armBase = c.pattern === 'calico' ? c.base : c.base;
     for (const h of ['L', 'R'] as const) {
       const a = this.arms[h];
-      set(a.outline, { stroke: ol, 'stroke-width': f(Math.max(1.2, ow * 0.55)) });
-      set(a.outline2, { stroke: ol, 'stroke-width': f(Math.max(1.2, ow * 0.55)) });
+      set(a.outline, { stroke: ol, 'stroke-width': f(Math.max(1, ow * 0.42)) });
+      set(a.outline2, { stroke: ol, 'stroke-width': f(Math.max(1, ow * 0.42)) });
       set(a.pawOutline, { fill: ol, stroke: ol });
       set(a.fill, { fill: armBase });
       const sockColor = this.sockColor();
@@ -595,12 +608,12 @@ export class CatRig {
 
   private regear() {
     const g = toneGear(this.gear, this.style);
-    set(this.kbCase, { fill: g.case });
-    set(this.kbLip, { fill: shade(g.case, -0.35) });
+    set(this.kbCase, { fill: g.case, stroke: g.case });
+    set(this.kbLip, { fill: shade(g.case, -0.35), stroke: shade(g.case, -0.35) });
     for (const [code, k] of this.keyEls) {
-      const face = MOD_KEYS.has(code) ? g.mod : g.keycap;
+      const face = keyFace(code, g);
       set(k.face, { fill: face });
-      set(k.skirt, { fill: shade(face, -0.28) });
+      set(k.skirt, { fill: shade(face, -0.14) });
       set(k.glow, { fill: g.lit });
     }
     set(this.mat, { fill: g.mat, opacity: g.showMat ? 1 : 0 });
@@ -622,6 +635,14 @@ export class CatRig {
 
   setLabels(on: boolean) {
     this.labels = on;
+    this.syncReferenceOptions();
+  }
+
+  private labelFor: ((code: string) => string) | null = null;
+
+  /** Key names for the 3D renderer's chips (keyboard language and platform). */
+  setLabelFor(fn: (code: string) => string) {
+    this.labelFor = fn;
     this.syncReferenceOptions();
   }
 
@@ -682,7 +703,7 @@ export class CatRig {
       this.referenceLayer?.remove();
       this.referenceRenderer = null;
       this.referenceLayer = null;
-      this.svg.style.opacity = '1';
+      this.showOnlyEffects(false);
       return;
     }
 
@@ -721,9 +742,25 @@ export class CatRig {
     canvas.style.pointerEvents = 'none';
     this.referenceLayer = layer;
     this.referenceRenderer = renderer;
-    this.svg.style.opacity = '0';
+    this.showOnlyEffects(true);
     this.syncReferenceOptions();
     renderer.setInput(new Set(this.referenceKeys), new Set(this.referenceButtons));
+  }
+
+  /**
+   * Under the 3D renderer the SVG stays as an invisible hit layer; only its hearts and daydream bubble show,
+   * drawn flat to match. The renderer draws its own key chips and sleep Zs.
+   */
+  private showOnlyEffects(on: boolean) {
+    this.svg.style.opacity = '1';
+    for (const child of Array.from(this.scene.children) as SVGElement[]) {
+      if (child !== this.fx) child.style.opacity = on ? '0' : '';
+    }
+    for (const g of [...this.zzz, ...this.chips.map((c) => c.g)]) g.style.display = on ? 'none' : '';
+    for (const h of this.hearts) set(h.path, on ? { fill: '#f0859a', 'stroke-width': 0 } : { fill: '#ff6f8b', 'stroke-width': 1.6 });
+    for (const b of this.bubbleParts) set(b, on ? { stroke: '#2b2620', 'stroke-opacity': 0.14, 'stroke-width': 1.5 } : { stroke: '#2a2440', 'stroke-opacity': 1, 'stroke-width': 2 });
+    set(this.fish, on ? { fill: '#8fbde8', 'stroke-width': 0 } : { fill: '#7cb9f3', 'stroke-width': 1.4 });
+    attr(this.scene, 'filter', !on && this.style.sticker ? `url(#${this.id}-sticker)` : 'none');
   }
 
   private syncReferenceOptions() {
@@ -731,7 +768,11 @@ export class CatRig {
     const gearOptions = this.gear
       ? {
           boardColor: this.gear.case,
-          keyColor: this.gear.keycap,
+          // keyColor is the renderer's pressed-key glow; the caps take the gear's three key colours.
+          keyColor: this.gear.lit,
+          capColor: this.gear.keycap,
+          modColor: this.gear.mod,
+          accentColor: keyAccent(this.gear),
           // The renderer's mouseColor lights the pressed button; the body takes the gear's mouse colour.
           mouseColor: this.gear.lit,
           mouseBodyColor: this.gear.mouse,
@@ -743,6 +784,7 @@ export class CatRig {
       ...gearOptions,
       leftMouse: this.mouseSide === 'left',
       keyLabels: this.labels,
+      labelFor: this.labelFor,
     });
   }
 
@@ -945,10 +987,13 @@ export class CatRig {
     const tailSide = screen === 'right' ? -1 : 1;
 
     // Body breathing and daydream stretch, scaled from the base of the body.
+    // Typing sways the upper body towards the busy paws (a shear about the seat), like the 3D cat.
+    const lean = p.body.lean;
+    const LEAN_K = Math.tan((10 * Math.PI) / 180);
     const bScaleY = 1 + 0.012 * p.body.breath + 0.035 * p.body.stretch - 0.05 * p.tail.rest;
     const bodyDy = p.body.dy;
     set(this.bodyG, {
-      transform: `translate(${f(p.body.purr * 0.4)} ${f(bodyDy)}) translate(200 241) scale(0.62 ${fs(bScaleY * 0.82)}) translate(-200 -276)`,
+      transform: `translate(${f(p.body.purr * 0.4)} ${f(bodyDy)}) translate(200 241) skewX(${f(-lean * 10)}) scale(0.62 ${fs(bScaleY * 0.82 * (1 - 0.03 * p.body.fwd))}) translate(-200 -276)`,
     });
     const shoulderLift = (bScaleY - 1) * 60;
 
@@ -1002,7 +1047,10 @@ export class CatRig {
     for (const h of ['L', 'R'] as const) {
       const a = this.arms[h];
       const paw = p.paws[h];
-      const S = { x: SHOULDER[h].x, y: SHOULDER[h].y + bodyDy - shoulderLift };
+      const S = {
+        x: SHOULDER[h].x + lean * LEAN_K * (241 - SHOULDER[h].y),
+        y: SHOULDER[h].y + bodyDy - shoulderLift + p.body.fwd * 2,
+      };
       const P = { x: paw.x, y: paw.y - paw.lift * 4 + paw.press * 1 };
       const vx = P.x - S.x;
       const vy = P.y - S.y;
@@ -1041,9 +1089,9 @@ export class CatRig {
     }
 
     // Head.
-    const hx = HEAD.x + p.head.dx;
-    const hy = HEAD.y + p.head.dy + bodyDy - shoulderLift * 0.9;
-    set(this.headG, { transform: `translate(${f(hx)} ${f(hy)}) rotate(${f(p.head.rot)} 0 ${f(46 * HEAD_SCALE)})` });
+    const hx = HEAD.x + p.head.dx + lean * LEAN_K * (241 - HEAD.y) * 0.9;
+    const hy = HEAD.y + p.head.dy + bodyDy - shoulderLift * 0.9 + p.body.fwd * 4;
+    set(this.headG, { transform: `translate(${f(hx)} ${f(hy)}) rotate(${f(p.head.rot + lean * 7)} 0 ${f(46 * HEAD_SCALE)}) scale(${fs(1 + 0.04 * p.body.fwd)})` });
     const faceT = `translate(${f(p.look.x * 6.5)} ${f(p.look.y * 4)})`; // head-local units
     attr(this.faceG, 'transform', faceT);
     attr(this.faceFeat, 'transform', faceT);

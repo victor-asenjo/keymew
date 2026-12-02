@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.1] - 2026-12-02
+
+- Minimalist: petting sends up flat pink hearts; key-name chips and sleeping Zs are styled to match and use your
+  keyboard language; the daydream bubble shows too. Keyboard themes now recolour its keycaps, modifiers and accent
+  keys, and a pressed key glows in the theme's colour.
+- Soft, Flat, Sketch and Sticker: a rounder pear-shaped body, long front legs like the Minimalist cat's, and the
+  body leans towards the typing paw (it stays upright while using the mouse).
+- Their keyboard looks like the Minimalist one: flat keycaps with legend dots, accent keys, rounded case.
+
 ## [0.2.0] - 2026-12-02
 
 - New default style, Minimalist: a soft 3D cat drawn with Three.js. Petting works on it (it squints and leans into

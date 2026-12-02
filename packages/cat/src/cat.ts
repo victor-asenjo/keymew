@@ -73,6 +73,7 @@ export class Cat {
     this.privacy = o.privacy ?? false;
     this.brain.setPrivacy(this.privacy, now);
     this.rig.setLabels(this.labels && !this.privacy);
+    this.rig.setLabelFor((code) => legendFor(code, this.legend, this.platform));
     this.onBodyPointerDown = o.onBodyPointerDown;
     this.onState = o.onState;
     this.rig.svg.addEventListener('pointerdown', this.onPointerDown);

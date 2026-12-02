@@ -3,6 +3,7 @@
 function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','OrthographicCamera','set','className','custom','neckW','material','btnResetShape','size','shoulderW','pupil','pupilRight','transparent','dispose','脖子下方宽度','render','btnL','Digit9','reject','legGap','wall','setSize','leg','input','Digit1','intersectObject','#e2d6c0','addColorStop','slice','line','footSize','stare','calico','rim','earSize','rotation','bodyW','fillRect','rotateX','aria-pressed','tabby','WebGLRenderTarget','Minus','ShiftLeft','pupilLeft','leftMouse','lookR','蓝灰猫','KeyS','forEach','oninput','target','CapsLock','startsWith','setAttribute','mouseColor','gazeY','#8b8f86','matrix','耳朵大小','nextAct','Digit8','ParametricGeometry','深色桌面','SplineCurve','needsUpdate','blinkUntil','#fbfbf3','length','#faf0dc','2LMwoWj','nod','#c8692c','pos','pounced','last','#24201d','#4a473e','BufferAttribute','AltLeft','#e9ebb6','low','836038ooqcPP','rate','keys','lerpVectors','#d8667c','黑猫·蓝眼','#e2b93b','<span\x20class=\x22sw\x22\x20style=\x22background:','stripe',',0)','wheelAt','test','#c79a2e','KeyH','getTangent','灰白猫','setScalar','eyeRight','mask','landed','children','clientY','clone','add','sliders','#d9a79a','#f4f0e4','from','get','thumpSide','keyColor','pointerType','头的高度','lick','ControlRight','Digit7','spin','Digit4','Vector2','Tab','#e9973f','#d6dadd','copy','moveTo','腿的粗细','eyeLeft','opacity','#c59aa0','matrixWorld','ShaderMaterial','setFromCamera','PlaneGeometry','sqrt','wheelDir','MetaLeft','btnDemo','KeyG','玳瑁猫','pointerdown','KeyN','#c9875a','KeyU','mesh','isFinite','btnSleep','#e6a6a0','ControlLeft','KeyB','exp','pet','KeyT','eye','lookL','lookAt','Scene','showKeyboard','legFade','orange','copied','2721057kqmhzV','getHexString','两腿间距','alt','then','耳朵间距','tailThick','width','奶油猫','#8a8676','CatmullRomCurve3','#b9d36b','side','spotB','btnSpin','getPixelRatio','mode','bezierCurveTo','#77808b','Color','#f1e6d4','Slash','pointerout','chips','KeyX','getPoint','hypot','capLetters','5411400uYpjMG','Enter','clipboard','matrixAutoUpdate','KeyL','isWebGL2','Semicolon','fillText','now','Key','#22231f','sign','win','step','3538530ivsaju','tapAt','shake','whiskY','pale','innerHTML','findIndex','act','height','fill','MeshBasicMaterial','eyeColor','#3c4650','Escape',',1)','happyUntil','shut','rest','silver','stretch','QuadraticBezierCurve3','lastInput','scale','橘白猫','#c77a3e','#eeaaa0','演示中，敲任意键接管','legThick','4WTEcLS','setXYZ','save','space','setFromMatrixPosition','color','createElement','#walls\x20button','2457928UNJqMW','attributes','Digit3','#8fbde8','KeyK','whiskerOut','black-green','quadraticCurveTo','center','#5c9a3a','#2f5d8a','measureText','textBaseline','position','held','#a4a79e','Comma','yawn','round','some','KeyZ','left','createCat','sin','Raycaster','sleep','#e2a83a','ear','自定义','appendChild','lastWheel','font','<span>Z</span><span>Z</span><span>Z</span>','身体宽度','turn','AltRight','patchA','KeyR','head','Mesh','headSize','眼睛间距','KeyW','银渐层','legTop','ctrl','lastMouse','KeyO','#b08a66','WebGLRenderer','showMouse','body','#7a4312','sleepMinutes','fillStyle','lidDir','btnM','#6e767c','select','holdKeys','fov','keyLabels','coat','patch','lerp','toUpperCase','lastKey','filter','mouseDown','#d98a4a','KeyA','root','mouseBodyColor','cos','onclick','crossVectors','停止演示','wigZ','播放演示','shapeOut','plain','照片桌面','querySelectorAll','#4a3c30','黑猫·绿眼','WebGLMultisampleRenderTarget','min','ShiftRight','renderOrder','Vector3','label','translate','Left','sleepAt','right','SphereGeometry','actUntil','anisotropy','background','#b5b1a2','thump','pupil2','value','ellipse','object','gazeX','MetaRight','born','bodyH','orange-white','eyeY','uniform\x20sampler2D\x20map;\x20uniform\x20vec2\x20px;\x20uniform\x20vec3\x20rim;\x20uniform\x20float\x20on;\x20varying\x20vec2\x20v;\x20void\x20main()\x20{\x20vec4\x20c\x20=\x20texture2D(map,\x20v);\x20float\x20a\x20=\x200.0;\x20for\x20(int\x20i\x20=\x200;\x20i\x20<\x208;\x20i++)\x20{\x20float\x20k\x20=\x20float(i)\x20*\x200.7853982;\x20a\x20=\x20max(a,\x20texture2D(map,\x20v\x20+\x20vec2(cos(k),\x20sin(k))\x20*\x20px).a);\x20}\x20a\x20*=\x20on;\x20gl_FragColor\x20=\x20vec4(c.rgb\x20+\x20rim\x20*\x20a\x20*\x20(1.0\x20-\x20c.a),\x20c.a\x20+\x20a\x20*\x20(1.0\x20-\x20c.a));\x20}','#8090a0','TubeGeometry','fontSize','160314pKotYe','closest','头的大小','type','暹罗猫','#f1eee2','脚的大小','眼睛角度','tailDown','#151515','glow','typing','restore','wokeAt','fur','unit','sh-','neck','pivot','clear','rgba(','search','KeyE','三花猫','Equal','pointer','project','px\x20ui-rounded,\x20\x27SF\x20Pro\x20Rounded\x27,\x20system-ui,\x20sans-serif','shadowColor','eyeSpread','chip','blinkAt','#2e2521','494523pTAyRD','parent','blush','BoxGeometry','fwd','#f8f6ef','landedAt','push','#e6b6b6','tilt','catmullrom','700\x20','px\x20ui-rounded,\x20system-ui,\x20sans-serif','button,\x20input,\x20a','map','getWorldPosition','#101010','CanvasTexture','getContext','petSide','KeyF','style','#f2b25c','eyeSize','黑猫·金眼','intersectObjects','frustumCulled','multiplyScalar','Digit5','蓝色桌面','#fffaf0','LatheGeometry','headW','boardColor','Quote','zzz','uniforms','walls','iris','div','#f4f4ee','inner','beginPath','#b5a688','max','#1f2226','pointerup','jolt','bicolor','50ouBKkO','KeyJ','浅色桌面','removeEventListener','linear-gradient(135deg,#3b2f4a,#b8693f\x2055%,#e9c46a)','dot','BufferGeometry','random','wigX','code','display','Digit2','demoMouse','arc','gone','KeyD','(prefers-reduced-motion:\x20reduce)','getPoints','deltaY','Group','#4d3d2b','followKeys','swat','#ffffff','name','visible','core','delete','KeyP','lineTo','button','KeyC','#0b0b0b','fwdGoal','top','clientWidth','#7a4a26','mouseRange','blue','bounceAt','#8c4d22','#f6f0e6','#f2b9b0','KeyI','earTw','addScaledVector','domElement','wheel','#454c57','earAt','remove','addEventListener','NoBlending','everywhere','btnCopy','#74b9ec','siamese','spinning','hover','btnR','userAgent','phase','textContent','Digit6','includes','#b98a80','setRenderTarget','眼睛大小','clientX','#a08a6c','tail','shut2','KeyV','down','middle','火焰重点色','abs','DoubleSide','btn','normalize','#efe8dc','matches','lid','Space','Shape','foot','\x22></span>','outline','buttons','display:flex;flex-direction:column;font-size:13px;color:var(--muted)','pose','eye2','#1c1d1a','happy','pending','sleeping','spotA','#1d1c1a','pointermove','points','#e0a63a','getBoundingClientRect','has','lastSide','white','earSpread','canvas','shadowBlur','eyeTilt','geometry','black-blue','#f1f2f2','pow','none','Backquote','customCoat','patchB','mouth','cream'];_0x3c37=function(){return _0x348f8c;};return _0x3c37();}const _0x55a90c=_0x5050;function _0x5050(_0x2ba673,_0xe549de){_0x2ba673=_0x2ba673-0x96;const _0x3c3786=_0x3c37();let _0x505057=_0x3c3786[_0x2ba673];return _0x505057;}(function(_0x5f0e49,_0x5ccf52){const _0x374cbf=_0x5050,_0x2522ea=_0x5f0e49();while(!![]){try{const _0x32dce9=-parseInt(_0x374cbf(0x260))/0x1+parseInt(_0x374cbf(0x254))/0x2*(parseInt(_0x374cbf(0x2af))/0x3)+-parseInt(_0x374cbf(0xc8))/0x4*(-parseInt(_0x374cbf(0xac))/0x5)+-parseInt(_0x374cbf(0x9e))/0x6+parseInt(_0x374cbf(0x143))/0x7+parseInt(_0x374cbf(0xd0))/0x8+parseInt(_0x374cbf(0x164))/0x9*(parseInt(_0x374cbf(0x195))/0xa);if(_0x32dce9===_0x5ccf52)break;else _0x2522ea['push'](_0x2522ea['shift']());}catch(_0x132bca){_0x2522ea['push'](_0x2522ea['shift']());}}}(_0x3c37,0x75981)
 ,
   (window.createCat = function (_0x145be7, _0x8f80 = {}) {
+    const KM_FONT = "'Fredoka', ui-rounded, 'SF Pro Rounded', 'Segoe UI', system-ui, sans-serif";
     const _0x59e468 = _0x55a90c,
       _0x2e86b1 = _0x145be7,
       _0x2e4451 = document.createElement("div"),
@@ -1582,6 +1583,25 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
     ((_0x2f2ae9.className = "zzz"),
       (_0x2f2ae9["innerHTML"] = "<span>Z</span><span>Z</span><span>Z</span>"),
       _0x2e86b1.appendChild(_0x2f2ae9));
+    // Keymew: minimalist styling without a stylesheet.
+    Object.assign(_0x2f2ae9.style, {
+      position: "absolute", display: "none", pointerEvents: "none", fontFamily: KM_FONT, fontWeight: "700",
+      color: "#2b2620", lineHeight: "1",
+    });
+    _0x2f2ae9.querySelectorAll("span").forEach((z, i) => {
+      Object.assign(z.style, { position: "absolute", left: "0", top: "0", opacity: "0", transformOrigin: "0 100%" });
+      if (z.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+        z.animate(
+          [
+            { opacity: 0, transform: "translate(0, 0) scale(.28)" },
+            { opacity: 1, offset: 0.12 },
+            { opacity: 1, offset: 0.7 },
+            { opacity: 0, transform: "translate(1.4em, -2.6em) scale(1)" },
+          ],
+          { duration: 3300, delay: i * 1100, iterations: Infinity },
+        );
+      else z.style.opacity = String(1 - i * 0.3);
+    });
     const _0x36e0af = (_0x460351) => {
       const _0x326994 = _0x59e468;
       (_0x37a573(),
@@ -1660,12 +1680,19 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
       });
     }
     let _0x46982e = _0x8f80.keyLabels !== ![];
+    let kmLabelFor = typeof _0x8f80.labelFor === "function" ? _0x8f80.labelFor : null;
     function _0x40a3af(_0xfd517e) {
       const _0xd577a4 = _0x59e468,
         _0xb2dc0b = document.createElement("div");
       _0xb2dc0b.className = "chip";
+      // Keymew: minimalist key chip, styled inline; the host may supply the legend (keyboard language).
+      Object.assign(_0xb2dc0b.style, {
+        position: "absolute", transform: "translate(-50%, -100%)", padding: "1px 7px", borderRadius: "7px",
+        background: "#fffdf4", color: "#2b2620", font: "700 13px " + KM_FONT, whiteSpace: "nowrap",
+        boxShadow: "0 2px 0 rgba(43, 38, 32, 0.18), 0 0 0 1.5px rgba(43, 38, 32, 0.14)", pointerEvents: "none",
+      });
       if (!_0x46982e) _0xb2dc0b.style.display = "none";
-      ((_0xb2dc0b.textContent = _0xfd517e.label),
+      ((_0xb2dc0b.textContent = (kmLabelFor && kmLabelFor(_0xfd517e.code)) || _0xfd517e.label),
         _0x2e86b1.appendChild(_0xb2dc0b),
         _0xdbaa99.chips.push({
           el: _0xb2dc0b,
@@ -2562,6 +2589,7 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
       },
       setOptions(_0x2969e2) {
         const _0x214e38 = _0x59e468;
+        if ("labelFor" in _0x2969e2) kmLabelFor = typeof _0x2969e2.labelFor === "function" ? _0x2969e2.labelFor : null;
         if ("showKeyboard" in _0x2969e2) _0x55a312.visible = !!_0x2969e2.showKeyboard;
         if ("showMouse" in _0x2969e2) _0x17709d["visible"] = !!_0x2969e2.showMouse;
         "followKeys" in _0x2969e2 &&
@@ -2583,6 +2611,10 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
             _0x33bcfc.visible = _0x2969e2["capLetters"] === !![];
           });
         if ("boardColor" in _0x2969e2) _0x57e19c.material["color"]["set"](_0x2969e2.boardColor || "#22231f");
+        // Keymew: keycap colours (applied every frame from these shared colours).
+        if ("capColor" in _0x2969e2) _0x42c404.plain.set(_0x2969e2.capColor || "#fbfbf3");
+        if ("modColor" in _0x2969e2) _0x42c404.mod.set(_0x2969e2.modColor || "#e3dfce");
+        if ("accentColor" in _0x2969e2) _0x42c404.accent.set(_0x2969e2.accentColor || "#f2b25c");
         if ("mouseBodyColor" in _0x2969e2) _0x365376["set"](_0x2969e2.mouseBodyColor || "#fbfbf3");
         if ("sleepMinutes" in _0x2969e2 && !_0x4212c5.get("sleep"))
           _0x55a476 = _0x1fb722(+_0x2969e2["sleepMinutes"] || 0x5, 0x1, 0x78) * 0xea60;

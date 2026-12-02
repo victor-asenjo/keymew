@@ -49,7 +49,8 @@ export interface Pose {
   lids: { l: number; r: number; happy: number };
   ears: { l: number; r: number; flat: number };
   mouth: number;
-  body: { breath: number; dy: number; stretch: number; purr: number };
+  /** lean: -1..1 sideways towards the typing paws; fwd: 0..1 leaning over the keyboard (both 0 when using the mouse). */
+  body: { breath: number; dy: number; stretch: number; purr: number; lean: number; fwd: number };
   paws: Record<Hand, PawPose>;
   tail: { sway: number; rest: number; curl: number };
   mouse: { dx: number; dy: number; left: number; right: number; middle: number; wheel: number };
@@ -137,8 +138,9 @@ export class CatBrain {
   private s = {
     lookX: 0, lookY: 0, headX: 0, headY: 0, headRot: 0, dilate: 0.3, lid: 0.05, happy: 0,
     flat: 0, stretch: 0, bodyDy: 0, purr: 0, rest: 0, curl: 0, zzz: 0, thought: 0, lock: 0,
-    mLeft: 0, mRight: 0, mMiddle: 0, mouseDx: 0, mouseDy: 0,
+    mLeft: 0, mRight: 0, mMiddle: 0, mouseDx: 0, mouseDy: 0, lean: 0, fwd: 0,
   };
+  private leanHold = 0;
 
   constructor(opts: Partial<BrainOptions> = {}, now = 0) {
     this.opts = { ...DEFAULT_BRAIN_OPTIONS, ...opts };
@@ -447,6 +449,8 @@ export class CatBrain {
     s.mMiddle = smooth(s.mMiddle, this.buttons.middle ? 1 : 0, 45, dt);
     const wheelNudge = Math.exp(-(now - this.wheelAt) / 90);
 
+    let leanSum = 0;
+    let leanN = 0;
     for (const h of ['L', 'R'] as const) {
       const paw = this.p[h];
       let target: V2 = PAW_REST[h];
@@ -462,10 +466,14 @@ export class CatBrain {
         this.lookKey = target;
         press = 1;
         rate = 38;
+        leanSum += target.x - HEAD.x;
+        leanN++;
       } else if (this.anon[h] > 0) {
         target = this.keyTarget(HOME_KEY[h], h);
         press = 1;
         rate = 38;
+        leanSum += target.x - HEAD.x;
+        leanN++;
       } else if (h === this.mouseHand && this.lastMouseAt > this.lastKeyAt[h] && !restful) {
         target = { x: mouse.x + s.mouseDx, y: mouse.y + s.mouseDy - 5 - wheelNudge * 2.5 };
         press = Math.max(s.mLeft, s.mRight, s.mMiddle) * 0.6;
@@ -480,6 +488,11 @@ export class CatBrain {
       paw.press = smooth(paw.press, press, press > paw.press ? 40 : 28, dt);
       paw.lift = smooth(paw.lift, lift, 18, dt);
     }
+    // Typing sways the body towards the paws at work and over the keyboard; the mouse paw reaches alone.
+    const typingNow = now - this.lastAnyKeyAt < 700 && !restful;
+    if (leanN) this.leanHold = clamp(leanSum / leanN / 40, -1, 1);
+    s.lean = smooth(s.lean, typingNow ? this.leanHold : 0, 7, dt);
+    s.fwd = smooth(s.fwd, typingNow ? 1 : 0, 6, dt);
 
     // ---------------------------------------------------------------- gaze
     let tx = 0;
@@ -646,7 +659,7 @@ export class CatBrain {
       lids: { l: lidVal, r: lidVal, happy: s.happy },
       ears: { l: earL, r: earR, flat: s.flat },
       mouth,
-      body: { breath, dy: s.bodyDy, stretch: s.stretch, purr: purrWobble },
+      body: { breath, dy: s.bodyDy, stretch: s.stretch, purr: purrWobble, lean: s.lean, fwd: s.fwd },
       paws: { L: { ...this.p.L }, R: { ...this.p.R } },
       tail: { sway, rest: s.rest, curl: s.curl },
       mouse: {
@@ -663,7 +676,7 @@ export class CatBrain {
       pose.paws.L.x, pose.paws.L.y, pose.paws.L.press, pose.paws.L.lift, pose.paws.R.x, pose.paws.R.y, pose.paws.R.press,
       pose.paws.R.lift, pose.head.dx, pose.head.dy, pose.head.rot, pose.look.x, pose.look.y, pose.pupil.dilate, lidVal,
       s.happy, earL, earR, s.flat, mouth, breath, s.bodyDy, s.stretch, purrWobble, sway, s.rest, s.curl, s.mouseDx,
-      s.mouseDy, s.mLeft, s.mRight, s.mMiddle, pose.mouse.wheel, s.zzz, s.thought, s.lock, lit.size,
+      s.mouseDy, s.mLeft, s.mRight, s.mMiddle, s.lean, s.fwd, pose.mouse.wheel, s.zzz, s.thought, s.lock, lit.size,
       [...lit.values()].reduce((a, b) => a + b, 0),
     ];
     this.settled =

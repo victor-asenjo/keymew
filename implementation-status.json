@@ -1,6 +1,6 @@
 {
   "project": "keymew",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "updated": "2026-12-02",
   "legend": {
     "done": "implemented and verified",
@@ -70,7 +70,8 @@
     "portfolio-elpages": "done (elpages.web.app #desktop)",
     "portfolio-personal": "done (victor-asenjo.github.io #desktop)",
     "release-v0.1.1": "done",
-    "release-v0.2.0": "building"
+    "release-v0.2.0": "done",
+    "release-v0.2.1": "building"
   },
   "resources-windows": {
     "idle-cpu-one-core": "4.4%",

@@ -72,8 +72,8 @@ export function mouseScreenSide(mouseSide: 'left' | 'right'): 'left' | 'right' {
 
 // Shoulders sit just behind the chin, so the arm tops are hidden by the head.
 export const SHOULDER = {
-  L: { x: 190, y: 186 },
-  R: { x: 210, y: 186 },
+  L: { x: 190, y: 168 },
+  R: { x: 210, y: 168 },
 } as const;
 
 /** Where paws rest when idle: side by side in front of the body, just behind the keyboard. */
