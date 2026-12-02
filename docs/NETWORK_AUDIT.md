@@ -51,7 +51,7 @@ or run `scripts/linux-network-audit.sh /usr/bin/keymew` from a checkout (needs `
 
 | Date | Build | Platform | Method | Result |
 |---|---|---|---|---|
-| 2026-12-02 | 0.1.0 (debug, bundled frontend) | Windows 11, 8 processes (`keymew.exe` + 7 WebView2 helpers) | `scripts/windows-live-test.ps1`: input injected, 30 s idle, TCP/UDP endpoints per process | **0 TCP, 0 UDP endpoints** |
+| 2026-12-02 | 0.1.0 (debug, bundled frontend) | Windows 11, 8 processes (`keymew.exe` + 7 WebView2 helpers) | `scripts/windows-live-test.ps1`: input injected, 30–40 s idle, TCP/UDP endpoints per process (run 6 times) | **0 TCP, 0 UDP endpoints** every run |
 | CI, every push | release | Ubuntu 22.04 + Xvfb | `scripts/linux-network-audit.sh` (`strace -f`) | see the "Network audit" step in the CI run |
 
 ### Resource use measured in the same Windows run
@@ -59,6 +59,8 @@ or run `scripts/linux-network-audit.sh /usr/bin/keymew` from a checkout (needs `
 | | |
 |---|---|
 | Memory | `keymew.exe` 5.8 MB private; whole tree incl. WebView2 ≈ 160–170 MB private |
-| Idle CPU (cat idle, 20 fps at the time) | 11.9 % of one core ≈ 1.5 % of an 8-core CPU; later lowered to 12 fps idle / 10 fps asleep |
+| Idle CPU, first build (continuous 30 fps) | 33 % of one core |
+| Idle CPU, event-driven calm frames (current) | **4.7 % of one core ≈ 0.6 % of an 8-core CPU** (no input during the 40 s window, checked with `GetLastInputInfo`) |
+| Same app with drawing stopped (baseline) | 0.6 % of one core |
 
 Memory is dominated by the system's WebView2 runtime, which is shared with other WebView2 apps.

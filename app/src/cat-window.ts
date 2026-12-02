@@ -17,6 +17,7 @@ async function main() {
     ...brainOptions(settings),
     coat: resolveCoat(settings),
     gear: resolveGear(settings),
+    style: settings.artStyle,
     labels: settings.keyLabels,
     legend: legendOf(settings),
     platform,
@@ -27,6 +28,7 @@ async function main() {
   });
 
   const apply = (s: Settings) => {
+    cat.setStyle(s.artStyle);
     cat.setCoat(resolveCoat(s));
     cat.setGear(resolveGear(s));
     cat.setOptions(brainOptions(s));

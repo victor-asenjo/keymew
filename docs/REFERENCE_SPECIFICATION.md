@@ -86,6 +86,7 @@ Status: ✅ implemented and tested · 🟡 implemented, partly verified (see not
 | C2 | "Mix your own colours and save several under names of your own." | Coat editor: pattern + fur, markings, second patch, white parts, both eyes, nose, optional stripes; save, rename, update or delete as many named coats as you like. | ✅ |
 | C3 | "The keyboard and mouse can change colour too." | Five keyboard/mouse/mat themes plus custom colours for keyboard, keys, side keys, pressed key, mouse and mat (mat can be hidden). | ✅ |
 | C4 | Switching coats without restarting. | Instant, in the app and on the website. | ✅ |
+| C5 | One art style. | Four art styles, Keymew's own addition: Soft, Flat, Sketch and Sticker, for every coat and state; chosen in Settings and in the website demo. | ✅ |
 
 ### Window and desktop behaviour
 

@@ -5,11 +5,14 @@ import { CatBrain, type BrainOptions, type CatState, type Pose } from './brain';
 import { COATS, GEARS, type Coat, type Gear } from './coats';
 import { handFor, legendFor, type HandOrThumb, type LegendSet, type Platform } from './keys';
 import { CatRig } from './rig';
+import { styleById, type ArtStyleId } from './styles';
 import { HEAD } from './geometry';
 
 export interface CatOptions extends Partial<Omit<BrainOptions, 'random'>> {
   coat?: Coat;
   gear?: Gear;
+  /** Art style: 'soft' (default), 'flat', 'sketch' or 'sticker'. */
+  style?: ArtStyleId;
   /** Show floating key-name chips. */
   labels?: boolean;
   legend?: LegendSet;
@@ -27,7 +30,7 @@ export interface CatOptions extends Partial<Omit<BrainOptions, 'random'>> {
 // Frame rate per state: full speed only while something is happening. Breathing,
 // tail sway and floating Zs are slow motions that read fine at low rates.
 const FPS: Record<CatState, number> = {
-  active: 60, waking: 60, idle: 12, daydream: 10, drowsy: 15, asleep: 10,
+  active: 60, waking: 60, idle: 10, daydream: 10, drowsy: 15, asleep: 10,
 };
 
 export class Cat {
@@ -41,6 +44,8 @@ export class Cat {
   private rafId = 0;
   private timer: ReturnType<typeof setTimeout> | 0 = 0;
   private lastFrame = -Infinity;
+  /** Full frame rate until this time after any input (without faking the state). */
+  private boostUntil = -Infinity;
   private stopped = true;
   private state: CatState = 'idle';
   private lastHeartAt = -Infinity;
@@ -56,6 +61,7 @@ export class Cat {
     this.brain = new CatBrain({ ...o, random: this.random }, now);
     this.rig = new CatRig(host);
     this.rig.setMouseSide(this.brain.opts.mouseSide);
+    this.rig.setStyle(styleById(o.style ?? 'soft'));
     this.rig.setCoat(o.coat ?? COATS[1]!);
     this.rig.setGear(o.gear ?? GEARS[0]!);
     this.labels = o.labels ?? true;
@@ -135,6 +141,11 @@ export class Cat {
 
   setGear(gear: Gear) {
     this.rig.setGear(gear);
+    this.kick();
+  }
+
+  setStyle(id: ArtStyleId | string) {
+    this.rig.setStyle(styleById(id));
     this.kick();
   }
 
@@ -232,7 +243,7 @@ export class Cat {
   }
 
   private fps(): number {
-    return this.brain.patting ? 60 : FPS[this.state];
+    return this.brain.patting || performance.now() < this.boostUntil ? 60 : FPS[this.state];
   }
 
   private tick = () => {
@@ -248,6 +259,17 @@ export class Cat {
 
   private schedule() {
     if (this.stopped || this.rafId || this.timer) return;
+    const now = performance.now();
+    // Calm and nothing moving: sleep until the next blink, twitch, burst or state change.
+    if (!this.brain.patting && now >= this.boostUntil && this.brain.isSettled()) {
+      const wait = Math.min(5000, Math.max(16, this.brain.nextEventAt(now) - now));
+      this.timer = setTimeout(() => {
+        this.timer = 0;
+        this.lastFrame = -Infinity;
+        this.rafId = requestAnimationFrame(this.tick);
+      }, wait);
+      return;
+    }
     const fps = this.fps();
     if (fps >= 50) {
       this.rafId = requestAnimationFrame(this.tick);
@@ -267,7 +289,7 @@ export class Cat {
       clearTimeout(this.timer);
       this.timer = 0;
     }
-    if (this.state !== 'active') this.state = 'active';
+    this.boostUntil = performance.now() + 300;
     this.schedule();
   }
 

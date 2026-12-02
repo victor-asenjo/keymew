@@ -30,11 +30,12 @@ jobs:
           - { name: linux-x64, os: ubuntu-22.04, args: '--bundles appimage,deb,rpm' }
           - { name: linux-arm64, os: ubuntu-22.04-arm, args: '--bundles appimage,deb,rpm' }
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ env.TAG }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -72,8 +73,9 @@ jobs:
     name: Publish the release
     needs: build
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: ${{ env.TAG }}
       - uses: actions/download-artifact@v4

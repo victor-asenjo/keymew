@@ -194,7 +194,9 @@ impl Hub {
                     self.pressed.clear();
                     out.push(Out::Clear);
                 }
-                if shared.detect_passwords.load(Ordering::Relaxed) {
+                // Turning secure mode off is always forwarded, so switching detection off
+                // while a password field has focus can't leave the cat stuck in it.
+                if !on || shared.detect_passwords.load(Ordering::Relaxed) {
                     out.push(Out::Secure { on });
                 }
             }
@@ -434,6 +436,16 @@ mod tests {
         let mut hub = Hub::new(false, false);
         let out = run(&mut hub, &shared, vec![Raw::Secure(true), key("KeyH", true)]);
         assert_eq!(out, vec![Out::Clear, Out::Key { c: Some("KeyH"), h: "R", d: true }]);
+    }
+
+    #[test]
+    fn switching_detection_off_inside_a_password_field_releases_secure_mode() {
+        let shared = Shared::new(false, true);
+        let mut hub = Hub::new(false, false);
+        run(&mut hub, &shared, vec![Raw::Secure(true)]);
+        shared.detect_passwords.store(false, Ordering::Relaxed);
+        let out = run(&mut hub, &shared, vec![Raw::Secure(false), key("KeyH", true)]);
+        assert_eq!(out, vec![Out::Secure { on: false }, Out::Key { c: Some("KeyH"), h: "R", d: true }]);
     }
 
     #[test]

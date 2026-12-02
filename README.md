@@ -21,7 +21,7 @@ nap. Press and hold its head to give it a pat.
 - **Watches your pointer.** Eyes follow it anywhere on screen; pupils go round when it comes close.
 - **Daydreams, then naps.** Sits up gazing into space, yawns, lays its tail down, floats Zs, shakes itself awake.
 - **Likes a pat.** Squints, leans into your hand, purrs.
-- **Fifteen coats, or your own.** Tuxedo, tabbies, calico, Siamese and more; mix and name your own. Keyboard, mouse and mat colours too.
+- **Fifteen coats, four art styles.** Tuxedo, tabbies, calico, Siamese and more, drawn Soft, Flat, Sketch or as a Sticker; mix and name your own coats. Keyboard, mouse and mat colours too.
 - **Stays out of the way.** Resize, fade, lock so clicks pass through, green screen for streaming. Clicks on its see-through parts always reach the window below, and clicking it never steals keyboard focus.
 - **Private by design.** No network code, no accounts, no analytics. It sees key *positions*, never text, and forgets each key when you let go. Privacy mode (Ctrl+Alt+P) hides key names; password fields hide them on Windows and macOS.
 

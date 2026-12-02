@@ -11,6 +11,8 @@ First public release.
 - Daydreams, gets drowsy, yawns, sleeps with its tail on the mat and floating Zs, wakes with a head shake.
 - Head pats: squint, lean, purr, hearts.
 - 15 coats plus a coat editor for your own named coats; keyboard, mouse and mat themes and custom colours.
+- Four art styles: Soft, Flat, Sketch and Sticker.
+- Event-driven idle: calm states move in short bursts and draw nothing in between (about 0.6 % CPU when idle).
 - Settings: size, opacity, position (corners, next display), always on top, sleep timer, daydream, eye follow,
   key names, mouse hand, privacy mode (Ctrl+Alt+P), lock/click-through (Ctrl+Alt+L), green screen, start with the
   computer, language (English/Spanish), restore defaults.

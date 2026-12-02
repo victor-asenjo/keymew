@@ -2,7 +2,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
 import {
-  COATS, GEARS, PATTERNS, coatName, coatSwatch, type Coat, type Gear, type Pattern,
+  COATS, GEARS, PATTERNS, STYLES, coatName, coatSwatch, styleName, type Coat, type Gear, type Pattern,
 } from '@keymew/cat';
 import { STRINGS, type Strings } from './i18n';
 import { customCoats, langOf, resolveCoat, resolveGear, sanitizeGear, type InputStatus, type Settings } from './model';
@@ -254,6 +254,13 @@ function render() {
     statusCard(),
     h('section', { class: 'card' },
       h('h2', {}, L.appearance),
+      h('div', { class: 'styles', role: 'group', 'aria-label': L.artStyle },
+        ...STYLES.map((st) =>
+          h('button', {
+            class: 'coat', 'aria-pressed': String(s.artStyle === st.id),
+            onclick: () => void patch({ artStyle: st.id }).then(render),
+          }, coatSwatch(resolveCoat(s), st.id), styleName(st, langOf(s)))),
+      ),
       h('div', { class: 'coats', role: 'group', 'aria-label': L.coat }, ...COATS.map(coatButton), ...mine.map(coatButton)),
       h('div', { class: 'buttons' },
         h('button', {

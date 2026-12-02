@@ -10,4 +10,5 @@ export {
   type Hand, type HandOrThumb, type LegendSet, type Platform,
 } from './keys';
 export { coatSwatch } from './swatch';
+export { STYLES, DEFAULT_STYLE_ID, styleById, styleName, type ArtStyle, type ArtStyleId } from './styles';
 export { VIEW } from './geometry';

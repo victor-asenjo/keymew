@@ -135,7 +135,9 @@ describe('idle, daydream and sleep', () => {
     const asleep = run(b, 16_000, 24_000);
     expect(asleep.state).toBe('asleep');
     expect(asleep.lids.l).toBeGreaterThan(0.99);
-    expect(asleep.zzz).toBeGreaterThan(0.9);
+    let maxZ = 0;
+    for (let t = 24_000; t < 40_000; t += 16) maxZ = Math.max(maxZ, b.update(t).zzz);
+    expect(maxZ).toBeGreaterThan(0.8); // Zs float up in bursts
     expect(asleep.tail.rest).toBeGreaterThan(0.9);
   });
 
@@ -180,5 +182,54 @@ describe('head pats', () => {
     run(b, 0, 7000);
     b.patStart(200, 90, 7000);
     expect(b.update(7016).state).toBe('active');
+  });
+});
+
+describe('nap on demand', () => {
+  it('sleeps now even when the sleep timer is off, and wakes on input', () => {
+    const b = new CatBrain({ random: rnd, sleepAfterMs: 0 }, 0);
+    b.sleepNow(1000);
+    expect(run(b, 1000, 4000).state).toBe('asleep');
+    b.keyDown('KeyA', undefined, 4000);
+    expect(b.update(4016).state).toBe('waking');
+    expect(run(b, 4016, 6000).state).not.toBe('asleep');
+  });
+
+  it('keeps the eyes fully open while awake', () => {
+    const b = new CatBrain({ random: () => 0.99 }, 0);
+    const p = run(b, 0, 1000);
+    expect(p.lids.l).toBeLessThan(0.02);
+  });
+});
+
+describe('calm frames (event-driven idle)', () => {
+  it('settles between bursts so hosts can stop drawing, and says when to wake', () => {
+    const b = new CatBrain({ random: rnd, sleepAfterMs: 60_000, daydream: false }, 0);
+    let settled = 0;
+    let frames = 0;
+    for (let t = 3000; t < 20_000; t += 16) {
+      b.update(t);
+      frames++;
+      if (b.isSettled()) settled++;
+    }
+    expect(settled / frames).toBeGreaterThan(0.3);
+    expect(b.nextEventAt(20_000)).toBeGreaterThan(20_000);
+    expect(b.nextEventAt(20_000)).toBeLessThanOrEqual(25_000);
+  });
+
+  it('never settles while a key is held', () => {
+    const b = new CatBrain({ random: rnd }, 0);
+    b.keyDown('KeyA', undefined, 100);
+    for (let t = 100; t < 3000; t += 16) {
+      b.update(t);
+      expect(b.isSettled()).toBe(false);
+    }
+  });
+
+  it('floats a trail of Zs in each sleepy burst', () => {
+    const b = new CatBrain({ random: rnd, sleepAfterMs: 5000 }, 0);
+    let maxZ = 0;
+    for (let t = 0; t < 20_000; t += 16) maxZ = Math.max(maxZ, b.update(t).zzz);
+    expect(maxZ).toBeGreaterThan(0.8);
   });
 });

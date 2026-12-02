@@ -97,6 +97,9 @@ kbd {
 }
 .coat-chip svg { width: 26px; height: 23px; }
 .coat-chip[aria-pressed='true'] { background: var(--ink); color: var(--key); }
+.styles { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 8px; }
+.style-chip { border-style: dashed; }
+.style-chip[aria-pressed='true'] { border-style: solid; }
 .toggles { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
 .toggles button {
   font: 600 13.5px var(--body); color: var(--ink); background: transparent; border: 1.5px dashed var(--ink-soft);

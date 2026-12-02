@@ -21,6 +21,8 @@
     "coats-15": "done",
     "custom-coats": "done",
     "gear-themes": "done",
+    "art-styles-4": "done",
+    "event-driven-idle": "done",
     "settings-window": "done",
     "settings-persistence": "done",
     "privacy-mode": "done",
@@ -41,17 +43,17 @@
     "linux-arm64": { "build": "ci", "global-input": "awaiting-hardware" }
   },
   "tests": {
-    "vitest": 30,
-    "cargo": 20,
+    "vitest": 35,
+    "cargo": 21,
     "cargo-ignored-x11": 1,
     "privacy-check": "pass",
     "network-audit-windows": "0 tcp, 0 udp",
     "network-audit-linux": "ci"
   },
   "distribution": {
-    "repository": "todo",
+    "repository": "done (github.com/victor-asenjo/keymew)",
     "release-v0.1.0": "todo",
-    "website": "todo",
+    "website": "done (victor-asenjo.github.io/keymew)",
     "portfolio-elpages": "todo",
     "portfolio-personal": "todo"
   }

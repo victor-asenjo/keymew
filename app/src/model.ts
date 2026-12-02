@@ -1,6 +1,6 @@
 // Types and helpers shared by the cat window and the settings window.
 import {
-  coatById, defaultLegendSet, gearById, sanitizeCoat, type BrainOptions, type Coat, type Gear, type LegendSet,
+  coatById, defaultLegendSet, gearById, sanitizeCoat, type ArtStyleId, type BrainOptions, type Coat, type Gear, type LegendSet,
 } from '@keymew/cat';
 
 export interface Settings {
@@ -9,6 +9,7 @@ export interface Settings {
   customCoats: unknown[];
   gear: string;
   customGear: unknown | null;
+  artStyle: ArtStyleId;
   size: number;
   opacity: number;
   sleepMinutes: number;

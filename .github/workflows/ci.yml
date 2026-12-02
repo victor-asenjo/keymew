@@ -20,9 +20,10 @@ jobs:
   web:
     name: Renderer, website and privacy checks
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -40,9 +41,10 @@ jobs:
       matrix:
         os: [ubuntu-22.04, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
@@ -71,6 +73,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           cargo build --release --manifest-path app/src-tauri/Cargo.toml --features tauri/custom-protocol
-          Xvfb :99 -screen 0 1280x800x24 &
+          Xvfb :99 -screen 0 1280x800x24 >/dev/null 2>&1 &
           sleep 2
           DISPLAY=:99 scripts/linux-network-audit.sh app/src-tauri/target/release/keymew
+          pkill Xvfb || true

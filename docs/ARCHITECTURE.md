@@ -28,6 +28,7 @@ packages/cat/        Shared renderer (TypeScript, no dependencies)
   src/rig.ts           SVG drawing: builds the scene once, moves parts each frame
   src/cat.ts           controller: frame loop, pats, chips, hearts, hit-testing
   src/coats.ts         coats and keyboard themes as data
+  src/styles.ts        art styles as data (Soft, Flat, Sketch, Sticker)
 app/                 Desktop app (Tauri 2)
   index.html, src/cat-window.ts     the cat window
   settings.html, src/settings.ts    the settings window
@@ -67,8 +68,19 @@ an overlay). Every frame it computes a `Pose`: paw positions and pressure, gaze,
 bubble, lit keys and padlock. Values are eased with exponential smoothing, so animations never conflict: there is
 one target per part, chosen by priority (sleep > held key > privacy home key > mouse > hover > rest).
 
-The frame loop draws at 60 fps while something happens, then drops to 12 fps (idle), 10 fps (daydream, asleep)
-and stops entirely when the window or tab is hidden. The rig only writes SVG attributes whose values changed.
+The frame loop draws at 60 fps while you type or move the pointer. In calm states (idle, daydream, asleep) the
+cat moves in short bursts (a breath, a tail swish, a trail of Zs) plus blinks, ear twitches and glances; between
+them the brain reports `isSettled()` and the loop draws nothing at all, sleeping until `nextEventAt()`. Bursts
+run at 10 fps. Drawing stops entirely when the window or tab is hidden, and the rig only writes SVG attributes
+whose values changed. Measured on Windows 11: 4.7 % of one core at true idle; 0.6 % with drawing stopped.
+
+### Art styles
+
+`packages/cat/src/styles.ts` defines four styles as data: Soft (outlines and volume shading), Flat (tonal edges,
+flat colour, bead eyes), Sketch (ink outlines, a light pastel wash and pencil hatching) and Sticker (a white
+die-cut border with a drop shadow, an SVG filter over the whole scene). The rig applies a style by switching
+outline widths and colours, shading and hatching layers, eye type and filter, so every coat, pose and animation
+works in every style.
 
 ## Settings and persistence
 

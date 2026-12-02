@@ -21,6 +21,10 @@ public static class KmWin {
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string cls, string title);
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
   [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
+  [StructLayout(LayoutKind.Sequential)] public struct LASTINPUTINFO { public uint cbSize; public uint dwTime; }
+  [DllImport("user32.dll")] static extern bool GetLastInputInfo(ref LASTINPUTINFO i);
+  /// Milliseconds since the last keyboard or mouse input from anyone (injected or real).
+  public static uint IdleMs() { var i = new LASTINPUTINFO(); i.cbSize = 8; GetLastInputInfo(ref i); return (uint)Environment.TickCount - i.dwTime; }
   // Inject from a worker thread: injecting from the PowerShell main thread was not
   // always delivered to other processes' low-level hooks in testing.
   public static void Key(byte vk, byte scan, bool down) {
@@ -94,6 +98,9 @@ $procs = Get-Process -Id $ids -ErrorAction SilentlyContinue
 $cpu1 = ($procs | ForEach-Object { $_.TotalProcessorTime.TotalMilliseconds } | Measure-Object -Sum).Sum
 $elapsed = ((Get-Date) - $t0).TotalMilliseconds
 $cores = [Environment]::ProcessorCount
+$idleMs = [KmWin]::IdleMs()
+$quiet = $idleMs -ge ($IdleSeconds * 1000 - 500)
+"input during the window: $(if ($quiet) { 'none (true idle measurement)' } else { "yes, last input ${idleMs} ms ago (the cat was awake and following it)" })"
 "idle CPU over ${IdleSeconds}s: {0:N2}% of one core ({1:N3}% of all {2} cores)" -f ((($cpu1 - $cpu0) / $elapsed) * 100), ((($cpu1 - $cpu0) / $elapsed / $cores) * 100), $cores
 Save-Shot '06-after-idle'
 

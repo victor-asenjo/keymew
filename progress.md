@@ -22,6 +22,15 @@ Working log for Keymew 0.1. Machine-readable status: `implementation-status.json
 - Privacy tooling: `scripts/privacy-check.mjs` (+ `--cargo`), Linux strace audit, Windows live test.
 - CI, release and Pages workflows; docs (architecture, privacy, network audit, troubleshooting, plan).
 
+### Later on 2026-12-02
+- Added four original art styles (Soft, Flat, Sketch, Sticker) to the rig, the app settings and the website demo.
+- Detail fixes: shoulders hidden behind the chin, eyes fully open while awake (no eyelid sliver), calico and tortie
+  arm patches start at the shoulder (no bracelet bands), Flat style without the chin smudge, lighter Sketch wash.
+- Logic fixes: secure mode is released when password detection is switched off inside a password field (Rust test);
+  'Nap now' works with the sleep timer off; the frame-rate boost no longer fakes the state.
+- Event-driven idle: 33 % → 4.7 % of one core at true idle on Windows.
+- CI: the Linux network audit hung (leftover processes held the step's pipe); fixed, with job timeouts.
+
 ### Next
 - Create the public repository, push, enable Pages, tag v0.1.0, verify release assets and the live site.
 - Windows installer screenshots for the install guide.

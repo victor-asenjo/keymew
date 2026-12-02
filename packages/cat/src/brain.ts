@@ -54,6 +54,8 @@ export interface Pose {
   tail: { sway: number; rest: number; curl: number };
   mouse: { dx: number; dy: number; left: number; right: number; middle: number; wheel: number };
   zzz: number;
+  /** Milliseconds into the current calm burst (drives the floating Zs). */
+  zzzT: number;
   thought: number;
   /** Drawn key code -> 0..1 glow. */
   lit: Map<string, number>;
@@ -100,6 +102,7 @@ export class CatBrain {
   private secure = false;
 
   private wakeStart = -Infinity;
+  private forcedSleep = false;
   private wakeShake = false;
   private pat: V2 | null = null;
   private patEndAt = -Infinity;
@@ -115,8 +118,14 @@ export class CatBrain {
   private glance: V2 = { x: 0, y: 0 };
   private nextGlanceAt = 0;
   private drowsySince = -Infinity;
-  private daydreamSince = -Infinity;
   private lastState: CatState = 'idle';
+  // Calm states (idle, daydream, asleep) move in short bursts: a breath, a tail swish,
+  // a trail of Zs. Between bursts nothing moves, so hosts can stop drawing entirely.
+  private burstAt = -Infinity;
+  private burstDur = 1;
+  private nextBurstAt = 0;
+  private lastSig: number[] = [];
+  private settled = false;
   private lastT: number;
 
   // --- smoothed outputs ---
@@ -243,6 +252,7 @@ export class CatBrain {
 
   patStart(x: number, y: number, now: number) {
     // A pat wakes a sleeping cat gently, without the head shake.
+    this.forcedSleep = false;
     this.lastInputAt = now;
     this.wakeStart = -Infinity;
     this.pat = { x, y };
@@ -272,8 +282,9 @@ export class CatBrain {
     this.secure = on;
   }
 
-  /** Jump straight to sleep (used by the website's "nap" demo control). */
+  /** Fall asleep now, even when the sleep timer is off; any input wakes it. */
   sleepNow(now: number) {
+    this.forcedSleep = true;
     this.lastInputAt = now - Math.max(this.opts.sleepAfterMs, 1);
     this.wakeStart = -Infinity;
   }
@@ -282,6 +293,7 @@ export class CatBrain {
 
   private noteInput(now: number) {
     const prev = this.stateAt(now);
+    this.forcedSleep = false;
     if (prev === 'asleep' || prev === 'drowsy') {
       this.wakeStart = now;
       this.wakeShake = prev === 'asleep';
@@ -344,13 +356,38 @@ export class CatBrain {
   stateAt(now: number): CatState {
     if (now - this.wakeStart < (this.wakeShake ? WAKE_MS : 350)) return 'waking';
     if (this.pat) return 'active';
+    if (this.forcedSleep) return 'asleep';
     const quiet = now - this.lastInputAt;
-    const S = this.opts.sleepAfterMs;
-    if (S > 0 && quiet >= S) return 'asleep';
-    if (S > 0 && quiet >= S - Math.min(6000, S * 0.25)) return 'drowsy';
-    const daydreamAt = S > 0 ? Math.max(8000, S * 0.4) : 120_000;
-    if (this.opts.daydream && quiet >= daydreamAt) return 'daydream';
+    const t = this.thresholds();
+    if (quiet >= t.sleep) return 'asleep';
+    if (quiet >= t.drowsy) return 'drowsy';
+    if (quiet >= t.daydream) return 'daydream';
     return quiet < ACTIVE_MS ? 'active' : 'idle';
+  }
+
+  /** Quiet time (ms) at which each calm state begins. */
+  private thresholds() {
+    const S = this.opts.sleepAfterMs;
+    return {
+      daydream: this.opts.daydream ? (S > 0 ? Math.max(8000, S * 0.4) : 120_000) : Infinity,
+      drowsy: S > 0 ? S - Math.min(6000, S * 0.25) : Infinity,
+      sleep: S > 0 ? S : Infinity,
+    };
+  }
+
+  /** True when the last update changed nothing visible: hosts may skip frames. */
+  isSettled(): boolean {
+    return this.settled;
+  }
+
+  /** When something will next move on its own (blink, twitch, burst, state change). */
+  nextEventAt(now: number): number {
+    const t = this.thresholds();
+    const candidates = [this.nextBlinkAt, this.nextTwitchAt, this.nextBurstAt, now + 5000];
+    if (!this.pointer) candidates.push(this.nextGlanceAt);
+    else candidates.push(this.pointer.at + POINTER_FRESH_MS);
+    for (const q of [ACTIVE_MS, t.daydream, t.drowsy, t.sleep]) candidates.push(this.lastInputAt + q);
+    return Math.min(...candidates.filter((x) => Number.isFinite(x) && x > now));
   }
 
   /** Everything the brain is holding about input right now. Used by privacy tests. */
@@ -376,7 +413,6 @@ export class CatBrain {
     const rm = o.reduceMotion ? 0.35 : 1;
 
     if (state === 'drowsy' && this.lastState !== 'drowsy') this.drowsySince = now;
-    if (state === 'daydream' && this.lastState !== 'daydream') this.daydreamSince = now;
     this.lastState = state;
 
     const asleep = state === 'asleep';
@@ -461,7 +497,7 @@ export class CatBrain {
       if (now >= this.nextGlanceAt) {
         const r = o.random;
         this.glance = r() < 0.4 ? { x: 0, y: 0 } : { x: (r() - 0.5) * 1.1, y: (r() - 0.4) * 0.6 };
-        this.nextGlanceAt = now + 1800 + r() * 3200;
+        this.nextGlanceAt = now + 3500 + r() * 5500;
       }
       tx = this.glance.x;
       ty = this.glance.y;
@@ -472,7 +508,7 @@ export class CatBrain {
     s.dilate = smooth(s.dilate, dilate, 6, dt);
 
     // ---------------------------------------------------------------- lids
-    let lid = state === 'active' ? 0.04 : 0.08;
+    let lid = 0; // wide open while awake; only blinks, drowsiness, sleep and pats lower the lids
     if (daydream) lid = 0.2;
     if (drowsy) {
       const p = clamp((now - this.drowsySince) / 5000, 0, 1);
@@ -557,18 +593,29 @@ export class CatBrain {
     }
 
     // ---------------------------------------------------------------- body & tail
-    const period = asleep ? 5200 : 3400;
-    const breath = Math.sin((2 * Math.PI * now) / period) * (asleep ? 1.4 : 1) * rm;
+    const calm = state === 'idle' || daydream || asleep;
+    if (!calm) this.nextBurstAt = Math.max(this.nextBurstAt, now + 1500);
+    else if (now >= this.nextBurstAt) {
+      this.burstAt = now;
+      this.burstDur = asleep ? 3800 : 2600;
+      this.nextBurstAt = now + this.burstDur + (asleep ? 2600 : 5500) + o.random() * 5000;
+    }
+    const bp = (now - this.burstAt) / this.burstDur;
+    const inBurst = calm && bp >= 0 && bp < 1;
+    const env = inBurst ? Math.sin(Math.PI * bp) : 0;
+    const breath = (calm ? env : Math.sin((2 * Math.PI * now) / 3400)) * (asleep ? 1.4 : 1) * rm;
     s.stretch = smooth(s.stretch, daydream ? 1 : 0, 3, dt);
     s.bodyDy = smooth(s.bodyDy, asleep ? 4 : 0, 2.5, dt);
     s.purr = smooth(s.purr, this.pat ? 1 : 0, 6, dt);
     s.rest = smooth(s.rest, asleep ? 1 : drowsy ? 0.35 : 0, asleep ? 1.2 : 4, dt);
     s.curl = smooth(s.curl, this.pat ? 1 : 0, 5, dt);
     const swayAmp = asleep ? 0.12 : daydream ? 0.45 : state === 'active' ? 1.2 : 1;
-    const sway = Math.sin((2 * Math.PI * now) / (state === 'active' ? 1900 : 3000)) * swayAmp * rm;
+    const sway = calm
+      ? Math.sin(2 * Math.PI * 1.5 * bp) * env * swayAmp * rm
+      : Math.sin((2 * Math.PI * now) / (state === 'active' ? 1900 : 3000)) * swayAmp * rm;
 
-    s.zzz = smooth(s.zzz, asleep ? 1 : 0, asleep ? 1.5 : 8, dt);
-    const thinking = daydream && (now - this.daydreamSince) % 12000 > 3000 && (now - this.daydreamSince) % 12000 < 9000;
+    s.zzz = smooth(s.zzz, asleep && inBurst && bp < 0.85 ? 1 : 0, 4, dt);
+    const thinking = daydream && inBurst;
     s.thought = smooth(s.thought, thinking ? 1 : 0, 4, dt);
     s.lock = smooth(s.lock, this.privacy || this.secure ? 1 : 0, 10, dt);
 
@@ -584,7 +631,7 @@ export class CatBrain {
       else if (!lit.has(code)) lit.set(code, v);
     }
 
-    return {
+    const pose: Pose = {
       state,
       head: { dx: s.headX, dy: s.headY + bob + purrWobble + breath * 0.8, rot: s.headRot + shake },
       look: { x: s.lookX, y: s.lookY },
@@ -600,9 +647,19 @@ export class CatBrain {
         wheel: this.wheelPhase + (1 - wheelNudge),
       },
       zzz: s.zzz,
+      zzzT: inBurst ? now - this.burstAt : 0,
       thought: s.thought,
       lit,
       lock: s.lock,
     };
+    const sig = [
+      pose.paws.L.x, pose.paws.L.y, pose.paws.L.press, pose.paws.L.lift, pose.paws.R.x, pose.paws.R.y, pose.paws.R.press,
+      pose.paws.R.lift, pose.head.dx, pose.head.dy, pose.head.rot, pose.look.x, pose.look.y, pose.pupil.dilate, lidVal,
+      s.happy, earL, earR, s.flat, mouth, breath, s.bodyDy, s.stretch, purrWobble, sway, s.rest, s.curl, s.mouseDx,
+      s.mouseDy, s.mLeft, s.mRight, s.mMiddle, pose.mouse.wheel, s.zzz, s.thought, s.lock, lit.size,
+    ];
+    this.settled = calm && !inBurst && sig.length === this.lastSig.length && sig.every((v, i) => Math.abs(v - this.lastSig[i]!) < 0.01);
+    this.lastSig = sig;
+    return pose;
   }
 }

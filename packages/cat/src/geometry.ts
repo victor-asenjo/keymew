@@ -24,9 +24,10 @@ export const MOUSE_AT = {
   left: { x: 50, y: 290 },
 } as const;
 
+// Shoulders sit just behind the chin, so the arm tops are hidden by the head.
 export const SHOULDER = {
-  L: { x: 167, y: 200 },
-  R: { x: 233, y: 200 },
+  L: { x: 164, y: 184 },
+  R: { x: 236, y: 184 },
 } as const;
 
 /** Where paws rest when idle: on the far edge of the keyboard. */

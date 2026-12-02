@@ -53,3 +53,38 @@ for (const c of COATS) {
   d.appendChild(coatSwatch(c));
   coats.appendChild(d);
 }
+
+// Art styles: each style in four states.
+import { STYLES } from '@keymew/cat';
+const stylesGrid = document.createElement('div');
+stylesGrid.className = 'grid';
+document.body.appendChild(stylesGrid);
+const states: Scene[] = [
+  { name: 'typing', coat: 'tuxedo', until: 1130, events: [[1000, (b) => b.keyDown('KeyD', undefined, 1000)], [1010, (b) => b.keyDown('KeyK', undefined, 1010)]] },
+  { name: 'pat', coat: 'calico', until: 1800, events: [[1000, (b) => b.patStart(250, 80, 1000)]] },
+  { name: 'asleep', coat: 'white', until: 30000, events: [], opts: { sleepAfterMs: 20000 } },
+  { name: 'pointer', coat: 'orange-tabby', until: 1800, events: [[1000, (b) => b.pointerAt(330, 60, 1000, false)]] },
+];
+for (const st of STYLES) {
+  for (const sc of states) {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    const host = document.createElement('div');
+    const label = document.createElement('p');
+    label.textContent = `${st.id} · ${sc.name}`;
+    cell.append(host, label);
+    stylesGrid.appendChild(cell);
+    const b = new CatBrain({ random: () => 0.37, sleepAfterMs: 5 * 60_000, ...sc.opts }, 0);
+    const rig = new CatRig(host);
+    rig.setStyle(st);
+    rig.setCoat(COATS.find((c) => c.id === sc.coat)!);
+    rig.setGear(GEARS[0]!);
+    const evs = [...sc.events];
+    let pose = b.update(0);
+    for (let t = 16; t <= sc.until; t += 16) {
+      while (evs.length && evs[0]![0] <= t) evs.shift()![1](b);
+      pose = b.update(t);
+    }
+    rig.render(pose, sc.until);
+  }
+}

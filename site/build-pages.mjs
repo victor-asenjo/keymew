@@ -128,6 +128,7 @@ function home(t) {
     <div id="stage" role="img" aria-label="${esc(t.stageLabel)}"></div>
     <label class="touch-type"><span>${t.tryIt}</span><input id="touch-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text"></label>
     <div class="coats" id="coats" role="group" aria-label="${esc(t.coatsLabel)}"></div>
+    <div class="styles" id="styles" role="group" aria-label="${esc(t.stylesLabel)}"></div>
     <div class="toggles">
       <button type="button" id="t-nap">${t.nap}</button>
       <button type="button" id="t-privacy" aria-pressed="false">${t.privacyToggle}</button>

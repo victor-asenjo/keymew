@@ -17,6 +17,7 @@ const en = {
   openPermission: 'Open Input Monitoring settings',
   appearance: 'Appearance',
   coat: 'Coat',
+  artStyle: 'Art style',
   mixYourOwn: 'Mix your own',
   pattern: 'Pattern',
   patterns: {
@@ -98,6 +99,7 @@ const es: Dict = {
   openPermission: 'Abrir Monitorización de entrada',
   appearance: 'Aspecto',
   coat: 'Pelaje',
+  artStyle: 'Estilo de dibujo',
   mixYourOwn: 'Crea el tuyo',
   pattern: 'Patrón',
   patterns: {

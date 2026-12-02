@@ -2,7 +2,7 @@
 // Everything here runs in the visitor's browser. The page's Content Security Policy
 // (connect-src 'none') forbids any network request from scripts, so nothing typed
 // on this page can leave it.
-import { Cat, COATS, coatName, coatSwatch, defaultLegendSet, type Coat, type Platform } from '@keymew/cat';
+import { Cat, COATS, STYLES, coatName, coatSwatch, defaultLegendSet, styleName, type Coat, type Platform } from '@keymew/cat';
 
 const lang = document.documentElement.lang || 'en';
 
@@ -119,6 +119,7 @@ function setupDemo(stage: HTMLElement) {
     coat = c;
     cat.setCoat(c);
     for (const [id, b] of chips) b.setAttribute('aria-pressed', String(id === c.id));
+    drawStyleButtons();
   };
   const firstSix = ['tuxedo', 'orange-tabby', 'brown-tabby', 'calico', 'white', 'blue-gray', 'siamese', 'black'];
   for (const c of COATS) {
@@ -145,6 +146,32 @@ function setupDemo(stage: HTMLElement) {
       grid.appendChild(card);
     }
   }
+
+  // --- art styles -------------------------------------------------------------
+  const styleBox = document.getElementById('styles');
+  let styleId = 'soft';
+  const styleButtons = new Map<string, HTMLButtonElement>();
+  const drawStyleButtons = () => {
+    for (const [id, b] of styleButtons) {
+      b.setAttribute('aria-pressed', String(id === styleId));
+      b.firstChild?.replaceWith(coatSwatch(coat, id));
+    }
+  };
+  for (const st of STYLES) {
+    if (!styleBox) break;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'coat-chip style-chip';
+    b.append(coatSwatch(coat, st.id), styleName(st, lang));
+    b.addEventListener('click', () => {
+      styleId = st.id;
+      cat.setStyle(st.id);
+      drawStyleButtons();
+    });
+    styleButtons.set(st.id, b);
+    styleBox.appendChild(b);
+  }
+  drawStyleButtons();
 
   // --- toggles ----------------------------------------------------------------
   const toggle = (id: string, onChange: (on: boolean) => void) => {
