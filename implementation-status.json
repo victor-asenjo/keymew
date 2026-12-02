@@ -1,0 +1,58 @@
+{
+  "project": "keymew",
+  "version": "0.1.0",
+  "updated": "2026-12-02",
+  "legend": {
+    "done": "implemented and verified",
+    "partial": "implemented, verification incomplete",
+    "awaiting-hardware": "built, not yet run on real hardware",
+    "todo": "not started"
+  },
+  "features": {
+    "typing-paws": "done",
+    "simultaneous-hands": "done",
+    "key-glow-and-names": "done",
+    "mouse-paw-buttons-wheel": "done",
+    "left-handed": "done",
+    "eye-follow-and-pupils": "done",
+    "daydream": "done",
+    "sleep-and-wake": "done",
+    "head-pat": "done",
+    "coats-15": "done",
+    "custom-coats": "done",
+    "gear-themes": "done",
+    "settings-window": "done",
+    "settings-persistence": "done",
+    "privacy-mode": "done",
+    "password-detection-windows": "done",
+    "password-detection-macos": "awaiting-hardware",
+    "click-through-lock": "done",
+    "transparent-click-through": "done",
+    "green-screen": "done",
+    "autostart": "partial",
+    "multi-monitor": "partial",
+    "website-en-es": "done",
+    "website-live-demo": "done"
+  },
+  "platforms": {
+    "windows-x64": { "build": "done", "global-input": "done", "tested-on": "Windows 11 (debug build)" },
+    "macos-universal": { "build": "ci", "global-input": "awaiting-hardware" },
+    "linux-x64": { "build": "ci", "global-input": "x11 tested on Xvfb in CI; wayland via evdev opt-in" },
+    "linux-arm64": { "build": "ci", "global-input": "awaiting-hardware" }
+  },
+  "tests": {
+    "vitest": 30,
+    "cargo": 20,
+    "cargo-ignored-x11": 1,
+    "privacy-check": "pass",
+    "network-audit-windows": "0 tcp, 0 udp",
+    "network-audit-linux": "ci"
+  },
+  "distribution": {
+    "repository": "todo",
+    "release-v0.1.0": "todo",
+    "website": "todo",
+    "portfolio-elpages": "todo",
+    "portfolio-personal": "todo"
+  }
+}

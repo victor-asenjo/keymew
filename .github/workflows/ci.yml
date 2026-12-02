@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  web:
+    name: Renderer, website and privacy checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run privacy-check
+      - run: npm run site:build
+      - run: npm --workspace app run build
+
+  rust:
+    name: Desktop app (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev \
+            xvfb xdotool strace
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: app/src-tauri
+      - run: npm ci
+      - name: Build the app's web side (embedded into the binary)
+        run: npm --workspace app run build
+      - name: Unit tests
+        run: cargo test --manifest-path app/src-tauri/Cargo.toml
+      - name: X11 backend against a real X server (Xvfb)
+        if: runner.os == 'Linux'
+        run: xvfb-run -a cargo test --manifest-path app/src-tauri/Cargo.toml -- --ignored
+      - name: No network crates compiled for any desktop target
+        if: runner.os == 'Linux'
+        run: node scripts/privacy-check.mjs --cargo
+      - name: Network audit (run the app under strace)
+        if: runner.os == 'Linux'
+        run: |
+          cargo build --release --manifest-path app/src-tauri/Cargo.toml --features tauri/custom-protocol
+          Xvfb :99 -screen 0 1280x800x24 &
+          sleep 2
+          DISPLAY=:99 scripts/linux-network-audit.sh app/src-tauri/target/release/keymew

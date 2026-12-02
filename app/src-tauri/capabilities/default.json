@@ -1,0 +1,12 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "What Keymew's own two windows may do. No network, file-system, shell or HTTP permissions are granted.",
+  "windows": ["cat", "settings"],
+  "permissions": [
+    "core:event:default",
+    "core:window:default",
+    "core:window:allow-start-dragging",
+    "core:app:default"
+  ]
+}

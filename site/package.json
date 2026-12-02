@@ -1,0 +1,15 @@
+{
+  "name": "@keymew/site",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node build-pages.mjs && vite",
+    "build": "node build-pages.mjs --prod && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@keymew/cat": "0.1.0"
+  }
+}

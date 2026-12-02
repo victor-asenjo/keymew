@@ -1,0 +1,13 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body.green { background: #00b140; }
+#stage { width: 100vw; height: 100vh; }
+#stage [data-hit="body"] { cursor: move; }
+#stage [data-hit="head"] { cursor: pointer; }
+#stage.patting, #stage.patting * { cursor: grabbing; }

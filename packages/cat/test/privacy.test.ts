@@ -1,0 +1,103 @@
+// @vitest-environment happy-dom
+// Privacy guarantees of the shared cat code: nothing about keys outlives the
+// animation, privacy mode never stores key identities, and no key text stays in the DOM.
+import { describe, expect, it } from 'vitest';
+import { CatBrain } from '../src/brain';
+import { Cat } from '../src/cat';
+import { COATS, GEARS } from '../src/coats';
+import { coatSwatch } from '../src/swatch';
+
+const rnd = () => 0.5;
+
+function run(b: CatBrain, from: number, to: number) {
+  for (let t = from; t <= to; t += 16) b.update(t);
+}
+
+describe('brain retention', () => {
+  it('forgets every key, glow, hover position and gaze target shortly after release', () => {
+    const b = new CatBrain({ random: rnd }, 0);
+    const word = ['KeyS', 'KeyE', 'KeyC', 'KeyR', 'KeyE', 'KeyT'];
+    let t = 100;
+    for (const k of word) {
+      b.keyDown(k, undefined, t);
+      run(b, t, t + 40);
+      b.keyUp(k, undefined, t + 40);
+      t += 80;
+    }
+    run(b, t, t + 2000);
+    const r = b.retained();
+    expect(r.heldCodes).toEqual([]);
+    expect(r.litCodes).toEqual([]);
+    expect(r.hover).toEqual({ L: null, R: null });
+    expect(r.lookKey).toBeNull();
+    expect(r.anon).toEqual({ L: 0, R: 0 });
+  });
+
+  it('keeps no key identity at all in privacy mode', () => {
+    const b = new CatBrain({ random: rnd }, 0);
+    b.setPrivacy(true, 0);
+    b.keyDown('KeyP', undefined, 100);
+    b.keyDown('KeyA', undefined, 110);
+    const p = b.update(150);
+    expect(b.retained().heldCodes).toEqual([]);
+    expect(b.retained().anon).toEqual({ L: 1, R: 1 });
+    expect(p.lit.size).toBe(0);
+    expect(p.paws.L.press + p.paws.R.press).toBeGreaterThan(0); // still animates
+    b.keyUp('KeyP', undefined, 200);
+    b.keyUp('KeyA', undefined, 210);
+    expect(b.retained().anon).toEqual({ L: 0, R: 0 });
+  });
+
+  it('clears held keys the moment privacy mode turns on', () => {
+    const b = new CatBrain({ random: rnd }, 0);
+    b.keyDown('KeyX', undefined, 100);
+    expect(b.retained().heldCodes).toEqual(['KeyX']);
+    b.setPrivacy(true, 120);
+    expect(b.retained().heldCodes).toEqual([]);
+  });
+
+  it('forgets the pointer position once it stops moving', () => {
+    const b = new CatBrain({ random: rnd }, 0);
+    b.pointerAt(123, 456, 100);
+    run(b, 100, 6000);
+    expect(b.retained().pointer).toBeNull();
+  });
+});
+
+describe('rendered cat', () => {
+  it('removes key-name chips from the DOM after their animation', () => {
+    const host = document.createElement('div');
+    document.body.appendChild(host);
+    const cat = new Cat(host, { autoStart: false, random: rnd });
+    cat.keyDown('KeyH');
+    expect(cat.rig.chipTexts()).toEqual(['H']);
+    const t0 = performance.now();
+    cat.step(t0 + 800);
+    expect(cat.rig.chipTexts()).toEqual([]);
+    expect(host.textContent).not.toContain('H');
+    cat.destroy();
+  });
+
+  it('shows no key names in privacy mode, but still animates the paw', () => {
+    const host = document.createElement('div');
+    const cat = new Cat(host, { autoStart: false, privacy: true, random: rnd });
+    cat.keyDown('KeyQ');
+    expect(cat.rig.chipTexts()).toEqual([]);
+    const p = cat.step(performance.now() + 100);
+    expect(p.lit.size).toBe(0);
+    expect(p.paws.L.press).toBeGreaterThan(0.5);
+    cat.destroy();
+  });
+
+  it('draws every coat and gear without errors', () => {
+    const host = document.createElement('div');
+    const cat = new Cat(host, { autoStart: false, random: rnd });
+    for (const c of COATS) {
+      cat.setCoat(c);
+      cat.step(performance.now());
+      expect(coatSwatch(c).querySelector('path')).not.toBeNull();
+    }
+    for (const g of GEARS) cat.setGear(g);
+    cat.destroy();
+  });
+});
