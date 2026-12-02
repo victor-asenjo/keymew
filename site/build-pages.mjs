@@ -10,7 +10,8 @@ const prod = process.argv.includes('--prod');
 
 // The CSP is the strongest privacy claim the site makes: scripts may not open any
 // connection at all. Only added to production builds (Vite's dev server needs one).
-const CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">`;
+// The cat renderer sets dynamic SVG styles; allow style attributes, but not inline style blocks.
+const CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'">`;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fill = (s) => s.replace(/\{\{(\w+)\}\}/g, (_, k) => `${DL}/${FILES[k]}`);

@@ -1,12 +1,14 @@
 @font-face {
   font-family: 'Fredoka';
-  src: url('/fonts/fredoka.woff2') format('woff2');
+  src: url('../public/fonts/fredoka.woff2') format('woff2');
   font-weight: 300 700;
   font-display: swap;
 }
 :root {
   --sky: #d6ebf8;
   --sky-deep: #a9d0ec;
+  --sun: #ffd978;
+  --sun-deep: #f9bf5a;
   --paper: #fbfdff;
   --ink: #1b2440;
   --ink-soft: #4a5573;
@@ -20,8 +22,8 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { background: var(--sky); }
-body { margin: 0; color: var(--ink); font: 15px/1.5 var(--body); }
+html { background: var(--sun); }
+body { margin: 0; min-height: 100vh; background: linear-gradient(180deg, var(--sun) 0, var(--sun) 560px, var(--sun-deep) 100%); color: var(--ink); font: 15px/1.5 var(--body); }
 main { max-width: 620px; margin: 0 auto; padding: 18px 18px 40px; }
 header.top { display: flex; align-items: center; gap: 12px; margin: 4px 0 14px; }
 header.top .mark { width: 52px; height: 46px; flex: none; }

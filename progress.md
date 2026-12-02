@@ -62,3 +62,4 @@ Working log for Keymew 0.1. Machine-readable status: `implementation-status.json
 - 0.2.3: Sketch removed (too close to Soft); styles are Minimalist, Soft and Sticker.
 - 0.2.4: coat swatches redrawn as the flat Minimalist face; old mark assets removed; site body font Figtree.
 - 0.2.5: drag keeps the window clickable until mouse-up; settings renders before input_status and shows start-up errors.
+- 0.2.6: sync window-creating commands deadlocked Windows (blank settings, no drag); now async. Settings background matches the site; Fredoka bundled.

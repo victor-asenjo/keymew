@@ -21,7 +21,7 @@ function setupDownloadButton() {
   const os = detectOS();
   const cta = document.getElementById('cta-download') as HTMLAnchorElement | null;
   if (os) {
-    document.getElementById(`dl-${os}`)?.classList.add('mine');
+    markPlatformCard(os);
     if (cta) {
       const file = cta.dataset[os];
       const label = cta.dataset[`label${os[0]!.toUpperCase()}${os.slice(1)}`];
@@ -29,6 +29,19 @@ function setupDownloadButton() {
       if (label) cta.textContent = label;
     }
   }
+}
+
+function markPlatformCard(os: 'win' | 'mac' | 'linux') {
+  const card = document.getElementById(`dl-${os}`);
+  const heading = card?.querySelector('h3');
+  if (!card || !heading) return;
+
+  card.classList.add('mine');
+  if (heading.querySelector('.platform-label')) return;
+  const label = document.createElement('span');
+  label.className = 'platform-label';
+  label.textContent = lang === 'es' ? 'Tu sistema' : 'Your system';
+  heading.append(' ', label);
 }
 
 /** Map a typed character to a physical key code, for on-screen keyboards that don't report codes. */
@@ -115,10 +128,12 @@ function setupDemo(stage: HTMLElement) {
   const chipBox = document.getElementById('coats');
   const grid = document.getElementById('coat-grid');
   const chips = new Map<string, HTMLButtonElement>();
+  const cards = new Map<string, HTMLButtonElement>();
   const choose = (c: Coat) => {
     coat = c;
     cat.setCoat(c);
     for (const [id, b] of chips) b.setAttribute('aria-pressed', String(id === c.id));
+    for (const [id, b] of cards) b.setAttribute('aria-pressed', String(id === c.id));
     drawStyleButtons();
   };
   const firstSix = ['tuxedo', 'orange-tabby', 'brown-tabby', 'calico', 'white', 'blue-gray', 'siamese', 'black'];
@@ -138,11 +153,13 @@ function setupDemo(stage: HTMLElement) {
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'coat-card';
+      card.setAttribute('aria-pressed', String(c.id === coat.id));
       card.append(coatSwatch(c), name);
       card.addEventListener('click', () => {
         choose(c);
         stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
       });
+      cards.set(c.id, card);
       grid.appendChild(card);
     }
   }
@@ -193,5 +210,5 @@ if (stage) setupDemo(stage);
 else {
   // Other pages: still highlight the visitor's platform.
   const os = detectOS();
-  if (os) document.getElementById(`dl-${os}`)?.classList.add('mine');
+  if (os) markPlatformCard(os);
 }

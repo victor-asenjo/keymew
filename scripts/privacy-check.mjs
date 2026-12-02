@@ -81,6 +81,7 @@ if (csp['connect-src'] !== 'ipc: http://ipc.localhost') fail(`tauri.conf.json: c
 for (const k of ['default-src', 'script-src', 'style-src', 'font-src']) {
   if (csp[k] !== "'self'") fail(`tauri.conf.json: ${k} must be 'self'`);
 }
+if (csp['style-src-attr'] !== "'unsafe-inline'") fail("tauri.conf.json: style-src-attr must allow the renderer's dynamic styles");
 if (conf.plugins?.updater) fail('tauri.conf.json: an updater is configured');
 const caps = JSON.parse(readFileSync(join(root, 'app/src-tauri/capabilities/default.json'), 'utf8'));
 for (const p of caps.permissions) {

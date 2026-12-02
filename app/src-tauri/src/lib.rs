@@ -342,7 +342,7 @@ fn show_context_menu(app: AppHandle, window: WebviewWindow) {
 }
 
 #[tauri::command]
-fn open_settings(app: AppHandle) {
+async fn open_settings(app: AppHandle) {
     open_settings_window(&app);
 }
 
@@ -403,8 +403,9 @@ fn report_error(message: String) {
 }
 
 /// The cat window tells us the language it resolved, and that it is ready.
+/// Async on purpose: building a window from a sync command deadlocks the main thread on Windows.
 #[tauri::command]
-fn cat_ready(app: AppHandle) {
+async fn cat_ready(app: AppHandle) {
     update_geom(&app);
     let state = app.state::<AppState>();
     let welcomed = state.settings.lock().unwrap().welcomed;

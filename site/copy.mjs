@@ -40,7 +40,7 @@ const en = {
   labelsToggle: 'Key names',
   leftyToggle: 'Left-handed',
   demoNote:
-    'This cat runs entirely in your browser. The page is not even allowed to open a network connection (its security policy says <code>connect-src \'none\'</code>).',
+    'The demo runs in your browser. Your typing and pointer movements stay on this device.',
   featuresTitle: 'What it does',
   features: [
     ['A', 'Types along', 'Every key goes to the paw a touch typist would use, and that key lights up on its little keyboard. Type with both hands and both paws go.'],
@@ -197,7 +197,7 @@ const es = {
   labelsToggle: 'Nombres de tecla',
   leftyToggle: 'Zurdo',
   demoNote:
-    'Este gato funciona por completo en tu navegador. La página ni siquiera puede abrir una conexión de red (su política de seguridad dice <code>connect-src \'none\'</code>).',
+    'La demo funciona en tu navegador. Lo que escribes y cómo mueves el puntero se queda en este dispositivo.',
   featuresTitle: 'Qué hace',
   features: [
     ['A', 'Teclea contigo', 'Cada tecla va a la pata que usaría un mecanógrafo, y esa tecla se ilumina en su tecladito. Escribe con las dos manos y se mueven las dos patas.'],

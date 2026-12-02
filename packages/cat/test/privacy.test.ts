@@ -14,6 +14,14 @@ function run(b: CatBrain, from: number, to: number) {
 }
 
 describe('brain retention', () => {
+  it('adds a contrast edge to pale coat swatches', () => {
+    const white = COATS.find((coat) => coat.id === 'white')!;
+    const orange = COATS.find((coat) => coat.id === 'orange-tabby')!;
+
+    expect(coatSwatch(white).querySelector('g[stroke-width="2.5"]')).not.toBeNull();
+    expect(coatSwatch(orange).querySelector('g[stroke-width="2.5"]')).toBeNull();
+  });
+
   it('forgets every key, glow, hover position and gaze target shortly after release', () => {
     const b = new CatBrain({ random: rnd }, 0);
     const word = ['KeyS', 'KeyE', 'KeyC', 'KeyR', 'KeyE', 'KeyT'];

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.6] - 2026-12-03
+
+- Fixed a freeze on Windows that left the settings window blank and stopped the cat from being dragged: the
+  start-up command that opens the welcome window now runs off the main thread.
+- Settings window uses the website's sunny yellow background, and its Fredoka font now ships with the app.
+- Pale coats get a contrast edge in their portraits; the website marks your system's download card.
+
 ## [0.2.5] - 2026-12-02
 
 - Dragging the cat no longer stops halfway: the window stays clickable until you let go of the mouse button.

@@ -13,8 +13,8 @@ function lum(hex: string): number {
 }
 
 /**
- * A small static portrait of a coat: the Minimalist cat's face, flat shapes and no outlines
- * (Soft adds a soft outline, Sticker a white die-cut edge).
+ * A small static portrait of a coat: the Minimalist cat's face and flat shapes.
+ * Pale coats get a contrast edge; Soft and Sticker use their own outlines.
  */
 export function coatSwatch(coat: Coat, style: ArtStyleId | string = '3d'): SVGSVGElement {
   const id = `sw${Math.random().toString(36).slice(2, 8)}`;
@@ -62,6 +62,8 @@ export function coatSwatch(coat: Coat, style: ArtStyleId | string = '3d'): SVGSV
     edge = `<g fill="none" stroke="${shade(coat.base, -0.45)}" stroke-width="5" stroke-linejoin="round">${face('none')}</g>`;
   } else if (style === 'sticker') {
     edge = `<g fill="#fff" stroke="#fff" stroke-width="12" stroke-linejoin="round">${face('#fff')}</g>`;
+  } else if (lum(coat.base) > 0.72) {
+    edge = `<g fill="none" stroke="${ink}" stroke-width="2.5" stroke-linejoin="round">${face('none')}</g>`;
   }
 
   const svg = document.createElementNS(NS, 'svg');
