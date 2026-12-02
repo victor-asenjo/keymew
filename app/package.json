@@ -1,6 +1,6 @@
 {
   "name": "@keymew/app",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -10,7 +10,7 @@
     "tauri": "tauri"
   },
   "dependencies": {
-    "@keymew/cat": "0.1.0",
+    "@keymew/cat": "*",
     "@tauri-apps/api": "^2.13.0"
   },
   "devDependencies": {

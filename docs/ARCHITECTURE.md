@@ -71,7 +71,9 @@ one target per part, chosen by priority (sleep > held key > privacy home key > m
 The frame loop draws at 60 fps while you type or move the pointer. In calm states (idle, daydream, asleep) the
 cat moves in short bursts (a breath, a tail swish, a trail of Zs) plus blinks, ear twitches and glances; between
 them the brain reports `isSettled()` and the loop draws nothing at all, sleeping until `nextEventAt()`. Bursts
-run at 10 fps. Drawing stops entirely when the window or tab is hidden, and the rig only writes SVG attributes
+run at 10 fps; typing draws at 40 fps and pointer-only motion at 24 fps, and values are written at sub-pixel
+precision so invisible changes cause no repaint. The hub sends pointer positions at 60 Hz only near the cat's
+window (10 Hz, and only after an 8 px move, when far away). Drawing stops entirely when the window or tab is hidden, and the rig only writes SVG attributes
 whose values changed. Measured on Windows 11: 4.7 % of one core at true idle; 0.6 % with drawing stopped.
 
 ### Art styles

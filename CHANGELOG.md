@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1] - 2026-12-02
+
+- Much lighter: the cat draws only when something on screen changes, pointer positions are sent at full rate only
+  near the cat, and pointer-only motion animates at 24 fps. On Windows 11, CPU while moving the mouse fell from
+  61 % to 26 % of one core, and at idle to 4.4 % of one core (0.55 % of the whole CPU).
+- Fixed: the tail could get an invalid shape before the first idle burst; a held key no longer lets the cat fall
+  asleep; switching off password detection inside a password field released correctly (from 0.1.0's fixes).
+
 ## [0.1.0] - 2026-12-02
 
 First public release.

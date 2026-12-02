@@ -96,6 +96,10 @@ export class CatBrain {
 
   private lastKeyAt: Record<Hand, number> = { L: -Infinity, R: -Infinity };
   private lastAnyKeyAt = -Infinity;
+  /** When a key last went down (for the host's frame-rate choice; no key identity). */
+  get lastKeyTime(): number {
+    return this.lastAnyKeyAt;
+  }
   private lastMouseAt = -Infinity;
   private lastInputAt: number;
   private privacy = false;
@@ -597,26 +601,25 @@ export class CatBrain {
     }
 
     // ---------------------------------------------------------------- body & tail
+    // Breaths and tail swishes come in short bursts in every state, so between them
+    // nothing moves unless input does, and hosts can skip drawing.
     const calm = state === 'idle' || daydream || asleep;
-    if (!calm) this.nextBurstAt = Math.max(this.nextBurstAt, now + 1500);
-    else if (now >= this.nextBurstAt) {
+    if (now >= this.nextBurstAt) {
       this.burstAt = now;
       this.burstDur = asleep ? 3800 : 2600;
-      this.nextBurstAt = now + this.burstDur + (asleep ? 2600 : 5500) + o.random() * 5000;
+      this.nextBurstAt = now + this.burstDur + (asleep ? 2600 : calm ? 5500 : 3500) + o.random() * 5000;
     }
     const bp = (now - this.burstAt) / this.burstDur;
-    const inBurst = calm && bp >= 0 && bp < 1;
+    const inBurst = bp >= 0 && bp < 1;
     const env = inBurst ? Math.sin(Math.PI * bp) : 0;
-    const breath = (calm ? env : Math.sin((2 * Math.PI * now) / 3400)) * (asleep ? 1.4 : 1) * rm;
+    const breath = env * (asleep ? 1.4 : 1) * rm;
     s.stretch = smooth(s.stretch, daydream ? 1 : 0, 3, dt);
     s.bodyDy = smooth(s.bodyDy, asleep ? 4 : 0, 2.5, dt);
     s.purr = smooth(s.purr, this.pat ? 1 : 0, 6, dt);
     s.rest = smooth(s.rest, asleep ? 1 : drowsy ? 0.35 : 0, asleep ? 1.2 : 4, dt);
     s.curl = smooth(s.curl, this.pat ? 1 : 0, 5, dt);
     const swayAmp = asleep ? 0.12 : daydream ? 0.45 : state === 'active' ? 1.2 : 1;
-    const sway = calm
-      ? (inBurst ? Math.sin(2 * Math.PI * 1.5 * bp) * env * swayAmp * rm : 0)
-      : Math.sin((2 * Math.PI * now) / (state === 'active' ? 1900 : 3000)) * swayAmp * rm;
+    const sway = inBurst ? Math.sin(2 * Math.PI * 1.5 * bp) * env * swayAmp * rm : 0;
 
     s.zzz = smooth(s.zzz, asleep && inBurst && bp < 0.85 ? 1 : 0, 4, dt);
     const thinking = daydream && inBurst;
@@ -661,8 +664,11 @@ export class CatBrain {
       pose.paws.R.lift, pose.head.dx, pose.head.dy, pose.head.rot, pose.look.x, pose.look.y, pose.pupil.dilate, lidVal,
       s.happy, earL, earR, s.flat, mouth, breath, s.bodyDy, s.stretch, purrWobble, sway, s.rest, s.curl, s.mouseDx,
       s.mouseDy, s.mLeft, s.mRight, s.mMiddle, pose.mouse.wheel, s.zzz, s.thought, s.lock, lit.size,
+      [...lit.values()].reduce((a, b) => a + b, 0),
     ];
-    this.settled = calm && !inBurst && sig.length === this.lastSig.length && sig.every((v, i) => Math.abs(v - this.lastSig[i]!) < 0.01);
+    this.settled =
+      !inBurst && !this.pat && state !== 'waking' && state !== 'drowsy' &&
+      sig.length === this.lastSig.length && sig.every((v, i) => Math.abs(v - this.lastSig[i]!) < 0.01);
     this.lastSig = sig;
     return pose;
   }

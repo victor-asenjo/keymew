@@ -74,6 +74,9 @@ pub struct Geom {
     pub x: f64,
     pub y: f64,
     pub scale: f64,
+    /// Window size in logical pixels.
+    pub w: f64,
+    pub h: f64,
 }
 
 /// Settings the hub reads on every event.
@@ -88,7 +91,7 @@ impl Shared {
         Self {
             privacy: AtomicBool::new(privacy),
             detect_passwords: AtomicBool::new(detect_passwords),
-            geom: Mutex::new(Geom { x: 0.0, y: 0.0, scale: 1.0 }),
+            geom: Mutex::new(Geom { x: 0.0, y: 0.0, scale: 1.0, w: 230.0, h: 196.0 }),
         }
     }
 }
@@ -113,6 +116,11 @@ pub trait Backend: Send + Sync {
 }
 
 pub const POINTER_INTERVAL: Duration = Duration::from_millis(16);
+/// Pointer farther than this from the cat's window (logical px) is "far".
+pub const NEAR_MARGIN: f64 = 240.0;
+/// Far pointer: at most 10 updates a second, and only after it moved this far.
+pub const FAR_INTERVAL: Duration = Duration::from_millis(100);
+pub const FAR_MIN_MOVE: f64 = 8.0;
 const WATCHDOG_EVERY: Duration = Duration::from_millis(400);
 const MAX_HOLD_WITHOUT_QUERY: Duration = Duration::from_secs(20);
 
@@ -124,6 +132,7 @@ pub struct Hub {
     pending_pointer: Option<(f64, f64)>,
     pending_motion: (f64, f64),
     last_pointer_emit: Option<Instant>,
+    last_sent: Option<(f64, f64)>,
     pointer_logical: bool,
 }
 
@@ -136,6 +145,7 @@ impl Hub {
             pending_pointer: None,
             pending_motion: (0.0, 0.0),
             last_pointer_emit: None,
+            last_sent: None,
             pointer_logical,
         }
     }
@@ -203,17 +213,20 @@ impl Hub {
         }
     }
 
-    /// Emit at most one pointer update per `POINTER_INTERVAL`.
+    /// Pointer updates go out as often as they matter: up to 60 a second near the cat's
+    /// window (click-through and close-up gaze), at most 10 a second and only after an
+    /// 8 px move when far away. Each update costs a message into the web view, so this
+    /// keeps the app cheap while you use the mouse elsewhere.
     pub fn flush_pointer(&mut self, now: Instant, shared: &Shared, out: &mut Vec<Out>) {
         if self.pending_pointer.is_none() && self.pending_motion == (0.0, 0.0) {
             return;
         }
-        if let Some(last) = self.last_pointer_emit {
-            if now.duration_since(last) < POINTER_INTERVAL {
-                return;
-            }
+        let since = self.last_pointer_emit.map(|t| now.duration_since(t));
+        if since.is_some_and(|d| d < POINTER_INTERVAL) {
+            return;
         }
-        if let Some((x, y)) = self.pending_pointer.take() {
+        let mut emitted = false;
+        if let Some((x, y)) = self.pending_pointer {
             let g = *shared.geom.lock().unwrap();
             let s = if g.scale > 0.0 { g.scale } else { 1.0 };
             let (rx, ry) = if self.pointer_logical {
@@ -221,14 +234,31 @@ impl Hub {
             } else {
                 ((x - g.x) / s, (y - g.y) / s)
             };
-            out.push(Out::Pointer { x: rx, y: ry });
+            let near = rx > -NEAR_MARGIN && ry > -NEAR_MARGIN && rx < g.w + NEAR_MARGIN && ry < g.h + NEAR_MARGIN;
+            let moved = self.last_sent.map_or(f64::INFINITY, |(lx, ly)| (rx - lx).hypot(ry - ly));
+            if near || moved == f64::INFINITY {
+                self.pending_pointer = None;
+                out.push(Out::Pointer { x: rx, y: ry });
+                self.last_sent = Some((rx, ry));
+                emitted = true;
+            } else if moved < FAR_MIN_MOVE {
+                self.pending_pointer = None; // a far, tiny move changes nothing visible
+            } else if since.is_none_or(|d| d >= FAR_INTERVAL) {
+                self.pending_pointer = None;
+                out.push(Out::Pointer { x: rx, y: ry });
+                self.last_sent = Some((rx, ry));
+                emitted = true;
+            }
         }
         if self.pending_motion != (0.0, 0.0) {
             let (dx, dy) = self.pending_motion;
             self.pending_motion = (0.0, 0.0);
             out.push(Out::Motion { dx, dy });
+            emitted = true;
         }
-        self.last_pointer_emit = Some(now);
+        if emitted {
+            self.last_pointer_emit = Some(now);
+        }
     }
 
     /// Release keys whose key-up was lost (lock screen, elevated window, sleep).
@@ -451,7 +481,7 @@ mod tests {
     #[test]
     fn pointer_is_relative_to_the_window_and_rate_limited() {
         let shared = Shared::new(false, true);
-        *shared.geom.lock().unwrap() = Geom { x: 1000.0, y: 500.0, scale: 2.0 };
+        *shared.geom.lock().unwrap() = Geom { x: 1000.0, y: 500.0, scale: 2.0, w: 230.0, h: 196.0 };
         let mut hub = Hub::new(false, false);
         let t0 = Instant::now();
         let mut out = Vec::new();
@@ -469,12 +499,35 @@ mod tests {
     #[test]
     fn macos_pointer_uses_logical_points() {
         let shared = Shared::new(false, true);
-        *shared.geom.lock().unwrap() = Geom { x: 2000.0, y: 1000.0, scale: 2.0 };
+        *shared.geom.lock().unwrap() = Geom { x: 2000.0, y: 1000.0, scale: 2.0, w: 230.0, h: 196.0 };
         let mut hub = Hub::new(true, false);
         let mut out = Vec::new();
         hub.handle(Raw::Pointer { x: 1050.0, y: 520.0 }, Instant::now(), &shared, &mut out);
         hub.flush_pointer(Instant::now(), &shared, &mut out);
         assert_eq!(out, vec![Out::Pointer { x: 50.0, y: 20.0 }]);
+    }
+
+    #[test]
+    fn far_pointer_is_sent_rarely_and_tiny_far_moves_not_at_all() {
+        let shared = Shared::new(false, true);
+        *shared.geom.lock().unwrap() = Geom { x: 0.0, y: 0.0, scale: 1.0, w: 230.0, h: 196.0 };
+        let mut hub = Hub::new(false, false);
+        let t0 = Instant::now();
+        let mut out = Vec::new();
+        let send = |hub: &mut Hub, x: f64, ms: u64, out: &mut Vec<Out>| {
+            hub.handle(Raw::Pointer { x, y: 900.0 }, t0, &shared, out);
+            hub.flush_pointer(t0 + Duration::from_millis(ms), &shared, out);
+        };
+        send(&mut hub, 1500.0, 0, &mut out); // first position always goes out
+        assert_eq!(out.len(), 1);
+        send(&mut hub, 1520.0, 50, &mut out); // far, 20 px, but only 50 ms after the last one: held
+        assert_eq!(out.len(), 1);
+        hub.flush_pointer(t0 + Duration::from_millis(120), &shared, &mut out); // its turn comes
+        assert_eq!(out.len(), 2);
+        send(&mut hub, 1521.0, 400, &mut out); // far and 1 px: dropped
+        assert_eq!(out.len(), 2);
+        send(&mut hub, 100.0, 420, &mut out); // near the window: 60 Hz again
+        assert_eq!(out.len(), 3);
     }
 
     #[test]

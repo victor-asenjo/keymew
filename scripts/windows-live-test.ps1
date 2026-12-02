@@ -6,7 +6,11 @@
 param(
   [Parameter(Mandatory = $true)][string]$Exe,
   [Parameter(Mandatory = $true)][string]$Out,
-  [int]$IdleSeconds = 20
+  [int]$IdleSeconds = 20,
+  # Move the pointer 1 px back and forth at 60 Hz during the CPU window (the 'using the mouse' case).
+  [switch]$Jiggle,
+  # Pixels per jiggle step (1 = barely moving; 30 = a real mouse movement).
+  [int]$JiggleAmp = 1
 )
 $ErrorActionPreference = 'Stop'
 New-Item -ItemType Directory -Force $Out | Out-Null
@@ -24,6 +28,10 @@ public static class KmWin {
   [StructLayout(LayoutKind.Sequential)] public struct LASTINPUTINFO { public uint cbSize; public uint dwTime; }
   [DllImport("user32.dll")] static extern bool GetLastInputInfo(ref LASTINPUTINFO i);
   /// Milliseconds since the last keyboard or mouse input from anyone (injected or real).
+  [DllImport("user32.dll")] static extern void mouse_event(uint f, int dx, int dy, uint d, UIntPtr e);
+  static volatile bool jiggling;
+  public static void StartJiggle(int amp) { jiggling = true; new System.Threading.Thread(() => { int d = amp; while (jiggling) { mouse_event(1, d, 0, 0, UIntPtr.Zero); d = -d; System.Threading.Thread.Sleep(16); } }) { IsBackground = true }.Start(); }
+  public static void StopJiggle() { jiggling = false; }
   public static uint IdleMs() { var i = new LASTINPUTINFO(); i.cbSize = 8; GetLastInputInfo(ref i); return (uint)Environment.TickCount - i.dwTime; }
   // Inject from a worker thread: injecting from the PowerShell main thread was not
   // always delivered to other processes' low-level hooks in testing.
@@ -93,13 +101,16 @@ $main = Get-Process -Id $proc.Id
 # CPU while idle (no input injected).
 $cpu0 = ($procs | ForEach-Object { $_.TotalProcessorTime.TotalMilliseconds } | Measure-Object -Sum).Sum
 $t0 = Get-Date
+if ($Jiggle) { [KmWin]::StartJiggle($JiggleAmp) }
 Start-Sleep -Seconds $IdleSeconds
+if ($Jiggle) { [KmWin]::StopJiggle() }
 $procs = Get-Process -Id $ids -ErrorAction SilentlyContinue
 $cpu1 = ($procs | ForEach-Object { $_.TotalProcessorTime.TotalMilliseconds } | Measure-Object -Sum).Sum
 $elapsed = ((Get-Date) - $t0).TotalMilliseconds
 $cores = [Environment]::ProcessorCount
 $idleMs = [KmWin]::IdleMs()
 $quiet = $idleMs -ge ($IdleSeconds * 1000 - 500)
+if ($Jiggle) { "mode: pointer moving $JiggleAmp px back and forth at 60 Hz for the whole window" }
 "input during the window: $(if ($quiet) { 'none (true idle measurement)' } else { "yes, last input ${idleMs} ms ago (the cat was awake and following it)" })"
 "idle CPU over ${IdleSeconds}s: {0:N2}% of one core ({1:N3}% of all {2} cores)" -f ((($cpu1 - $cpu0) / $elapsed) * 100), ((($cpu1 - $cpu0) / $elapsed / $cores) * 100), $cores
 Save-Shot '06-after-idle'

@@ -40,7 +40,10 @@ function set(e: Element, attrs: Attrs) {
   for (const k in attrs) attr(e, k, String(attrs[k]));
 }
 
-const f = (n: number) => (Math.round(n * 100) / 100).toString();
+// Positions, angles and opacities are written to 0.1: finer changes are invisible (under a
+// pixel) and would only make the browser repaint. Scales keep three decimals (breathing).
+const f = (n: number) => (Math.round(n * 10) / 10).toString();
+const fs = (n: number) => (Math.round(n * 1000) / 1000).toString();
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 // --- static shapes (head-local coordinates, head centre at 0,0) --------------
@@ -737,6 +740,11 @@ export class CatRig {
     h.live = true;
   }
 
+  /** True while key-name chips or hearts are still animating. */
+  hasLiveEffects(): boolean {
+    return this.chips.some((c) => c.live) || this.hearts.some((h) => h.live);
+  }
+
   /** Remove any chip text immediately (privacy toggles). */
   clearChips() {
     for (const ch of this.chips) {
@@ -773,7 +781,7 @@ export class CatRig {
     const bScaleY = 1 + 0.012 * p.body.breath + 0.035 * p.body.stretch - 0.05 * p.tail.rest;
     const bodyDy = p.body.dy;
     set(this.bodyG, {
-      transform: `translate(${f(p.body.purr * 0.4)} ${f(bodyDy)}) translate(200 276) scale(1 ${f(bScaleY)}) translate(-200 -276)`,
+      transform: `translate(${f(p.body.purr * 0.4)} ${f(bodyDy)}) translate(200 276) scale(1 ${fs(bScaleY)}) translate(-200 -276)`,
     });
     const shoulderLift = (bScaleY - 1) * 90;
 
@@ -877,7 +885,7 @@ export class CatRig {
       attr(e.closed, 'opacity', closed ? '1' : '0');
       if (!closed && bead) {
         const k = 1 + 0.22 * dil;
-        attr(e.bead, 'transform', `translate(${f(p.pupil.x * 0.8)} ${f(p.pupil.y * 0.8)}) scale(${f(k)} ${f(k * (1 - lid * 0.85))})`);
+        attr(e.bead, 'transform', `translate(${f(p.pupil.x * 0.8)} ${f(p.pupil.y * 0.8)}) scale(${fs(k)} ${fs(k * (1 - lid * 0.85))})`);
       }
       if (closed) {
         const cy = lerp(8, -9, p.lids.happy);
@@ -915,7 +923,7 @@ export class CatRig {
       const zy = hy - 74 - ph * 46;
       const sc = 0.8 + ph * 0.9;
       set(this.zzz[i]!, {
-        transform: `translate(${f(zx)} ${f(zy)}) scale(${f(sc)}) rotate(-8)`,
+        transform: `translate(${f(zx)} ${f(zy)}) scale(${fs(sc)}) rotate(-8)`,
         opacity: f(p.zzzT > 0 ? p.zzz * Math.sin(Math.PI * ph) : 0),
       });
     }
@@ -923,7 +931,7 @@ export class CatRig {
     // Daydream bubble.
     set(this.thought, {
       opacity: f(p.thought),
-      transform: `translate(${f(hx - 78)} ${f(hy - 66 + Math.sin(now / 700) * 2)}) scale(${f(0.7 + 0.3 * p.thought)})`,
+      transform: `translate(${f(hx - 78)} ${f(hy - 66 + Math.sin(now / 700) * 2)}) scale(${fs(0.7 + 0.3 * p.thought)})`,
     });
 
     // Hearts.
@@ -937,7 +945,7 @@ export class CatRig {
       }
       set(ht.path, {
         opacity: f(Math.min(1, (1 - k) * 2)),
-        transform: `translate(${f(ht.x + Math.sin(k * 7) * 4)} ${f(hy - 70 - k * 40)}) scale(${f(0.7 + k * 0.4)})`,
+        transform: `translate(${f(ht.x + Math.sin(k * 7) * 4)} ${f(hy - 70 - k * 40)}) scale(${fs(0.7 + k * 0.4)})`,
       });
     }
 
@@ -954,7 +962,7 @@ export class CatRig {
       const pop = k < 0.15 ? 0.7 + (k / 0.15) * 0.35 : 1.05 - Math.min(0.05, (k - 0.15) * 0.2);
       set(ch.g, {
         opacity: f(k < 0.7 ? 1 : (1 - k) / 0.3),
-        transform: `translate(${f(ch.x)} ${f(ch.y - 14 * Math.sqrt(k))}) scale(${f(pop)})`,
+        transform: `translate(${f(ch.x)} ${f(ch.y - 14 * Math.sqrt(k))}) scale(${fs(pop)})`,
       });
     }
   }

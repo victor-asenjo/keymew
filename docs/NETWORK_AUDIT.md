@@ -60,7 +60,13 @@ or run `scripts/linux-network-audit.sh /usr/bin/keymew` from a checkout (needs `
 |---|---|
 | Memory | `keymew.exe` 5.8 MB private; whole tree incl. WebView2 ≈ 160–170 MB private |
 | Idle CPU, first build (continuous 30 fps) | 33 % of one core |
-| Idle CPU, event-driven calm frames (current) | **4.7 % of one core ≈ 0.6 % of an 8-core CPU** (no input during the 40 s window, checked with `GetLastInputInfo`) |
+| Idle CPU, 0.1.1 (draw only on change) | **4.4 % of one core ≈ 0.55 % of an 8-core CPU** (no input during the window, checked with `GetLastInputInfo`) |
+| Mouse moving far from the cat (30 px back and forth at 60 Hz, `-Jiggle -JiggleAmp 30`) | 0.1.0: 60.9 % of one core; **0.1.1: 25.7 % ≈ 3.2 % of an 8-core CPU** |
 | Same app with drawing stopped (baseline) | 0.6 % of one core |
+
+Where the cost goes: each drawn frame of a transparent WebView2 window costs several milliseconds of CPU, and each
+pointer message into the web view costs about as much again. 0.1.1 therefore draws only when the pose changes
+(and only to sub-pixel precision), sends pointer positions at 60 Hz only near the cat (10 Hz and 8 px steps when
+far), and animates pointer-only motion at 24 fps (typing at 40 fps).
 
 Memory is dominated by the system's WebView2 runtime, which is shared with other WebView2 apps.

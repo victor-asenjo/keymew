@@ -217,13 +217,23 @@ describe('calm frames (event-driven idle)', () => {
     expect(b.nextEventAt(20_000)).toBeLessThanOrEqual(25_000);
   });
 
-  it('never settles while a key is held', () => {
+  it('draws while a paw moves, rests once it holds still, and moves again on the next key', () => {
     const b = new CatBrain({ random: rnd }, 0);
     b.keyDown('KeyA', undefined, 100);
-    for (let t = 100; t < 3000; t += 16) {
+    for (let t = 116; t < 250; t += 16) {
       b.update(t);
-      expect(b.isSettled()).toBe(false);
+      expect(b.isSettled()).toBe(false); // the paw is travelling to the key
     }
+    let settledWhileHeld = false;
+    for (let t = 250; t < 3000; t += 16) {
+      b.update(t);
+      if (b.isSettled()) settledWhileHeld = true;
+    }
+    expect(settledWhileHeld).toBe(true); // a paw resting on a held key needs no frames
+    b.keyDown('KeyK', undefined, 3000);
+    b.update(3016);
+    expect(b.isSettled()).toBe(false);
+    expect(b.stateAt(3016)).toBe('active');
   });
 
   it('floats a trail of Zs in each sleepy burst', () => {

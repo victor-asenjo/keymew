@@ -30,7 +30,7 @@ export interface CatOptions extends Partial<Omit<BrainOptions, 'random'>> {
 // Frame rate per state: full speed only while something is happening. Breathing,
 // tail sway and floating Zs are slow motions that read fine at low rates.
 const FPS: Record<CatState, number> = {
-  active: 60, waking: 60, idle: 10, daydream: 10, drowsy: 15, asleep: 10,
+  active: 40, waking: 40, idle: 10, daydream: 10, drowsy: 15, asleep: 10,
 };
 
 export class Cat {
@@ -44,8 +44,8 @@ export class Cat {
   private rafId = 0;
   private timer: ReturnType<typeof setTimeout> | 0 = 0;
   private lastFrame = -Infinity;
-  /** Full frame rate until this time after any input (without faking the state). */
-  private boostUntil = -Infinity;
+  /** Input arrived since the last frame: draw the next one right away. */
+  private pendingInput = false;
   private stopped = true;
   private state: CatState = 'idle';
   private lastHeartAt = -Infinity;
@@ -243,15 +243,19 @@ export class Cat {
   }
 
   private fps(): number {
-    return this.brain.patting || performance.now() < this.boostUntil ? 60 : FPS[this.state];
+    if (this.brain.patting) return 40;
+    // Pointer-only motion (the gaze, the little mouse) reads fine at 24 fps; typing gets 40.
+    if (this.state === 'active' && performance.now() - this.brain.lastKeyTime > 1200) return 24;
+    return FPS[this.state];
   }
 
   private tick = () => {
     this.rafId = 0;
     if (this.stopped) return;
     const now = performance.now();
-    if (now - this.lastFrame >= 1000 / this.fps() - 4) {
+    if (this.pendingInput || now - this.lastFrame >= 1000 / this.fps() - 4) {
       this.lastFrame = now;
+      this.pendingInput = false;
       this.step(now);
     }
     this.schedule();
@@ -260,8 +264,8 @@ export class Cat {
   private schedule() {
     if (this.stopped || this.rafId || this.timer) return;
     const now = performance.now();
-    // Calm and nothing moving: sleep until the next blink, twitch, burst or state change.
-    if (!this.brain.patting && now >= this.boostUntil && this.brain.isSettled()) {
+    // Nothing moving: sleep until input, or the next blink, twitch, burst or state change.
+    if (!this.pendingInput && !this.brain.patting && this.brain.isSettled() && !this.rig.hasLiveEffects()) {
       const wait = Math.min(5000, Math.max(16, this.brain.nextEventAt(now) - now));
       this.timer = setTimeout(() => {
         this.timer = 0;
@@ -271,7 +275,7 @@ export class Cat {
       return;
     }
     const fps = this.fps();
-    if (fps >= 50) {
+    if (fps >= 30 || this.pendingInput) {
       this.rafId = requestAnimationFrame(this.tick);
     } else {
       const wait = Math.max(0, 1000 / fps - (performance.now() - this.lastFrame) - 2);
@@ -289,7 +293,7 @@ export class Cat {
       clearTimeout(this.timer);
       this.timer = 0;
     }
-    this.boostUntil = performance.now() + 300;
+    this.pendingInput = true;
     this.schedule();
   }
 
