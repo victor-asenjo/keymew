@@ -4,7 +4,7 @@ import { CatRig } from './rig';
 import { styleById, type ArtStyleId } from './styles';
 
 /** A small static portrait of a coat (the cat's head), drawn by the real rig. */
-export function coatSwatch(coat: Coat, style: ArtStyleId | string = 'soft'): SVGSVGElement {
+export function coatSwatch(coat: Coat, style: ArtStyleId | string = '3d'): SVGSVGElement {
   const tmp = document.createElement('div');
   const rig = new CatRig(tmp);
   rig.setStyle(styleById(style));

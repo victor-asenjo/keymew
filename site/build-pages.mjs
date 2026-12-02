@@ -32,6 +32,8 @@ function layout(t, page, body) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+${page === 'home' ? `<script defer src="${root}three.min.js"></script>
+<script defer src="${root}cat.js"></script>` : ''}
 ${prod ? CSP : ''}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(t.description)}">
@@ -45,7 +47,7 @@ ${prod ? CSP : ''}
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:image" content="${SITE}og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#d6ebf8">
+<meta name="theme-color" content="#ffd978">
 <link rel="icon" type="image/svg+xml" href="${root}src/assets/favicon.svg">
 <link rel="apple-touch-icon" href="${root}src/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="${root}src/style.css">

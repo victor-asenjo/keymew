@@ -3,7 +3,7 @@
 // key position (independent of the active keyboard layout). Nothing here ever sees
 // the character a key produces.
 import layout from './layout.json';
-import { KB } from './geometry';
+import { KB, keyboardPoint } from './geometry';
 
 export type Hand = 'L' | 'R';
 export type HandOrThumb = Hand | 'T';
@@ -45,16 +45,36 @@ export function isKnownKey(code: string): boolean {
   return byCode.has(code) || extraByCode.has(code);
 }
 
+/**
+ * The cat faces the viewer, so its keyboard is turned 180°: the space bar is nearest
+ * the cat and a key on the left of your keyboard shows on the right of the screen.
+ * These give a key's drawn column (left edge, in units) and row on screen.
+ */
+export function drawnX(def: KeyDef): number {
+  return KB.cols - def.x - def.w;
+}
+export function drawnRow(def: KeyDef): number {
+  return KB.rows - 1 - def.r;
+}
+
 /** Centre of a drawn key in scene (viewBox) units. */
 export function keyCenter(def: KeyDef): { x: number; y: number } {
-  return {
-    x: KB.x0 + (def.x + def.w / 2) * KB.unit,
-    y: KB.y0 + (def.r + 0.5) * KB.rowH,
-  };
+  return keyboardPoint(
+    KB.x0 + (drawnX(def) + def.w / 2) * KB.unit,
+    KB.y0 + (drawnRow(def) + 0.5) * KB.rowH,
+  );
+}
+
+/**
+ * The paw (by screen side) for one of the user's hands. The cat mirrors you: your left
+ * hand is its left paw, which shows on the right of the screen.
+ */
+export function pawFor(h: HandOrThumb): HandOrThumb {
+  return h === 'L' ? 'R' : h === 'R' ? 'L' : 'T';
 }
 
 /** The home-row key each paw uses when key names are hidden (privacy mode). */
-export const HOME_KEY: Record<Hand, string> = { L: 'KeyF', R: 'KeyJ' };
+export const HOME_KEY: Record<Hand, string> = { L: 'KeyJ', R: 'KeyF' };
 
 // ---------------------------------------------------------------------------
 // Key legends. These are static tables: the label printed on a physical key in

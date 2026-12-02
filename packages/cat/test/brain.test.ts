@@ -15,16 +15,17 @@ function run(b: CatBrain, from: number, to: number): Pose {
 const center = (code: string) => keyCenter(drawnKeyFor(code)!);
 
 describe('typing', () => {
-  it('moves the left paw onto a left-hand key and lights it', () => {
+  // The cat faces you and mirrors you: your left hand is its left paw, on the right of the screen.
+  it("moves the cat's left paw (screen right) onto a left-hand key and lights it", () => {
     const b = new CatBrain({ random: rnd }, 0);
-    expect(b.keyDown('KeyA', undefined, 100)).toBe('L');
+    expect(b.keyDown('KeyA', undefined, 100)).toBe('R');
     const p = run(b, 100, 300);
     const a = center('KeyA');
-    expect(Math.abs(p.paws.L.x - a.x)).toBeLessThan(1.5);
-    expect(p.paws.L.press).toBeGreaterThan(0.9);
+    expect(Math.abs(p.paws.R.x - a.x)).toBeLessThan(1.5);
+    expect(p.paws.R.press).toBeGreaterThan(0.9);
     expect(p.lit.get('KeyA')).toBe(1);
-    // The right paw stayed where it was.
-    expect(Math.abs(p.paws.R.x - PAW_REST.R.x)).toBeLessThan(1);
+    // The other paw stayed where it was.
+    expect(Math.abs(p.paws.L.x - PAW_REST.L.x)).toBeLessThan(1);
   });
 
   it('presses with both paws at once for simultaneous left and right keys', () => {
@@ -32,10 +33,10 @@ describe('typing', () => {
     b.keyDown('KeyF', undefined, 100);
     b.keyDown('KeyJ', undefined, 105);
     const p = run(b, 100, 300);
-    expect(p.paws.L.press).toBeGreaterThan(0.9);
     expect(p.paws.R.press).toBeGreaterThan(0.9);
-    expect(Math.abs(p.paws.L.x - center('KeyF').x)).toBeLessThan(1.5);
-    expect(Math.abs(p.paws.R.x - center('KeyJ').x)).toBeLessThan(1.5);
+    expect(p.paws.L.press).toBeGreaterThan(0.9);
+    expect(Math.abs(p.paws.R.x - center('KeyF').x)).toBeLessThan(1.5);
+    expect(Math.abs(p.paws.L.x - center('KeyJ').x)).toBeLessThan(1.5);
     expect(p.lit.has('KeyF') && p.lit.has('KeyJ')).toBe(true);
   });
 
@@ -44,10 +45,10 @@ describe('typing', () => {
     b.keyDown('ShiftLeft', undefined, 100);
     b.keyDown('KeyS', undefined, 200);
     let p = run(b, 100, 400);
-    expect(Math.abs(p.paws.L.x - center('KeyS').x)).toBeLessThan(1.5);
+    expect(Math.abs(p.paws.R.x - center('KeyS').x)).toBeLessThan(1.5);
     b.keyUp('KeyS', undefined, 400);
     p = run(b, 400, 700);
-    expect(Math.abs(p.paws.L.x - center('ShiftLeft').x)).toBeLessThan(1.5);
+    expect(Math.abs(p.paws.R.x - center('ShiftLeft').x)).toBeLessThan(1.5);
     expect(p.lit.has('ShiftLeft')).toBe(true);
   });
 
@@ -57,47 +58,47 @@ describe('typing', () => {
     run(b, 100, 200);
     b.keyUp('KeyL', undefined, 200);
     const p = run(b, 200, 300);
-    expect(p.paws.R.press).toBeLessThan(0.1);
-    expect(p.paws.R.lift).toBeGreaterThan(0.5);
+    expect(p.paws.L.press).toBeLessThan(0.1);
+    expect(p.paws.L.lift).toBeGreaterThan(0.5);
     const later = run(b, 300, 1500);
     expect(later.lit.size).toBe(0);
-    expect(Math.abs(later.paws.R.x - PAW_REST.R.x)).toBeLessThan(3);
+    expect(Math.abs(later.paws.L.x - PAW_REST.L.x)).toBeLessThan(3);
   });
 
   it('ignores auto-repeat', () => {
     const b = new CatBrain({ random: rnd }, 0);
-    expect(b.keyDown('KeyD', undefined, 100)).toBe('L');
+    expect(b.keyDown('KeyD', undefined, 100)).toBe('R');
     expect(b.keyDown('KeyD', undefined, 140)).toBeNull();
   });
 
   it('gives the space bar to the free paw', () => {
     const b = new CatBrain({ random: rnd }, 0);
     b.keyDown('KeyJ', undefined, 100);
-    expect(b.keyDown('Space', undefined, 110)).toBe('L');
+    expect(b.keyDown('Space', undefined, 110)).toBe('R');
     const c = new CatBrain({ random: rnd }, 0);
     c.keyDown('KeyF', undefined, 100);
-    expect(c.keyDown('Space', undefined, 110)).toBe('R');
+    expect(c.keyDown('Space', undefined, 110)).toBe('L');
   });
 });
 
 describe('mouse', () => {
-  it('puts the mouse paw on the mouse and shows button presses', () => {
+  it('puts the mouse paw on the mouse (mirrored: the cat faces the viewer) and shows button presses', () => {
     const b = new CatBrain({ random: rnd }, 0);
     b.pointerAt(500, 500, 100);
     b.pointerAt(520, 510, 120);
     b.mouseButton('left', true, 130);
     const p = run(b, 130, 700);
-    expect(Math.abs(p.paws.R.x - MOUSE_AT.right.x)).toBeLessThan(8);
+    expect(Math.abs(p.paws.L.x - MOUSE_AT.left.x)).toBeLessThan(8);
     expect(p.mouse.left).toBeGreaterThan(0.9);
     b.mouseButton('left', false, 700);
     expect(run(b, 700, 900).mouse.left).toBeLessThan(0.1);
   });
 
-  it('uses the left paw and a left-side mouse when left-handed', () => {
+  it('uses the screen-right paw and mouse when left-handed', () => {
     const b = new CatBrain({ random: rnd, mouseSide: 'left' }, 0);
     b.mouseButton('right', true, 100);
     const p = run(b, 100, 700);
-    expect(Math.abs(p.paws.L.x - MOUSE_AT.left.x)).toBeLessThan(8);
+    expect(Math.abs(p.paws.R.x - MOUSE_AT.right.x)).toBeLessThan(8);
   });
 
   it('dilates the pupils when the pointer comes close', () => {

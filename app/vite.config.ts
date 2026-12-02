@@ -6,6 +6,7 @@ const r = (p: string) => resolve(import.meta.dirname, p);
 export default defineConfig({
   root: import.meta.dirname,
   clearScreen: false,
+  publicDir: r('../packages/cat/vendor'),
   server: { port: 5182, strictPort: true },
   build: {
     outDir: r('dist'),

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import layout from '../src/layout.json';
+import { CX, KB, keyboardPoint } from '../src/geometry';
 import { KEYS, defaultLegendSet, drawnKeyFor, handFor, isKnownKey, legendFor } from '../src/keys';
 
 describe('keyboard layout', () => {
@@ -18,6 +19,14 @@ describe('keyboard layout', () => {
   it('gives every key a unique code', () => {
     const codes = new Set(KEYS.map((k) => k.code));
     expect(codes.size).toBe(KEYS.length);
+  });
+
+  it('projects the far keyboard edge narrower than the near edge', () => {
+    const far = keyboardPoint(KB.x0, KB.y0);
+    const near = keyboardPoint(KB.x0, KB.y0 + (KB.rows - 0.5) * KB.rowH);
+    expect(Math.abs(far.x - CX)).toBeLessThan(Math.abs(KB.x0 - CX));
+    expect(Math.abs(near.x - CX)).toBeGreaterThan(Math.abs(far.x - CX));
+    expect(near.y).toBeGreaterThan(far.y);
   });
 
   it('maps every extra key onto a drawn key', () => {

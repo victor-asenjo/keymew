@@ -37,6 +37,8 @@ Working log for Keymew 0.1. Machine-readable status: `implementation-status.json
   portable exe was downloaded, checksum-verified and live-tested (0 TCP/UDP).
 - 0.1.1: draw only on change, adaptive pointer rate (60 Hz near the cat, 10 Hz far), pointer-only motion at 24 fps.
   Windows 11: mouse moving far away 60.9 % -> 25.7 % of one core; true idle 4.4 % (0.55 % of all cores).
+- 0.2.0: Minimalist (Three.js) style as default, with petting and visible clicks; the cat faces and mirrors the
+  user (keyboard and mouse turned 180°); SVG styles redrawn to the same layout; new icon, site look and preview image.
 - Linux CI network audit passes (strace: only AF_UNIX sockets); X11 input test passes on Xvfb.
 - Website live at https://victor-asenjo.github.io/keymew/ (EN/ES, demo with styles, guide with real settings shots).
 - elPagès hub: "Desktop apps" section with Keymew, deployed. Incident: my first deploy came from a local clone five

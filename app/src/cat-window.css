@@ -7,7 +7,7 @@ html, body {
   -webkit-user-select: none;
 }
 body.green { background: #00b140; }
-#stage { width: 100vw; height: 100vh; }
+#stage { position: relative; width: 100vw; height: 100vh; }
 #stage [data-hit="body"] { cursor: move; }
 #stage [data-hit="head"] { cursor: pointer; }
 #stage.patting, #stage.patting * { cursor: grabbing; }

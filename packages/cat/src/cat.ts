@@ -3,15 +3,15 @@
 // pats with the pointer. Hosts (the desktop app, the website demo) feed it input.
 import { CatBrain, type BrainOptions, type CatState, type Pose } from './brain';
 import { COATS, GEARS, type Coat, type Gear } from './coats';
-import { handFor, legendFor, type HandOrThumb, type LegendSet, type Platform } from './keys';
+import { handFor, legendFor, pawFor, type Hand, type HandOrThumb, type LegendSet, type Platform } from './keys';
 import { CatRig } from './rig';
-import { styleById, type ArtStyleId } from './styles';
+import { DEFAULT_STYLE_ID, styleById, type ArtStyleId } from './styles';
 import { HEAD } from './geometry';
 
 export interface CatOptions extends Partial<Omit<BrainOptions, 'random'>> {
   coat?: Coat;
   gear?: Gear;
-  /** Art style: 'soft' (default), 'flat', 'sketch' or 'sticker'. */
+  /** Art style: '3d' (default), 'soft', 'flat', 'sketch' or 'sticker'. */
   style?: ArtStyleId;
   /** Show floating key-name chips. */
   labels?: boolean;
@@ -50,6 +50,9 @@ export class Cat {
   private state: CatState = 'idle';
   private lastHeartAt = -Infinity;
   private patPointer: number | null = null;
+  private rendererKeys = new Set<string>();
+  private rendererButtons = new Set<string>();
+  private anonymousRendererKeys: Record<Hand, string[]> = { L: [], R: [] };
   private onBodyPointerDown?: (e: PointerEvent) => void;
   private onState?: (s: CatState) => void;
   private random: () => number;
@@ -59,9 +62,9 @@ export class Cat {
     this.random = o.random ?? Math.random;
     const now = performance.now();
     this.brain = new CatBrain({ ...o, random: this.random }, now);
-    this.rig = new CatRig(host);
+    this.rig = new CatRig(host, { referenceStyle: true });
     this.rig.setMouseSide(this.brain.opts.mouseSide);
-    this.rig.setStyle(styleById(o.style ?? 'soft'));
+    this.rig.setStyle(styleById(o.style ?? DEFAULT_STYLE_ID));
     this.rig.setCoat(o.coat ?? COATS[1]!);
     this.rig.setGear(o.gear ?? GEARS[0]!);
     this.labels = o.labels ?? true;
@@ -69,6 +72,7 @@ export class Cat {
     this.platform = o.platform ?? 'win';
     this.privacy = o.privacy ?? false;
     this.brain.setPrivacy(this.privacy, now);
+    this.rig.setLabels(this.labels && !this.privacy);
     this.onBodyPointerDown = o.onBodyPointerDown;
     this.onState = o.onState;
     this.rig.svg.addEventListener('pointerdown', this.onPointerDown);
@@ -88,6 +92,13 @@ export class Cat {
     // Decide the paw first, then drop the key's identity if it must stay hidden.
     const h = hand ?? (code ? handFor(code) : undefined);
     const used = this.brain.keyDown(hidden ? null : code, h, now);
+    if (used) {
+      const visualCode = hidden ? this.anonymousVisualCode(used) : code;
+      if (visualCode) {
+        this.rendererKeys.add(visualCode);
+        this.syncRendererInput();
+      }
+    }
     if (used && code && this.labels && !hidden) {
       this.rig.spawnChip(code, legendFor(code, this.legend, this.platform), now);
     }
@@ -96,12 +107,25 @@ export class Cat {
 
   keyUp(code: string | null, hand?: HandOrThumb) {
     const h = hand ?? (code ? handFor(code) : undefined);
-    this.brain.keyUp(this.privacy || this.secure ? null : code, h, performance.now());
+    const hidden = this.privacy || this.secure;
+    this.brain.keyUp(hidden ? null : code, h, performance.now());
+    if (hidden) {
+      const side = pawFor(h ?? 'R') === 'L' ? 'L' : 'R';
+      const visualCode = this.anonymousRendererKeys[side].pop();
+      if (visualCode) this.rendererKeys.delete(visualCode);
+    } else if (code) {
+      this.rendererKeys.delete(code);
+    }
+    this.syncRendererInput();
     this.kick();
   }
 
   clearKeys() {
     this.brain.clearKeys(performance.now());
+    this.rendererKeys.clear();
+    this.anonymousRendererKeys.L = [];
+    this.anonymousRendererKeys.R = [];
+    this.syncRendererInput();
     this.kick();
   }
 
@@ -124,6 +148,9 @@ export class Cat {
 
   mouseButton(button: 'left' | 'right' | 'middle', down: boolean) {
     this.brain.mouseButton(button, down, performance.now());
+    if (down) this.rendererButtons.add(button);
+    else this.rendererButtons.delete(button);
+    this.syncRendererInput();
     this.kick();
   }
 
@@ -157,6 +184,7 @@ export class Cat {
 
   setLabels(on: boolean) {
     this.labels = on;
+    this.rig.setLabels(on && !this.privacy && !this.secure);
     if (!on) this.rig.clearChips();
   }
 
@@ -166,22 +194,33 @@ export class Cat {
   }
 
   setPrivacy(on: boolean) {
+    const changed = on !== this.privacy;
     this.privacy = on;
     this.brain.setPrivacy(on, performance.now());
-    if (on) this.rig.clearChips();
+    if (on && changed) {
+      this.clearRendererKeys();
+      this.rig.clearChips();
+    }
+    this.rig.setLabels(this.labels && !this.privacy && !this.secure);
     this.kick();
   }
 
   /** Secure input (a password field) is active: behave like privacy mode. */
   setSecure(on: boolean) {
+    const changed = on !== this.secure;
     this.secure = on;
     this.brain.setSecure(on, performance.now());
-    if (on) this.rig.clearChips();
+    if (on && changed) {
+      this.clearRendererKeys();
+      this.rig.clearChips();
+    }
+    this.rig.setLabels(this.labels && !this.privacy && !this.secure);
     this.kick();
   }
 
   sleepNow() {
     this.brain.sleepNow(performance.now());
+    this.rig.sleepNow();
     this.kick();
   }
 
@@ -191,6 +230,7 @@ export class Cat {
 
   /** Which part of the cat is under a client point: 'head', 'body' or null (transparent). */
   hitTest(clientX: number, clientY: number): 'head' | 'body' | null {
+    if (this.rig.usesReference) return this.rig.referenceHit(clientX, clientY);
     const doc = this.rig.svg.ownerDocument;
     const e = doc.elementFromPoint(clientX, clientY);
     if (!e || !this.rig.svg.contains(e)) return null;
@@ -219,13 +259,17 @@ export class Cat {
     this.stop();
     this.rig.clearChips();
     this.brain.clearKeys(performance.now());
-    this.rig.svg.remove();
+    this.clearRendererKeys();
+    this.rendererButtons.clear();
+    this.syncRendererInput();
+    this.rig.destroy();
   }
 
   /** Advance and draw one frame. */
   step(now: number): Pose {
     const pose = this.brain.update(now);
     if (pose.state !== this.state) {
+      if (pose.state === 'asleep') this.rig.sleepNow();
       this.state = pose.state;
       this.onState?.(pose.state);
     }
@@ -297,6 +341,28 @@ export class Cat {
     this.schedule();
   }
 
+  private anonymousVisualCode(hand: Hand): string | null {
+    // `hand` is a paw by screen side; the screen-left paw is the cat's right paw.
+    const candidates = hand === 'R'
+      ? ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG']
+      : ['KeyH', 'KeyJ', 'KeyK', 'KeyL', 'Semicolon'];
+    const code = candidates.find((candidate) => !this.rendererKeys.has(candidate));
+    if (!code) return null;
+    this.anonymousRendererKeys[hand].push(code);
+    return code;
+  }
+
+  private clearRendererKeys() {
+    this.rendererKeys.clear();
+    this.anonymousRendererKeys.L = [];
+    this.anonymousRendererKeys.R = [];
+    this.syncRendererInput();
+  }
+
+  private syncRendererInput() {
+    this.rig.setInput(this.rendererKeys, this.rendererButtons);
+  }
+
   // ------------------------------------------------------------------ pats
 
   private toScene(clientX: number, clientY: number): { x: number; y: number } | null {
@@ -311,7 +377,10 @@ export class Cat {
 
   private onPointerDown = (e: PointerEvent) => {
     if (e.button !== 0) return;
-    const part = (e.target as Element | null)?.closest?.('[data-hit]')?.getAttribute('data-hit');
+    // The 3D renderer draws a different silhouette: ask it what is under the pointer.
+    const part = this.rig.usesReference
+      ? this.rig.referenceHit(e.clientX, e.clientY)
+      : (e.target as Element | null)?.closest?.('[data-hit]')?.getAttribute('data-hit');
     if (part === 'head') {
       const pt = this.toScene(e.clientX, e.clientY);
       if (!pt) return;
@@ -323,6 +392,7 @@ export class Cat {
         /* capture is best-effort */
       }
       this.brain.patStart(pt.x, pt.y, performance.now());
+      this.rig.referencePetStart(e.clientX, e.clientY);
       this.kick();
     } else if (part === 'body') {
       this.onBodyPointerDown?.(e);
@@ -339,6 +409,7 @@ export class Cat {
     if (this.patPointer !== e.pointerId) return;
     this.patPointer = null;
     this.brain.patEnd(performance.now());
+    this.rig.referencePetEnd();
     this.kick();
   };
 }

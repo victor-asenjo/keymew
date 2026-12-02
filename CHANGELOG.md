@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.2.0] - 2026-12-02
+
+- New default style, Minimalist: a soft 3D cat drawn with Three.js. Petting works on it (it squints and leans into
+  your hand), and clicks show: its paw stays on the back of the mouse and the pressed button lights up while held.
+  Its body stays upright and the arm reaches for the mouse.
+- The cat now faces you and mirrors you: its keyboard is turned round (space bar nearest the cat), your left hand is
+  its left paw on the right of the screen, and its mouse is turned so the buttons point towards you.
+- Soft, Flat, Sketch and Sticker follow the same layout: a smaller cat sitting upright behind a low keyboard, no desk
+  mat, hind feet beside the body, tapered front legs, and paws that rest in front of the keyboard.
+- New app and website icon in the Minimalist style; new website look (sunny yellow, plain rows) and link preview.
+
 ## [0.1.1] - 2026-12-02
 
 - Much lighter: the cat draws only when something on screen changes, pointer positions are sent at full rate only

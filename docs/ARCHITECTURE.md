@@ -25,10 +25,10 @@ packages/cat/        Shared renderer (TypeScript, no dependencies)
   src/layout.json      65 % keyboard: physical key positions and which paw presses them
   src/keys.ts          key lookup, static legends (US/ES/FR/DE), hand assignment
   src/brain.ts         state machine: input + time → Pose (pure, unit-tested)
-  src/rig.ts           SVG drawing: builds the scene once, moves parts each frame
+  src/rig.ts           reference 3D renderer plus SVG drawing and interaction layer
   src/cat.ts           controller: frame loop, pats, chips, hearts, hit-testing
   src/coats.ts         coats and keyboard themes as data
-  src/styles.ts        art styles as data (Soft, Flat, Sketch, Sticker)
+  src/styles.ts        reference 3D default and SVG styles (Soft, Flat, Sketch, Sticker)
 app/                 Desktop app (Tauri 2)
   index.html, src/cat-window.ts     the cat window
   settings.html, src/settings.ts    the settings window
@@ -46,7 +46,7 @@ scripts/             privacy check, network audits, release packaging, live Wind
 ## Input pipeline
 
 ```
-native hook ──Raw──▶ channel ──▶ Hub (pure) ──Out[]──▶ Tauri event "km-input" ──▶ cat window ──▶ Cat ──▶ SVG
+native hook ──Raw──▶ channel ──▶ Hub (pure) ──Out[]──▶ Tauri event "km-input" ──▶ cat window ──▶ Cat ──▶ rig
    (OS thread)                    (hub thread)                                     (webview)
 ```
 
@@ -78,11 +78,9 @@ whose values changed. Measured on Windows 11: 4.7 % of one core at true idle; 0.
 
 ### Art styles
 
-`packages/cat/src/styles.ts` defines four styles as data: Soft (outlines and volume shading), Flat (tonal edges,
-flat colour, bead eyes), Sketch (ink outlines, a light pastel wash and pencil hatching) and Sticker (a white
-die-cut border with a drop shadow, an SVG filter over the whole scene). The rig applies a style by switching
-outline widths and colours, shading and hatching layers, eye type and filter, so every coat, pose and animation
-works in every style.
+The default 3D style loads the same local cat renderer and Three.js runtime used by the local website; the
+existing CatBrain continues to provide physical-key and mouse-button input states. Soft, Flat, Sketch and
+Sticker remain SVG alternatives and the SVG layer continues to provide pointer hit-testing and a WebGL fallback.
 
 ## Settings and persistence
 

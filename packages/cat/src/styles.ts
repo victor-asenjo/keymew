@@ -1,7 +1,7 @@
-// Art styles: the same cat, rig and animations, drawn four different ways.
+// The reference 3D renderer is the default; the four SVG styles remain available.
 import { mix, type Coat, type Gear } from './coats';
 
-export type ArtStyleId = 'soft' | 'flat' | 'sketch' | 'sticker';
+export type ArtStyleId = '3d' | 'soft' | 'flat' | 'sketch' | 'sticker';
 
 export interface ArtStyle {
   id: ArtStyleId;
@@ -32,6 +32,11 @@ const same = (h: string) => h;
 
 export const STYLES: readonly ArtStyle[] = [
   {
+    id: '3d', name: { en: 'Minimalist', es: 'Minimalista' },
+    outline: 3.2, ink: null, edge: -0.72, shading: true, chinShadow: true, hatch: false, eyes: 'big', sticker: false,
+    blush: 1, tone: same,
+  },
+  {
     id: 'soft', name: { en: 'Soft', es: 'Suave' },
     outline: 3.2, ink: null, edge: -0.72, shading: true, chinShadow: true, hatch: false, eyes: 'big', sticker: false,
     blush: 1, tone: same,
@@ -53,7 +58,7 @@ export const STYLES: readonly ArtStyle[] = [
   },
 ];
 
-export const DEFAULT_STYLE_ID: ArtStyleId = 'soft';
+export const DEFAULT_STYLE_ID: ArtStyleId = '3d';
 
 export function styleById(id: string): ArtStyle {
   return STYLES.find((s) => s.id === id) ?? STYLES[0]!;

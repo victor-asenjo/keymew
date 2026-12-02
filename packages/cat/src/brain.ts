@@ -7,8 +7,8 @@
 //  - in privacy mode, key codes are never stored: only a per-paw counter;
 //  - "where the paw last was" is forgotten once its short hover animation ends;
 //  - there is no history, log or buffer of keys or pointer positions.
-import { HEAD, MOUSE_AT, PAW_REST, PAW_SLEEP } from './geometry';
-import { HOME_KEY, drawnKeyFor, handFor, keyCenter, type Hand, type HandOrThumb } from './keys';
+import { HEAD, MOUSE_AT, PAW_REST, PAW_SLEEP, mouseScreenSide } from './geometry';
+import { HOME_KEY, drawnKeyFor, handFor, keyCenter, pawFor, type Hand, type HandOrThumb } from './keys';
 
 export type CatState = 'active' | 'idle' | 'daydream' | 'drowsy' | 'asleep' | 'waking';
 
@@ -157,7 +157,7 @@ export class CatBrain {
   }
 
   get mouseHand(): Hand {
-    return this.opts.mouseSide === 'right' ? 'R' : 'L';
+    return mouseScreenSide(this.opts.mouseSide) === 'right' ? 'R' : 'L';
   }
 
   // ------------------------------------------------------------------ inputs
@@ -171,14 +171,14 @@ export class CatBrain {
     this.noteInput(now);
     const withheld = code === null || this.privacy || this.secure;
     if (withheld) {
-      const h = this.resolve(hand ?? (code ? handFor(code) : 'R'));
+      const h = this.resolve(pawFor(hand ?? (code ? handFor(code) : 'R')));
       if (hand === 'T' || (code && handFor(code) === 'T')) this.anonThumbs.push(h);
       this.anon[h]++;
       this.tap(h, now);
       return h;
     }
     if (this.keys.has(code)) return null; // auto-repeat
-    const raw = hand ?? handFor(code);
+    const raw = pawFor(hand ?? handFor(code));
     const h = this.resolve(raw);
     if (raw === 'T') this.codeThumbs.set(code, h);
     this.keys.set(code, { hand: h, at: now });
@@ -204,7 +204,7 @@ export class CatBrain {
     // Withheld key (or a code we never saw go down): decrement a counter.
     let h: Hand;
     if (hand === 'T' || (code && handFor(code) === 'T')) h = this.anonThumbs.pop() ?? 'R';
-    else h = this.resolveNoBusy(hand ?? (code ? handFor(code) : 'R'));
+    else h = this.resolveNoBusy(pawFor(hand ?? (code ? handFor(code) : 'R')));
     if (this.anon[h] > 0) this.anon[h]--;
     this.lastKeyAt[h] = now;
   }
@@ -341,7 +341,7 @@ export class CatBrain {
     if (!def) return { ...PAW_REST[h] };
     const c = keyCenter(def);
     // The space bar is wide: press it on the paw's own side.
-    if (def.code === 'Space') c.x += h === 'L' ? -24 : 24;
+    if (def.code === 'Space') c.x += h === 'L' ? -14 : 14;
     return { x: c.x, y: c.y - 2 };
   }
 
@@ -437,7 +437,7 @@ export class CatBrain {
     if (this.pointer && now - this.pointer.at > POINTER_FRESH_MS) this.pointer = null;
 
     // ---------------------------------------------------------------- paws
-    const mouse = MOUSE_AT[o.mouseSide];
+    const mouse = MOUSE_AT[mouseScreenSide(o.mouseSide)];
     s.mouseDx = smooth(s.mouseDx, this.mouseImpulse.x, 14, dt);
     s.mouseDy = smooth(s.mouseDy, this.mouseImpulse.y, 14, dt);
     this.mouseImpulse.x = smooth(this.mouseImpulse.x, 0, 5, dt);
@@ -467,7 +467,7 @@ export class CatBrain {
         press = 1;
         rate = 38;
       } else if (h === this.mouseHand && this.lastMouseAt > this.lastKeyAt[h] && !restful) {
-        target = { x: mouse.x + s.mouseDx, y: mouse.y + s.mouseDy - 9 - wheelNudge * 2.5 };
+        target = { x: mouse.x + s.mouseDx, y: mouse.y + s.mouseDy - 5 - wheelNudge * 2.5 };
         press = Math.max(s.mLeft, s.mRight, s.mMiddle) * 0.6;
         rate = 16;
       } else if (this.hoverAt[h]) {

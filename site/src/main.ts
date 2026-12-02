@@ -2,7 +2,7 @@
 // Everything here runs in the visitor's browser. The page's Content Security Policy
 // (connect-src 'none') forbids any network request from scripts, so nothing typed
 // on this page can leave it.
-import { Cat, COATS, STYLES, coatName, coatSwatch, defaultLegendSet, styleName, type Coat, type Platform } from '@keymew/cat';
+import { Cat, COATS, DEFAULT_STYLE_ID, STYLES, coatName, coatSwatch, defaultLegendSet, styleName, type Coat, type Platform } from '@keymew/cat';
 
 const lang = document.documentElement.lang || 'en';
 
@@ -149,7 +149,7 @@ function setupDemo(stage: HTMLElement) {
 
   // --- art styles -------------------------------------------------------------
   const styleBox = document.getElementById('styles');
-  let styleId = 'soft';
+  let styleId = DEFAULT_STYLE_ID;
   const styleButtons = new Map<string, HTMLButtonElement>();
   const drawStyleButtons = () => {
     for (const [id, b] of styleButtons) {

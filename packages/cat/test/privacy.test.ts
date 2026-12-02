@@ -85,8 +85,37 @@ describe('rendered cat', () => {
     expect(cat.rig.chipTexts()).toEqual([]);
     const p = cat.step(performance.now() + 100);
     expect(p.lit.size).toBe(0);
-    expect(p.paws.L.press).toBeGreaterThan(0.5);
+    expect(p.paws.R.press).toBeGreaterThan(0.5);
     cat.destroy();
+  });
+
+  it('mirrors held keys and mouse buttons into the 3D renderer without leaking private keys', () => {
+    const originalCreateCat = window.createCat;
+    const inputs: Array<{ keys: string[]; buttons: string[] }> = [];
+    window.createCat = (host) => {
+      host.appendChild(document.createElement('canvas'));
+      return {
+        setInput: (keys, buttons) => inputs.push({ keys: [...keys], buttons: [...buttons] }),
+        setOptions: () => {},
+        fastForwardToSleep: () => {},
+        destroy: () => {},
+      };
+    };
+
+    try {
+      const cat = new Cat(document.createElement('div'), { autoStart: false, privacy: true, random: rnd });
+      cat.keyDown('KeyQ');
+      cat.mouseButton('right', true);
+      expect(inputs[inputs.length - 1]).toEqual({ keys: ['KeyA'], buttons: ['right'] });
+      expect(inputs.some(({ keys }) => keys.includes('KeyQ'))).toBe(false);
+
+      cat.keyUp('KeyQ');
+      cat.mouseButton('right', false);
+      expect(inputs[inputs.length - 1]).toEqual({ keys: [], buttons: [] });
+      cat.destroy();
+    } finally {
+      window.createCat = originalCreateCat;
+    }
   });
 
   it('draws every coat and gear without errors', () => {

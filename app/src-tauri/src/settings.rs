@@ -15,7 +15,7 @@ pub struct Settings {
     pub custom_coats: Vec<Value>,
     pub gear: String,
     pub custom_gear: Option<Value>,
-    /// "soft", "flat", "sketch" or "sticker".
+    /// "3d", "soft", "flat", "sketch" or "sticker".
     pub art_style: String,
     /// Scale of the cat: 0.5 ..= 2.5.
     pub size: f64,
@@ -51,7 +51,7 @@ impl Default for Settings {
             custom_coats: Vec::new(),
             gear: "cream".into(),
             custom_gear: None,
-            art_style: "soft".into(),
+            art_style: "3d".into(),
             size: 1.0,
             opacity: 1.0,
             sleep_minutes: 5.0,
@@ -88,8 +88,8 @@ impl Settings {
         if !["auto", "us", "es", "fr", "de"].contains(&self.legend.as_str()) {
             self.legend = "auto".into();
         }
-        if !["soft", "flat", "sketch", "sticker"].contains(&self.art_style.as_str()) {
-            self.art_style = "soft".into();
+        if !["3d", "soft", "flat", "sketch", "sticker"].contains(&self.art_style.as_str()) {
+            self.art_style = "3d".into();
         }
         if !["auto", "en", "es"].contains(&self.language.as_str()) {
             self.language = "auto".into();
