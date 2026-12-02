@@ -37,7 +37,6 @@ const en = {
   coatsLabel: 'Try a coat',
   stylesLabel: 'Art style',
   nap: 'Nap now',
-  privacyToggle: 'Privacy mode',
   labelsToggle: 'Key names',
   leftyToggle: 'Left-handed',
   demoNote:
@@ -195,7 +194,6 @@ const es = {
   coatsLabel: 'Prueba un pelaje',
   stylesLabel: 'Estilo de dibujo',
   nap: 'A dormir',
-  privacyToggle: 'Modo privado',
   labelsToggle: 'Nombres de tecla',
   leftyToggle: 'Zurdo',
   demoNote:

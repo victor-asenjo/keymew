@@ -133,7 +133,6 @@ function home(t) {
     <div class="styles" id="styles" role="group" aria-label="${esc(t.stylesLabel)}"></div>
     <div class="toggles">
       <button type="button" id="t-nap">${t.nap}</button>
-      <button type="button" id="t-privacy" aria-pressed="false">${t.privacyToggle}</button>
       <button type="button" id="t-labels" aria-pressed="true">${t.labelsToggle}</button>
       <button type="button" id="t-lefty" aria-pressed="false">${t.leftyToggle}</button>
     </div>

@@ -183,7 +183,6 @@ function setupDemo(stage: HTMLElement) {
     });
   };
   document.getElementById('t-nap')?.addEventListener('click', () => cat.sleepNow());
-  toggle('t-privacy', (on) => cat.setPrivacy(on));
   toggle('t-labels', (on) => cat.setLabels(on));
   toggle('t-lefty', (on) => cat.setOptions({ mouseSide: on ? 'left' : 'right' }));
 }
