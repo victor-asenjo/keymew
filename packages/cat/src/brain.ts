@@ -357,6 +357,10 @@ export class CatBrain {
     if (now - this.wakeStart < (this.wakeShake ? WAKE_MS : 350)) return 'waking';
     if (this.pat) return 'active';
     if (this.forcedSleep) return 'asleep';
+    // A key or button held down is ongoing input: no drifting off with a paw on a key.
+    if (this.keys.size > 0 || this.anon.L + this.anon.R > 0 || this.buttons.left || this.buttons.right || this.buttons.middle) {
+      return 'active';
+    }
     const quiet = now - this.lastInputAt;
     const t = this.thresholds();
     if (quiet >= t.sleep) return 'asleep';
@@ -611,7 +615,7 @@ export class CatBrain {
     s.curl = smooth(s.curl, this.pat ? 1 : 0, 5, dt);
     const swayAmp = asleep ? 0.12 : daydream ? 0.45 : state === 'active' ? 1.2 : 1;
     const sway = calm
-      ? Math.sin(2 * Math.PI * 1.5 * bp) * env * swayAmp * rm
+      ? (inBurst ? Math.sin(2 * Math.PI * 1.5 * bp) * env * swayAmp * rm : 0)
       : Math.sin((2 * Math.PI * now) / (state === 'active' ? 1900 : 3000)) * swayAmp * rm;
 
     s.zzz = smooth(s.zzz, asleep && inBurst && bp < 0.85 ? 1 : 0, 4, dt);

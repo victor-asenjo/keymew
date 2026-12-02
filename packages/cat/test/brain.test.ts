@@ -233,3 +233,29 @@ describe('calm frames (event-driven idle)', () => {
     expect(maxZ).toBeGreaterThan(0.8);
   });
 });
+
+describe('pose sanity', () => {
+  it('never produces NaN or infinite numbers, in any state', () => {
+    const bad: string[] = [];
+    const walk = (v: unknown, path: string) => {
+      if (typeof v === 'number') {
+        if (!Number.isFinite(v)) bad.push(path);
+      } else if (v instanceof Map) {
+        for (const [k, x] of v) walk(x, `${path}.${String(k)}`);
+      } else if (v && typeof v === 'object') {
+        for (const [k, x] of Object.entries(v)) walk(x, `${path}.${k}`);
+      }
+    };
+    const b = new CatBrain({ random: rnd, sleepAfterMs: 20_000 }, 0);
+    for (let t = 0; t < 40_000; t += 16) {
+      if (t === 1000) b.keyDown('KeyA', undefined, t);
+      if (t === 1100) b.keyUp('KeyA', undefined, t);
+      if (t === 1200) b.wheel(120, t);
+      if (t === 30_000) b.patStart(220, 90, t);
+      if (t === 31_000) b.patEnd(t);
+      walk(b.update(t), `t${t}`);
+      if (bad.length) break;
+    }
+    expect(bad).toEqual([]);
+  });
+});
