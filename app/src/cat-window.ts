@@ -8,6 +8,8 @@ import { brainOptions, legendOf, resolveCoat, resolveGear, type InputMsg, type S
 const stage = document.getElementById('stage')!;
 const win = getCurrentWindow();
 
+let dragging = false;
+
 async function main() {
   let settings = await invoke<Settings>('get_settings');
   const info = await invoke<{ os: string }>('app_info');
@@ -23,6 +25,10 @@ async function main() {
     platform,
     privacy: settings.privacy,
     onBodyPointerDown: () => {
+      // Keep the window clickable for the whole drag: if a pointer update lands off the
+      // cat's silhouette mid-drag, turning click-through on would end the drag.
+      dragging = true;
+      void invoke('set_passthrough', { on: false });
       void win.startDragging();
     },
   });
@@ -56,6 +62,7 @@ async function main() {
     else if (last) cat.mouseDelta(x - last.x, y - last.y);
     last = { x, y };
     // Clicks on the see-through parts of the window go to whatever is below it.
+    if (dragging) return;
     const inside = x >= 0 && y >= 0 && x < innerWidth && y < innerHeight;
     setOver(inside && (cat.hitTest(x, y) !== null || cat.brain.patting));
   };
@@ -80,6 +87,7 @@ async function main() {
         else cat.keyUp(m.c, m.h);
         break;
       case 'b':
+        if (m.b === 'left' && !m.d) dragging = false;
         cat.mouseButton(m.b, m.d);
         break;
       case 'w':

@@ -335,6 +335,7 @@ async function main() {
   const info = await invoke<{ os: string; version: string }>('app_info');
   os = info.os;
   version = info.version;
+  render();
   status = await invoke<InputStatus>('input_status');
   render();
   await listen<Settings>('km-settings', (e) => {
@@ -352,4 +353,9 @@ async function main() {
   }, 2500);
 }
 
-void main();
+main().catch((err) => {
+  // Never leave a blank window: show the error and send it to the log.
+  const msg = String((err as Error)?.stack ?? err);
+  app.replaceChildren(h('section', { class: 'card' }, h('h2', {}, 'Keymew'), h('pre', {}, msg)));
+  void invoke('report_error', { message: msg });
+});

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.5] - 2026-12-02
+
+- Dragging the cat no longer stops halfway: the window stays clickable until you let go of the mouse button.
+- Settings window draws straight away instead of waiting for the input status, and shows an error instead of a
+  blank page if something fails at start-up.
+
 ## [0.2.4] - 2026-12-02
 
 - Coat portraits (the website coat cards, the app coat and style pickers) are drawn as the Minimalist face, with

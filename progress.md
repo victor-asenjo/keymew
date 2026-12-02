@@ -61,3 +61,4 @@ Working log for Keymew 0.1. Machine-readable status: `implementation-status.json
 - 0.2.2: all styles on the 3D renderer as shader looks; Flat removed; website style picker fixed; app-icon.png rebuilt.
 - 0.2.3: Sketch removed (too close to Soft); styles are Minimalist, Soft and Sticker.
 - 0.2.4: coat swatches redrawn as the flat Minimalist face; old mark assets removed; site body font Figtree.
+- 0.2.5: drag keeps the window clickable until mouse-up; settings renders before input_status and shows start-up errors.
