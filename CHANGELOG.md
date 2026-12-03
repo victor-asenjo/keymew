@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.16] - 2026-12-03
+
+- Two-colour cats: the white belly patch is solid, with a clean edge instead of a glow.
+
 ## [0.2.15] - 2026-12-03
 
 - Two-colour cats: the white belly patch sits between a coloured neck and a coloured bottom, so the legs blend in.

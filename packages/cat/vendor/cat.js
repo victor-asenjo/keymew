@@ -705,7 +705,7 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
         for (const _0x2ea137 of [_0x51c727, _0x4f5eed]) {
           (_0x2ea137.save(),
             (_0x2ea137.shadowColor = _0x1c91a7.patch),
-            (_0x2ea137.shadowBlur = _0x28a4c2 * 0.03),
+            (_0x2ea137.shadowBlur = _0x2ea137 === _0x51c727 ? 0x0 : _0x28a4c2 * 0.03),
             (_0x2ea137.fillStyle = _0x1c91a7["patch"]));
         }
         (_0x51c727.beginPath(),

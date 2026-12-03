@@ -72,3 +72,4 @@ Working log for Keymew 0.1. Machine-readable status: `implementation-status.json
 - 0.2.13: Socks pattern (custom coats): plain body, white paws.
 - 0.2.14: owner prefers the 0.2.11 belly (orange neck, white belly); bib reverted.
 - 0.2.15: bicolor belly ellipse centre 0.44, ry 0.2: orange neck and bottom (owner's pick).
+- 0.2.16: bicolor belly patch has no blur (face blaze keeps its soft edge).
