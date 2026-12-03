@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.2.10] - 2026-12-03
+
+- Two-colour cats (Orange & white, Gray & white, custom) have a triangular white blaze from between the eyes to
+  the chin, like their portraits, so the white whiskers stand out on the coloured cheeks. The belly is now the
+  body colour, so the legs blend in.
+
 ## [0.2.9] - 2026-12-03
 
 - The Orange & white and Gray & white cats now show their white face and chest on screen, as in their portraits;
