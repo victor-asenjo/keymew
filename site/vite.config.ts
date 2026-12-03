@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 
@@ -7,6 +8,16 @@ export default defineConfig({
   root: import.meta.dirname,
   base: './',
   publicDir: r('../packages/cat/vendor'),
+  plugins: [{
+    name: 'site-social-image',
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: 'og-v2.png',
+        source: readFileSync(r('public/og-v2.png')),
+      });
+    },
+  }],
   build: {
     outDir: r('dist'),
     emptyOutDir: true,

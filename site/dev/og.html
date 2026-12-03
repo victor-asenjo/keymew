@@ -9,10 +9,11 @@ html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#ffd978}
 #stage{width:640px;height:544px;position:relative}
 </style></head>
 <body><div class="og"><div><span class="brand"><img src="../src/assets/favicon.svg" alt=""><span>Keymew</span></span>
-<h1>A little cat that types when you do.</h1><p>Free · open source · Windows, macOS, Linux</p></div>
+<h1>A cat that types with you.</h1><p>Free · private · open source</p></div>
 <div id="stage"></div></div>
 <script type="module">
 import { Cat } from '@keymew/cat';
-const cat = new Cat(document.getElementById('stage'), { style: '3d', labels: false });
+const cat = new Cat(document.getElementById('stage'), { style: '3d', labels: true, random: () => 0.37 });
+cat.keyDown('KeyK');
 cat.start();
 </script></body></html>

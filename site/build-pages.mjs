@@ -44,10 +44,15 @@ ${prod ? CSP : ''}
 <link rel="alternate" hreflang="x-default" href="${SITE}${enPath}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(t.description)}">
+<meta property="og:description" content="${esc(t.socialDescription)}">
 <meta property="og:url" content="${SITE}${path}">
-<meta property="og:image" content="${SITE}og.png">
+<meta property="og:image" content="${SITE}og-v2.png">
+<meta property="og:image:alt" content="${esc(t.socialImageAlt)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}og-v2.png">
+<meta name="twitter:image:alt" content="${esc(t.socialImageAlt)}">
 <meta name="theme-color" content="#ffd978">
 <link rel="icon" type="image/svg+xml" href="${root}src/assets/favicon.svg">
 <link rel="apple-touch-icon" href="${root}src/assets/apple-touch-icon.png">

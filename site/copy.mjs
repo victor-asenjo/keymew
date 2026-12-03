@@ -22,6 +22,9 @@ const en = {
   title: 'Keymew · a free desktop cat that types along with you',
   description:
     'Keymew is a free, open-source cat that lives on your desktop. Press a key and its paw presses the same key; use your mouse and it holds its own. Private: nothing leaves your computer. Windows, macOS and Linux.',
+  socialDescription:
+    'Meet Keymew: a free desktop cat that types along, uses its own mouse, and naps on your screen. Private and open source for Windows, macOS, and Linux.',
+  socialImageAlt: 'Keymew logo and an orange cat pressing a key at a keyboard beside the headline “A cat that types with you.”',
   skip: 'Skip to content',
   nav: { download: 'Download', privacy: 'Privacy', faq: 'FAQ', github: 'GitHub', other: 'Español', otherLang: 'es' },
   h1: 'A little cat that types when you do.',
@@ -33,7 +36,7 @@ const en = {
   ctaGithub: 'Source on GitHub',
   fine: 'No account, no activation code, no subscription, no ads. Just a cat.',
   tryIt: 'Type anything on this page',
-  stageLabel: 'A live Keymew. Type, move the mouse, or press and hold its head.',
+  stageLabel: 'Interactive cat demo: watch Keymew follow your typing, pointer, and mouse clicks.',
   coatsLabel: 'Try a coat',
   stylesLabel: 'Art style',
   nap: 'Nap now',
@@ -179,6 +182,9 @@ const es = {
   title: 'Keymew · un gato de escritorio gratis que teclea contigo',
   description:
     'Keymew es un gato gratis y de código abierto que vive en tu escritorio. Pulsa una tecla y su pata pulsa la misma; usa el ratón y él usa el suyo. Privado: nada sale de tu ordenador. Windows, macOS y Linux.',
+  socialDescription:
+    'Conoce Keymew: un gato de escritorio gratis que teclea contigo, usa su propio ratón y duerme la siesta en tu pantalla. Privado y de código abierto para Windows, macOS y Linux.',
+  socialImageAlt: 'Logo de Keymew y un gato naranja pulsando una tecla junto al titular «A cat that types with you».',
   skip: 'Saltar al contenido',
   nav: { download: 'Descargar', privacy: 'Privacidad', faq: 'Preguntas', github: 'GitHub', other: 'English', otherLang: 'en' },
   h1: 'Un gatito que teclea cuando tú tecleas.',
@@ -190,7 +196,7 @@ const es = {
   ctaGithub: 'Código en GitHub',
   fine: 'Sin cuenta, sin código de activación, sin suscripción, sin anuncios. Solo un gato.',
   tryIt: 'Escribe lo que quieras en esta página',
-  stageLabel: 'Un Keymew en vivo. Escribe, mueve el ratón o mantén pulsada su cabeza.',
+  stageLabel: 'Demo interactiva de un gato: mira cómo Keymew sigue tus teclas, el puntero y los clics del ratón.',
   coatsLabel: 'Prueba un pelaje',
   stylesLabel: 'Estilo de dibujo',
   nap: 'A dormir',

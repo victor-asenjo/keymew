@@ -69,6 +69,8 @@ function setupDemo(stage: HTMLElement) {
     platform,
   });
 
+  stage.addEventListener('contextmenu', (e) => e.preventDefault());
+
   // --- keyboard (this page only) ---------------------------------------------
   const isField = (t: EventTarget | null) =>
     t instanceof HTMLElement && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
