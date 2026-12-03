@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.21] - 2026-12-03
+
+- Mouse movement and eye tracking now update at the same rate everywhere on screen.
+
 ## [0.2.20] - 2026-12-03
 
 - Pointer tracking no longer drops small movements away from the cat, and its gaze keeps following the last pointer position while idle or daydreaming.

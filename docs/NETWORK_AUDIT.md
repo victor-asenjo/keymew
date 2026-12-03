@@ -65,8 +65,9 @@ or run `scripts/linux-network-audit.sh /usr/bin/keymew` from a checkout (needs `
 | Same app with drawing stopped (baseline) | 0.6 % of one core |
 
 Where the cost goes: each drawn frame of a transparent WebView2 window costs several milliseconds of CPU, and each
-pointer message into the web view costs about as much again. 0.1.1 therefore draws only when the pose changes
-(and only to sub-pixel precision), sends pointer positions at 60 Hz near the cat and 10 Hz when far, and animates
-pointer-only motion at 24 fps (typing at 40 fps).
+pointer message into the web view costs about as much again. The 0.1.1 optimization capped pointer updates to
+10 Hz when far from the cat; the current hub sends at up to 60 Hz everywhere so the eyes and mouse react
+consistently. The renderer still draws only when the pose changes and animates pointer-only motion at 24 fps
+(typing at 40 fps).
 
 Memory is dominated by the system's WebView2 runtime, which is shared with other WebView2 apps.

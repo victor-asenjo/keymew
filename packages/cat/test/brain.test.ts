@@ -89,6 +89,17 @@ describe('mouse', () => {
     expect(Math.abs(p.paws.L.x - MOUSE_AT.left.x)).toBeLessThan(8);
   });
 
+  it('keeps the mouse moving during a steady stream of small pointer updates', () => {
+    const b = new CatBrain({ random: rnd }, 0);
+    let p = b.update(100);
+    for (let i = 1; i <= 30; i++) {
+      const now = 100 + i * 16;
+      b.pointerAt(500 + i, 500, now);
+      p = b.update(now);
+    }
+    expect(p.mouse.dx).toBeGreaterThan(0.5);
+  });
+
   it('puts the mouse paw on the mouse (mirrored: the cat faces the viewer) and shows button presses', () => {
     const b = new CatBrain({ random: rnd }, 0);
     b.pointerAt(500, 500, 100);

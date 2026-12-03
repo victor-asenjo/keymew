@@ -48,9 +48,9 @@ home row so the cat keeps typing along.
 ## Pointer
 
 The pointer position is used to aim the eyes (if "Eyes follow the pointer" is on) and to make clicks pass
-through the transparent parts of the cat's window. Updates are capped at 60 per second near the cat and 10 per
-second when far away; only the latest position is kept in memory until replaced or the app closes. With eye-follow
-off, the renderer receives positions only to compute motion and click-through, and does not aim the eyes.
+through the transparent parts of the cat's window. Updates are capped at 60 per second everywhere; only the
+latest position is kept in memory until replaced or the app closes. With eye-follow off, the renderer receives
+positions only to compute motion and click-through, and does not aim the eyes.
 
 ## What is enforced automatically
 

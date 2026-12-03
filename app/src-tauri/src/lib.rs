@@ -225,14 +225,12 @@ fn position_visible(win: &WebviewWindow, (x, y): (i32, i32)) -> bool {
 
 fn update_geom(app: &AppHandle) {
     let Some(win) = app.get_webview_window("cat") else { return };
-    let (Ok(pos), Ok(scale), Ok(size)) = (win.inner_position(), win.scale_factor(), win.inner_size()) else { return };
+    let (Ok(pos), Ok(scale)) = (win.inner_position(), win.scale_factor()) else { return };
     let state = app.state::<AppState>();
     *state.shared.geom.lock().unwrap() = input::Geom {
         x: pos.x as f64,
         y: pos.y as f64,
         scale,
-        w: size.width as f64 / scale,
-        h: size.height as f64 / scale,
     };
 }
 
