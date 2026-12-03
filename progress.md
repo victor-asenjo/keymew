@@ -64,3 +64,4 @@ Working log for Keymew 0.1. Machine-readable status: `implementation-status.json
 - 0.2.5: drag keeps the window clickable until mouse-up; settings renders before input_status and shows start-up errors.
 - 0.2.6: sync window-creating commands deadlocked Windows (blank settings, no drag); now async. Settings background matches the site; Fredoka bundled.
 - 0.2.7: optional live WPM badge (press times only, 10 s window, nothing stored).
+- 0.2.8: White preset gets odd eyes; Orange & white preset gets its eye colour and stripes, matching portraits and the editor.

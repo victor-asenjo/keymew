@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.8] - 2026-12-03
+
+- The White cat now has its odd eyes (blue and gold) on screen, as in its portrait and the coat editor.
+- The Orange & white cat now shows its yellow-green eyes and tabby stripes on screen, matching its portrait.
+
 ## [0.2.7] - 2026-12-03
 
 - New optional setting, "Show typing speed" (off by default): a small words-per-minute badge above the cat while
