@@ -82,6 +82,13 @@ describe('typing', () => {
 });
 
 describe('mouse', () => {
+  it('moves the mouse paw on the first pointer position', () => {
+    const b = new CatBrain({ random: rnd }, 0);
+    b.pointerAt(500, 500, 100);
+    const p = run(b, 100, 700);
+    expect(Math.abs(p.paws.L.x - MOUSE_AT.left.x)).toBeLessThan(8);
+  });
+
   it('puts the mouse paw on the mouse (mirrored: the cat faces the viewer) and shows button presses', () => {
     const b = new CatBrain({ random: rnd }, 0);
     b.pointerAt(500, 500, 100);
@@ -116,6 +123,14 @@ describe('mouse', () => {
     expect(run(b, 100, 1000).look.x).toBeLessThan(-0.7);
     b.pointerAt(3000, 120, 1000, false);
     expect(run(b, 1000, 2000).look.x).toBeGreaterThan(0.7);
+  });
+
+  it('keeps following the last pointer position during long idle and daydream', () => {
+    const b = new CatBrain({ random: rnd, sleepAfterMs: 30_000 }, 0);
+    b.pointerAt(3000, 120, 100, false);
+    const p = run(b, 100, 20_000);
+    expect(p.state).toBe('daydream');
+    expect(p.look.x).toBeGreaterThan(0.7);
   });
 
   it('flicks the wheel on scroll', () => {

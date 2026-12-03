@@ -55,8 +55,9 @@ native hook ──Raw──▶ channel ──▶ Hub (pure) ──Out[]──▶
   channel. They never translate keys into characters.
 - **Hub** (`input/mod.rs`): keeps the set of keys currently held (to drop auto-repeat and match releases),
   assigns the paw from `layout.json`, withholds the key code when privacy mode or a password field is active,
-  converts the pointer to window-relative logical pixels and caps pointer updates at 60 per second. A watchdog
-  releases keys whose release was lost (lock screen, elevated window) by asking the OS whether they are still down.
+  converts the pointer to window-relative logical pixels and caps pointer updates at 60 per second near the
+  window or 10 per second when far away. Far pointer updates are delayed, not discarded. A watchdog releases keys
+  whose release was lost (lock screen, elevated window) by asking the OS whether they are still down.
 - **Cat window**: forwards events to the shared `Cat`. Pointer positions also drive per-pixel click-through:
   when the pointer is over a transparent part of the window, the window ignores the mouse.
 
@@ -68,12 +69,13 @@ an overlay). Every frame it computes a `Pose`: paw positions and pressure, gaze,
 bubble, lit keys and padlock. Values are eased with exponential smoothing, so animations never conflict: there is
 one target per part, chosen by priority (sleep > held key > privacy home key > mouse > hover > rest).
 
-The frame loop draws at 60 fps while you type or move the pointer. In calm states (idle, daydream, asleep) the
+The eyes keep tracking the most recent pointer position, including while idle or daydreaming. The frame loop
+draws at 60 fps while you type or move the pointer. In calm states (idle, daydream, asleep) the
 cat moves in short bursts (a breath, a tail swish, a trail of Zs) plus blinks, ear twitches and glances; between
 them the brain reports `isSettled()` and the loop draws nothing at all, sleeping until `nextEventAt()`. Bursts
 run at 10 fps; typing draws at 40 fps and pointer-only motion at 24 fps, and values are written at sub-pixel
-precision so invisible changes cause no repaint. The hub sends pointer positions at 60 Hz only near the cat's
-window (10 Hz, and only after an 8 px move, when far away). Drawing stops entirely when the window or tab is hidden, and the rig only writes SVG attributes
+precision so invisible changes cause no repaint. The hub sends pointer positions at 60 Hz near the cat's window
+and 10 Hz when far away. Drawing stops entirely when the window or tab is hidden, and the rig only writes SVG attributes
 whose values changed. Measured on Windows 11: 4.7 % of one core at true idle; 0.6 % with drawing stopped.
 
 ### Art styles

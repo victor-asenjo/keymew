@@ -119,9 +119,8 @@ pub trait Backend: Send + Sync {
 pub const POINTER_INTERVAL: Duration = Duration::from_millis(16);
 /// Pointer farther than this from the cat's window (logical px) is "far".
 pub const NEAR_MARGIN: f64 = 240.0;
-/// Far pointer: at most 10 updates a second, and only after it moved this far.
+/// Far pointer: at most 10 updates a second.
 pub const FAR_INTERVAL: Duration = Duration::from_millis(100);
-pub const FAR_MIN_MOVE: f64 = 8.0;
 const WATCHDOG_EVERY: Duration = Duration::from_millis(400);
 const MAX_HOLD_WITHOUT_QUERY: Duration = Duration::from_secs(20);
 
@@ -215,9 +214,8 @@ impl Hub {
     }
 
     /// Pointer updates go out as often as they matter: up to 60 a second near the cat's
-    /// window (click-through and close-up gaze), at most 10 a second and only after an
-    /// 8 px move when far away. Each update costs a message into the web view, so this
-    /// keeps the app cheap while you use the mouse elsewhere.
+    /// window (click-through and close-up gaze), at most 10 a second when far away. Each
+    /// update costs a message into the web view, so this keeps the app cheap elsewhere.
     pub fn flush_pointer(&mut self, now: Instant, shared: &Shared, out: &mut Vec<Out>) {
         if self.pending_pointer.is_none() && self.pending_motion == (0.0, 0.0) {
             return;
@@ -242,8 +240,6 @@ impl Hub {
                 out.push(Out::Pointer { x: rx, y: ry });
                 self.last_sent = Some((rx, ry));
                 emitted = true;
-            } else if moved < FAR_MIN_MOVE {
-                self.pending_pointer = None; // a far, tiny move changes nothing visible
             } else if since.is_none_or(|d| d >= FAR_INTERVAL) {
                 self.pending_pointer = None;
                 out.push(Out::Pointer { x: rx, y: ry });
@@ -509,26 +505,28 @@ mod tests {
     }
 
     #[test]
-    fn far_pointer_is_sent_rarely_and_tiny_far_moves_not_at_all() {
+    fn far_pointer_updates_are_throttled_without_dropping_small_moves() {
         let shared = Shared::new(false, true);
         *shared.geom.lock().unwrap() = Geom { x: 0.0, y: 0.0, scale: 1.0, w: 230.0, h: 196.0 };
         let mut hub = Hub::new(false, false);
         let t0 = Instant::now();
         let mut out = Vec::new();
-        let send = |hub: &mut Hub, x: f64, ms: u64, out: &mut Vec<Out>| {
-            hub.handle(Raw::Pointer { x, y: 900.0 }, t0, &shared, out);
+        let send = |hub: &mut Hub, x: f64, y: f64, ms: u64, out: &mut Vec<Out>| {
+            hub.handle(Raw::Pointer { x, y }, t0, &shared, out);
             hub.flush_pointer(t0 + Duration::from_millis(ms), &shared, out);
         };
-        send(&mut hub, 1500.0, 0, &mut out); // first position always goes out
+        send(&mut hub, 1500.0, 900.0, 0, &mut out); // first position always goes out
         assert_eq!(out.len(), 1);
-        send(&mut hub, 1520.0, 50, &mut out); // far, 20 px, but only 50 ms after the last one: held
+        send(&mut hub, 1520.0, 900.0, 50, &mut out); // far, 20 px, but only 50 ms after the last one: held
         assert_eq!(out.len(), 1);
         hub.flush_pointer(t0 + Duration::from_millis(120), &shared, &mut out); // its turn comes
         assert_eq!(out.len(), 2);
-        send(&mut hub, 1521.0, 400, &mut out); // far and 1 px: dropped
+        send(&mut hub, 1521.0, 900.0, 140, &mut out); // far and 1 px: held, not discarded
         assert_eq!(out.len(), 2);
-        send(&mut hub, 100.0, 420, &mut out); // near the window: 60 Hz again
-        assert_eq!(out.len(), 3);
+        hub.flush_pointer(t0 + Duration::from_millis(220), &shared, &mut out);
+        assert_eq!(out.last(), Some(&Out::Pointer { x: 1521.0, y: 900.0 }));
+        send(&mut hub, 100.0, 100.0, 240, &mut out); // near the window: 60 Hz again
+        assert_eq!(out.len(), 4);
     }
 
     #[test]

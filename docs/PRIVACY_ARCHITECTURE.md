@@ -26,7 +26,7 @@ travels, and how each claim is checked.
 | Channel → hub thread | the same event | microseconds | No |
 | Hub (`input/mod.rs`) | the set of keys currently held (to ignore auto-repeat and match releases) | until each key is released, or the watchdog finds it released | No |
 | Tauri event to the cat window (in-process IPC) | `{key position or null, paw, up/down}`, button, wheel sign, pointer relative to the window | delivered and dropped | No |
-| Renderer (`packages/cat/src/brain.ts`) | held keys; the last key's position for a 0.65 s hover; the gaze target for 1 s; the latest pointer position (replaced by the next, forgotten after 5 s still) | as stated | No |
+| Renderer (`packages/cat/src/brain.ts`) | held keys; the last key's position for a 0.65 s hover; the gaze target for 1 s; only the latest pointer position, replaced by the next | as stated | No |
 | Key-name chip (SVG `<text>`) | the key's legend | 0.7 s, then the text node is emptied | No |
 | Settings file | preferences only | until you change or delete it | No |
 
@@ -48,9 +48,9 @@ home row so the cat keeps typing along.
 ## Pointer
 
 The pointer position is used to aim the eyes (if "Eyes follow the pointer" is on) and to make clicks pass
-through the transparent parts of the cat's window. Updates are capped at 60 per second, only the latest is kept,
-and it is forgotten after 5 s without movement. With eye-follow off, the renderer receives positions only to
-compute motion and click-through, and does not aim the eyes.
+through the transparent parts of the cat's window. Updates are capped at 60 per second near the cat and 10 per
+second when far away; only the latest position is kept in memory until replaced or the app closes. With eye-follow
+off, the renderer receives positions only to compute motion and click-through, and does not aim the eyes.
 
 ## What is enforced automatically
 
@@ -62,7 +62,7 @@ compute motion and click-through, and does not aim the eyes.
 | Password-field signal hides keys; switching detection off restores them | `cargo test` |
 | Stuck keys are released by the watchdog | `cargo test` |
 | Settings never contain input fields; damaged files fall back to defaults | `cargo test` (`settings::tests`) |
-| Renderer forgets keys, glows, hover positions, gaze targets and pointer after use | `vitest` (`packages/cat/test/privacy.test.ts`) |
+| Renderer forgets keys, glows, hover positions and gaze targets; keeps only the latest pointer position | `vitest` (`packages/cat/test/privacy.test.ts`) |
 | Key-name chip text is removed from the DOM after its animation | `vitest` |
 | Every native key code maps to a known position, consistently across Windows, macOS and Linux | `cargo test` (`keymap::tests`) |
 | No `fetch`/XHR/WebSocket/EventSource/beacon/remote URLs in runtime code; no sockets, HTTP clients, key-to-text translation or unexpected logging in Rust; no analytics/updater dependencies; strict CSP; no network/shell/fs capabilities | `npm run privacy-check` (CI) |

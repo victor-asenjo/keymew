@@ -66,7 +66,7 @@ or run `scripts/linux-network-audit.sh /usr/bin/keymew` from a checkout (needs `
 
 Where the cost goes: each drawn frame of a transparent WebView2 window costs several milliseconds of CPU, and each
 pointer message into the web view costs about as much again. 0.1.1 therefore draws only when the pose changes
-(and only to sub-pixel precision), sends pointer positions at 60 Hz only near the cat (10 Hz and 8 px steps when
-far), and animates pointer-only motion at 24 fps (typing at 40 fps).
+(and only to sub-pixel precision), sends pointer positions at 60 Hz near the cat and 10 Hz when far, and animates
+pointer-only motion at 24 fps (typing at 40 fps).
 
 Memory is dominated by the system's WebView2 runtime, which is shared with other WebView2 apps.

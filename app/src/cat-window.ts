@@ -72,7 +72,7 @@ async function main() {
 
   const onPointer = (x: number, y: number) => {
     if (settings.eyeFollow) cat.pointerClient(x, y);
-    else if (last) cat.mouseDelta(x - last.x, y - last.y);
+    else cat.mouseDelta(last ? x - last.x : 0, last ? y - last.y : 0);
     last = { x, y };
     // Clicks on the see-through parts of the window go to whatever is below it.
     if (dragging) return;

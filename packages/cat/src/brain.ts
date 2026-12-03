@@ -68,8 +68,6 @@ const HOVER_MS = 650;
 const LOOK_AT_KEYS_MS = 1000;
 const WAKE_MS = 800;
 const LIT_FADE_MS = 220;
-const POINTER_FRESH_MS = 5000;
-
 interface Held {
   hand: Hand;
   at: number;
@@ -92,7 +90,7 @@ export class CatBrain {
   private litFade = new Map<string, number>();
   private hoverAt: Record<Hand, V2 | null> = { L: null, R: null };
   private lookKey: V2 | null = null;
-  private pointer: (V2 & { at: number }) | null = null;
+  private pointer: V2 | null = null;
   private buttons = { left: false, right: false, middle: false };
 
   private lastKeyAt: Record<Hand, number> = { L: -Infinity, R: -Infinity };
@@ -229,8 +227,12 @@ export class CatBrain {
   pointerAt(x: number, y: number, now: number, countsAsActivity = true) {
     if (!Number.isFinite(x) || !Number.isFinite(y)) return;
     const prev = this.pointer;
-    this.pointer = { x, y, at: now };
+    this.pointer = { x, y };
     if (prev) this.mouseMoved(x - prev.x, y - prev.y, now, countsAsActivity);
+    else if (countsAsActivity) {
+      this.noteInput(now);
+      this.lastMouseAt = now;
+    }
   }
 
   /** Relative mouse motion (scene-ish units), for when no absolute position exists. */
@@ -395,7 +397,6 @@ export class CatBrain {
     const t = this.thresholds();
     const candidates = [this.nextBlinkAt, this.nextTwitchAt, this.nextBurstAt, now + 5000];
     if (!this.pointer) candidates.push(this.nextGlanceAt);
-    else candidates.push(this.pointer.at + POINTER_FRESH_MS);
     for (const q of [ACTIVE_MS, t.daydream, t.drowsy, t.sleep]) candidates.push(this.lastInputAt + q);
     return Math.min(...candidates.filter((x) => Number.isFinite(x) && x > now));
   }
@@ -436,8 +437,6 @@ export class CatBrain {
       if (this.hoverAt[h] && now - this.lastKeyAt[h] > HOVER_MS) this.hoverAt[h] = null;
     }
     if (now - this.lastAnyKeyAt > LOOK_AT_KEYS_MS) this.lookKey = null;
-    if (this.pointer && now - this.pointer.at > POINTER_FRESH_MS) this.pointer = null;
-
     // ---------------------------------------------------------------- paws
     const mouse = MOUSE_AT[mouseScreenSide(o.mouseSide)];
     s.mouseDx = smooth(s.mouseDx, this.mouseImpulse.x, 14, dt);
@@ -504,7 +503,7 @@ export class CatBrain {
     } else if (lk && now - this.lastAnyKeyAt < LOOK_AT_KEYS_MS) {
       tx = clamp((lk.x - HEAD.x) / 140, -1, 1);
       ty = 0.85;
-    } else if (o.eyeFollow && this.pointer && !daydream) {
+    } else if (o.eyeFollow && this.pointer) {
       const dx = this.pointer.x - HEAD.x;
       const dy = this.pointer.y - HEAD.y;
       tx = dx / (Math.abs(dx) + 170);

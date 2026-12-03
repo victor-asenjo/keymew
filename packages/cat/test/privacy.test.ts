@@ -64,11 +64,13 @@ describe('brain retention', () => {
     expect(b.retained().heldCodes).toEqual([]);
   });
 
-  it('forgets the pointer position once it stops moving', () => {
+  it('keeps only the latest pointer position without recording a history', () => {
     const b = new CatBrain({ random: rnd }, 0);
     b.pointerAt(123, 456, 100);
     run(b, 100, 6000);
-    expect(b.retained().pointer).toBeNull();
+    expect(b.retained().pointer).toEqual({ x: 123, y: 456 });
+    b.pointerAt(234, 567, 6100);
+    expect(b.retained().pointer).toEqual({ x: 234, y: 567 });
   });
 });
 
