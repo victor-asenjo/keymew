@@ -170,6 +170,16 @@ function editor() {
         },
       }),
     ),
+    h('div', { class: 'row' },
+      h('label', { htmlFor: 'e-belly' }, L.belly),
+      h('input', {
+        id: 'e-belly', type: 'checkbox', class: 'switch', checked: Boolean(d.belly),
+        onchange: (e: Event) => {
+          d.belly = (e.target as HTMLInputElement).checked;
+          refresh();
+        },
+      }),
+    ),
     h('div', { class: 'buttons' },
       existing ? h('button', { class: 'primary', onclick: () => void save(false) }, L.update) : null,
       h('button', { class: existing ? '' : 'primary', onclick: () => void save(true) }, L.saveNew),

@@ -731,6 +731,17 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
           _0x4f5eed.fill());
         for (const _0x4385f2 of [_0x51c727, _0x4f5eed]) _0x4385f2.restore();
       }
+      // Keymew: optional white belly, closed at the bottom so fur shows below it.
+      if (_0x2b3cca.includes("belly")) {
+        (_0x51c727.save(),
+          (_0x51c727.shadowColor = _0x1c91a7.patch),
+          (_0x51c727.shadowBlur = _0x28a4c2 * 0.03),
+          (_0x51c727.fillStyle = _0x1c91a7.patch),
+          _0x51c727.beginPath(),
+          _0x51c727.ellipse(0.25 * _0x28a4c2, (0x1 - 0.42) * _0x28a4c2, 0.15 * _0x28a4c2, 0.24 * _0x28a4c2, 0x0, 0x0, 0x7),
+          _0x51c727.fill(),
+          _0x51c727.restore());
+      }
       ((_0x270436["t"]["needsUpdate"] = _0x4b8b17["t"]["needsUpdate"] = !![]),
         _0x2f49f8.tail.color.set(_0x1c91a7.tail || _0x1c91a7["fur"]));
     }
@@ -2544,13 +2555,13 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
           _0x57c1b4 = _0x461905 < 0.08,
           _0x2608db = _0x461905 > 0.7,
           _0x1787d1 =
-            _0x443098 === "bicolor" || _0x443098 === "tabbyWhite" || _0x443098 === "socks"
+            _0x443098 === "bicolor" || _0x443098 === "tabbyWhite" || _0x443098 === "socks" || _0x5499c7.belly === !![]
               ? _0x3eaadc(_0x5499c7["white"], "#f8f6ef")
               : _0x342b3c;
         return {
           id: "custom",
           name: "自定义",
-          pattern: _0x443098 === "tabbyWhite" ? "tabby bicolor" : _0x443098.startsWith("tabby") ? "tabby" : _0x443098 === "calico" ? "calico" : _0x443098 === "bicolor" ? "bicolor" : "",
+          pattern: (_0x443098 === "tabbyWhite" ? "tabby bicolor" : _0x443098.startsWith("tabby") ? "tabby" : _0x443098 === "calico" ? "calico" : _0x443098 === "bicolor" ? "bicolor" : "") + (_0x5499c7.belly === !![] ? " belly" : ""),
           dark: _0x57c1b4,
           pale: _0x2608db,
           fur: _0x342b3c,

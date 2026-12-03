@@ -74,3 +74,4 @@ Working log for Keymew 0.1. Machine-readable status: `implementation-status.json
 - 0.2.15: bicolor belly ellipse centre 0.44, ry 0.2: orange neck and bottom (owner's pick).
 - 0.2.16: bicolor belly patch has no blur (face blaze keeps its soft edge).
 - 0.2.17: bicolor body has no white patch; belly = fur like the legs (owner's final pick), face keeps 0.2.9 blaze.
+- 0.2.18: custom-coat White belly toggle (Minimalist renderer only).

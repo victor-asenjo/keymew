@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.18] - 2026-12-03
+
+- New "White belly" option in the coat editor: adds a white belly patch, closed at the bottom, to any custom coat.
+
 ## [0.2.17] - 2026-12-03
 
 - Two-colour cats: the belly is the body colour, like the legs; the white stays on the face.

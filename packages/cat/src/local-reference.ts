@@ -61,6 +61,7 @@ function customCoat(coat: Coat) {
       eyeLeft: coat.eye,
       eyeRight: coat.eye2,
       inner: coat.nose,
+      belly: coat.belly === true,
     },
   };
 }

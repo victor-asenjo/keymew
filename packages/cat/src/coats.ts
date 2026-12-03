@@ -36,6 +36,8 @@ export interface Coat {
   nose: string;
   /** Add faint tabby stripes on top of bicolor/solid. */
   stripes?: boolean;
+  /** Add a white belly patch (custom coats). */
+  belly?: boolean;
 }
 
 export const COATS: readonly Coat[] = [
@@ -151,6 +153,7 @@ export function sanitizeCoat(raw: unknown): Coat | null {
     eye2: hex(r.eye2, hex(r.eye, '#a6d06a')),
     nose: hex(r.nose, '#e8939d'),
     stripes: r.stripes === true,
+    belly: r.belly === true,
   };
 }
 
