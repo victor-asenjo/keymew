@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.17] - 2026-12-03
+
+- Two-colour cats: the belly is the body colour, like the legs; the white stays on the face.
+
 ## [0.2.16] - 2026-12-03
 
 - Two-colour cats: the white belly patch is solid, with a clean edge instead of a glow.

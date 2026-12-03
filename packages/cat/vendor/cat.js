@@ -705,13 +705,11 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
         for (const _0x2ea137 of [_0x51c727, _0x4f5eed]) {
           (_0x2ea137.save(),
             (_0x2ea137.shadowColor = _0x1c91a7.patch),
-            (_0x2ea137.shadowBlur = _0x2ea137 === _0x51c727 ? 0x0 : _0x28a4c2 * 0.03),
+            (_0x2ea137.shadowBlur = _0x28a4c2 * 0.03),
             (_0x2ea137.fillStyle = _0x1c91a7["patch"]));
         }
-        (_0x51c727.beginPath(),
-          _0x51c727["ellipse"](_0x4a1523(0.25), _0x73daac(0.44), 0.13 * _0x28a4c2, 0.2 * _0x28a4c2, 0x0, 0x0, 0x7),
-          _0x51c727.fill(),
-          _0x4f5eed.beginPath(),
+        // Keymew: white on the face only; the body stays fur so the belly matches the legs.
+        (_0x4f5eed.beginPath(),
           _0x4f5eed.moveTo(_0x4a1523(_0x2f6dde[0x0][0x0]), _0x73daac(_0x2f6dde[0x0][0x1])),
           _0x4f5eed.bezierCurveTo(
             _0x4a1523(_0x2f6dde[0x1][0x0]),
