@@ -1,6 +1,6 @@
 {
   "project": "keymew",
-  "version": "0.2.11",
+  "version": "0.2.12",
   "updated": "2026-12-02",
   "legend": {
     "done": "implemented and verified",
@@ -81,7 +81,8 @@
     "release-v0.2.8": "building",
     "release-v0.2.9": "building",
     "release-v0.2.10": "building",
-    "release-v0.2.11": "building"
+    "release-v0.2.11": "building",
+    "release-v0.2.12": "building"
   },
   "resources-windows": {
     "idle-cpu-one-core": "4.4%",

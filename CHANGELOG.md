@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.12] - 2026-12-03
+
+- Two-colour cats wear a white chest bib instead of a full white belly, so the legs blend with the body.
+
 ## [0.2.11] - 2026-12-03
 
 - Back to the 0.2.9 look for two-colour cats (white muzzle and belly), with dark whiskers so they stand out on
