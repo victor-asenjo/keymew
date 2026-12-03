@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.14] - 2026-12-03
+
+- Two-colour cats get their white belly back, with the coloured neck between it and the white face.
+
 ## [0.2.13] - 2026-12-03
 
 - New "Socks" pattern in the coat editor: a plain coat with white paws only.
