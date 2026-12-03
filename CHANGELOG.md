@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.9] - 2026-12-03
+
+- The Orange & white and Gray & white cats now show their white face and chest on screen, as in their portraits;
+  Gray & white also gets its green eyes. Custom two-colour cats keep their white areas too.
+
 ## [0.2.8] - 2026-12-03
 
 - The White cat now has its odd eyes (blue and gold) on screen, as in its portrait and the coat editor.

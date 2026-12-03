@@ -1270,10 +1270,11 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
         {
           id: "gray-white",
           name: "灰白猫",
+          pattern: "bicolor",
           fur: "#77808b",
           patch: "#f8f6ef",
           line: "#3c4650",
-          eye: "#e0a63a",
+          eye: "#a3cf68",
           whisker: "#f4f4ee",
           stripe: "#77808b",
           inner: "#c59aa0",
@@ -1281,6 +1282,7 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
         {
           id: "orange-white",
           name: "橘白猫",
+          pattern: "tabby bicolor",
           fur: "#e9973f",
           patch: "#fbf3e4",
           line: "#7a4312",
@@ -2550,7 +2552,7 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
         return {
           id: "custom",
           name: "自定义",
-          pattern: _0x443098.startsWith("tabby") ? "tabby" : _0x443098 === "calico" ? "calico" : "",
+          pattern: _0x443098 === "tabbyWhite" ? "tabby bicolor" : _0x443098.startsWith("tabby") ? "tabby" : _0x443098 === "calico" ? "calico" : _0x443098 === "bicolor" ? "bicolor" : "",
           dark: _0x57c1b4,
           pale: _0x2608db,
           fur: _0x342b3c,

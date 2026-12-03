@@ -1,6 +1,6 @@
 [package]
 name = "keymew"
-version = "0.2.8"
+version = "0.2.9"
 description = "A free, open-source, private desktop cat that types along with you"
 authors = ["Keymew contributors"]
 license = "MIT"
