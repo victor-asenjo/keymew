@@ -89,12 +89,12 @@ export const COATS: readonly Coat[] = [
   {
     id: 'gray-white', name: { en: 'Gray & white', es: 'Gris y blanco' }, pattern: 'bicolor',
     base: '#7e8088', mark: '#62646c', mark2: '#62646c', white: '#fbf8f2',
-    eye: '#a3cf68', eye2: '#a3cf68', nose: '#ea9fa6',
+    eye: '#a3cf68', eye2: '#a3cf68', nose: '#ea9fa6', belly: true,
   },
   {
     id: 'orange-white', name: { en: 'Orange & white', es: 'Naranja y blanco' }, pattern: 'bicolor',
     base: '#ef9e55', mark: '#d4742f', mark2: '#d4742f', white: '#fbf8f2',
-    eye: '#cacc57', eye2: '#cacc57', nose: '#ea8d8c', stripes: true,
+    eye: '#cacc57', eye2: '#cacc57', nose: '#ea8d8c', stripes: true, belly: true,
   },
   {
     id: 'tortoiseshell', name: { en: 'Tortoiseshell', es: 'Carey' }, pattern: 'tortie',

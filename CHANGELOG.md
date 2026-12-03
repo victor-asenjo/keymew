@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.19] - 2026-12-03
+
+- Orange & white and Gray & white cats have the white belly.
+
 ## [0.2.18] - 2026-12-03
 
 - New "White belly" option in the coat editor: adds a white belly patch, closed at the bottom, to any custom coat.

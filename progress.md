@@ -75,3 +75,4 @@ Working log for Keymew 0.1. Machine-readable status: `implementation-status.json
 - 0.2.16: bicolor belly patch has no blur (face blaze keeps its soft edge).
 - 0.2.17: bicolor body has no white patch; belly = fur like the legs (owner's final pick), face keeps 0.2.9 blaze.
 - 0.2.18: custom-coat White belly toggle (Minimalist renderer only).
+- 0.2.19: orange-white and gray-white presets get the belly.

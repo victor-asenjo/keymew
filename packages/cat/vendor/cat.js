@@ -1279,7 +1279,7 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
         {
           id: "gray-white",
           name: "灰白猫",
-          pattern: "bicolor",
+          pattern: "bicolor belly",
           fur: "#77808b",
           patch: "#f8f6ef",
           line: "#3c4650",
@@ -1291,7 +1291,7 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
         {
           id: "orange-white",
           name: "橘白猫",
-          pattern: "tabby bicolor",
+          pattern: "tabby bicolor belly",
           fur: "#e9973f",
           patch: "#fbf3e4",
           line: "#7a4312",
