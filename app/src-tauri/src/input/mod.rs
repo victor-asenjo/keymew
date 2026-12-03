@@ -44,6 +44,7 @@ pub enum Raw {
     #[allow(dead_code)] // produced by the Linux evdev backend
     Motion { dx: f64, dy: f64 },
     /// A password field or other secure input has focus (true) or lost it.
+    #[cfg_attr(not(any(windows, target_os = "macos")), allow(dead_code))] // no detection on Linux
     Secure(bool),
 }
 

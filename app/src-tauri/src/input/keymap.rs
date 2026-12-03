@@ -147,6 +147,7 @@ fn set1(scan: u32) -> Option<&'static str> {
 
 /// Windows low-level keyboard hook: scan code + "extended" (E0 prefix) flag.
 /// `vk` is only used for the few keys whose scan codes are ambiguous.
+#[cfg_attr(not(windows), allow(dead_code))]
 pub fn from_windows(scan: u32, extended: bool, vk: u32) -> Option<&'static str> {
     match vk {
         0x90 => return Some("NumLock"),
