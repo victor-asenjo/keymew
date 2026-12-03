@@ -705,17 +705,31 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
         for (const _0x2ea137 of [_0x51c727, _0x4f5eed]) {
           (_0x2ea137.save(),
             (_0x2ea137.shadowColor = _0x1c91a7.patch),
-            (_0x2ea137.shadowBlur = _0x28a4c2 * 0.008),
+            (_0x2ea137.shadowBlur = _0x28a4c2 * 0.03),
             (_0x2ea137.fillStyle = _0x1c91a7["patch"]));
         }
-        // Face blaze: a triangle from between the eyes down to the chin, like the coat
-        // portrait, so the cheeks keep the fur colour under the white whiskers. The body
-        // stays plain fur so the legs read as one with it.
-        (_0x4f5eed.beginPath(),
-          _0x4f5eed.moveTo(_0x4a1523(0.25), _0x73daac(0.66)),
-          _0x4f5eed.quadraticCurveTo(_0x4a1523(0.3), _0x73daac(0.36), _0x4a1523(0.43), _0x73daac(-0.02)),
-          _0x4f5eed.lineTo(_0x4a1523(0.07), _0x73daac(-0.02)),
-          _0x4f5eed.quadraticCurveTo(_0x4a1523(0.2), _0x73daac(0.36), _0x4a1523(0.25), _0x73daac(0.66)),
+        (_0x51c727.beginPath(),
+          _0x51c727["ellipse"](_0x4a1523(0.25), _0x73daac(0.28), 0.15 * _0x28a4c2, 0.38 * _0x28a4c2, 0x0, 0x0, 0x7),
+          _0x51c727.fill(),
+          _0x4f5eed.beginPath(),
+          _0x4f5eed.moveTo(_0x4a1523(_0x2f6dde[0x0][0x0]), _0x73daac(_0x2f6dde[0x0][0x1])),
+          _0x4f5eed.bezierCurveTo(
+            _0x4a1523(_0x2f6dde[0x1][0x0]),
+            _0x73daac(_0x2f6dde[0x1][0x1]),
+            _0x4a1523(_0x2f6dde[0x2][0x0]),
+            _0x73daac(_0x2f6dde[0x2][0x1]),
+            _0x4a1523(_0x2f6dde[0x3][0x0]),
+            _0x73daac(_0x2f6dde[0x3][0x1]),
+          ),
+          _0x4f5eed.lineTo(_0x4a1523(_0x46581a[0x3][0x0]), _0x73daac(_0x46581a[0x3][0x1])),
+          _0x4f5eed.bezierCurveTo(
+            _0x4a1523(_0x46581a[0x2][0x0]),
+            _0x73daac(_0x46581a[0x2][0x1]),
+            _0x4a1523(_0x46581a[0x1][0x0]),
+            _0x73daac(_0x46581a[0x1][0x1]),
+            _0x4a1523(_0x46581a[0x0][0x0]),
+            _0x73daac(_0x46581a[0x0][0x1]),
+          ),
           _0x4f5eed.fill());
         for (const _0x4385f2 of [_0x51c727, _0x4f5eed]) _0x4385f2.restore();
       }
@@ -1261,7 +1275,7 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
           patch: "#f8f6ef",
           line: "#3c4650",
           eye: "#a3cf68",
-          whisker: "#f4f4ee",
+          whisker: "#3c4650",
           stripe: "#77808b",
           inner: "#c59aa0",
         },
@@ -1273,7 +1287,7 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
           patch: "#fbf3e4",
           line: "#7a4312",
           eye: "#cacc57",
-          whisker: "#fffaf0",
+          whisker: "#7a4312",
           stripe: "#c8692c",
           inner: "#efb0a0",
         },
@@ -2554,7 +2568,7 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
           pupil: _0x3eaadc(_0x5499c7.pupilLeft, "#0b0b0b"),
           pupil2: _0x3eaadc(_0x5499c7.pupilRight, _0x3eaadc(_0x5499c7["pupilLeft"], "#0b0b0b")),
           line: _0x2608db ? "#8a8676" : _0x57c1b4 ? "#8b8f86" : _0x67f11c(_0x342b3c, 0.4),
-          whisker: _0x2608db ? "#b5b1a2" : "#f4f4ee",
+          whisker: _0x2608db ? "#b5b1a2" : _0x443098 === "bicolor" || _0x443098 === "tabbyWhite" ? _0x67f11c(_0x342b3c, 0.4) : "#f4f4ee",
           whiskerOut: _0x2608db ? "#b5b1a2" : _0x57c1b4 ? _0x342b3c : undefined,
         };
       },

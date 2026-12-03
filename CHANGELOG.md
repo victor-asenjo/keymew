@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.2.11] - 2026-12-03
+
+- Back to the 0.2.9 look for two-colour cats (white muzzle and belly), with dark whiskers so they stand out on
+  the white face.
+
 ## [0.2.10] - 2026-12-03
 
 - Two-colour cats (Orange & white, Gray & white, custom) have a triangular white blaze from between the eyes to
