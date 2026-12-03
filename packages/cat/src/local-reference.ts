@@ -4,6 +4,8 @@ export interface LocalReferenceRenderer {
   setInput(keys: Set<string>, buttons: Set<string>): void;
   setOptions(options: Record<string, unknown>): void;
   fastForwardToSleep(): void;
+  mouseMoved?(): void;
+  pointerMoved?(x: number, y: number): void;
   /** Start a pat at a point over the canvas (-1..1 on both axes); true if it hit the cat. */
   petAt?(x: number, y: number): boolean;
   releasePet?(): void;

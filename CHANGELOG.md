@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.22] - 2026-12-03
+
+- Desktop pointer movement now drives the 3D cat's gaze and mouse animation across the screen.
+
 ## [0.2.21] - 2026-12-03
 
 - Mouse movement and eye tracking now update at the same rate everywhere on screen.

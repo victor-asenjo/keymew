@@ -75,6 +75,50 @@ describe('brain retention', () => {
 });
 
 describe('rendered cat', () => {
+  it('forwards desktop pointer positions to the 3D renderer', () => {
+    const originalCreateCat = window.createCat;
+    const host = document.createElement('div');
+    const pointerPositions: Array<[number, number]> = [];
+    const windowPositions: Array<[number, number]> = [];
+    let mouseMoves = 0;
+    const renderer = {
+      setInput() {},
+      setOptions() {},
+      fastForwardToSleep() {},
+      pointerMoved(x: number, y: number) {
+        pointerPositions.push([x, y]);
+      },
+      mouseMoved() {
+        mouseMoves++;
+      },
+      destroy() {},
+    };
+    window.createCat = (target) => {
+      target.appendChild(document.createElement('canvas'));
+      return renderer;
+    };
+    const onPointerMove = (event: PointerEvent) => {
+      windowPositions.push([event.clientX, event.clientY]);
+    };
+    window.addEventListener('pointermove', onPointerMove);
+    document.body.appendChild(host);
+    let cat: Cat | undefined;
+    try {
+      cat = new Cat(host, { autoStart: false, random: rnd });
+      cat.externalPointerMove(800, 450);
+      cat.externalPointerMove(950, 520, false);
+
+      expect(pointerPositions).toEqual([[800, 450], [950, 520]]);
+      expect(windowPositions).toEqual([[800, 450]]);
+      expect(mouseMoves).toBe(1);
+    } finally {
+      cat?.destroy();
+      window.removeEventListener('pointermove', onPointerMove);
+      window.createCat = originalCreateCat;
+      host.remove();
+    }
+  });
+
   it('removes key-name chips from the DOM after their animation', () => {
     const host = document.createElement('div');
     document.body.appendChild(host);

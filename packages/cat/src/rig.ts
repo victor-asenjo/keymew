@@ -668,6 +668,24 @@ export class CatRig {
     this.referenceRenderer?.setInput(new Set(this.referenceKeys), new Set(this.referenceButtons));
   }
 
+  externalPointerMove(clientX: number, clientY: number, eyeFollow: boolean, buttons: number) {
+    const renderer = this.referenceRenderer;
+    if (!renderer) return;
+    renderer.pointerMoved?.(clientX, clientY);
+    if (eyeFollow) {
+      window.dispatchEvent(new PointerEvent('pointermove', {
+        clientX,
+        clientY,
+        pointerId: 1,
+        pointerType: 'mouse',
+        isPrimary: true,
+        buttons,
+      }));
+    } else {
+      renderer.mouseMoved?.();
+    }
+  }
+
   sleepNow() {
     this.referenceRenderer?.fastForwardToSleep();
   }

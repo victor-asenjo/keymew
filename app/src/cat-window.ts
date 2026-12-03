@@ -71,6 +71,7 @@ async function main() {
   };
 
   const onPointer = (x: number, y: number) => {
+    cat.externalPointerMove(x, y, settings.eyeFollow);
     if (settings.eyeFollow) cat.pointerClient(x, y);
     else cat.mouseDelta(last ? x - last.x : 0, last ? y - last.y : 0);
     last = { x, y };
@@ -83,14 +84,14 @@ async function main() {
   // Raw devices (Wayland) give motion without a position: move a virtual pointer.
   const onMotion = (dx: number, dy: number) => {
     cat.mouseDelta(dx, dy);
-    if (!settings.eyeFollow) return;
     const cx = innerWidth / 2;
     const cy = innerHeight / 3;
     virtual = {
       x: Math.max(-900, Math.min(900, virtual.x * 0.98 + dx * 1.5)),
       y: Math.max(-700, Math.min(700, virtual.y * 0.98 + dy * 1.5)),
     };
-    cat.pointerClient(cx + virtual.x, cy + virtual.y);
+    cat.externalPointerMove(cx + virtual.x, cy + virtual.y, settings.eyeFollow);
+    if (settings.eyeFollow) cat.pointerClient(cx + virtual.x, cy + virtual.y);
   };
 
   const handle = (m: InputMsg) => {

@@ -136,6 +136,11 @@ export class Cat {
     if (pt) this.pointerScene(pt.x, pt.y, activity);
   }
 
+  /** Forward desktop-hook pointer movement to the 3D renderer, which listens on window. */
+  externalPointerMove(clientX: number, clientY: number, eyeFollow = true) {
+    this.rig.externalPointerMove(clientX, clientY, eyeFollow, this.brain.patting ? 1 : 0);
+  }
+
   pointerScene(x: number, y: number, activity = true) {
     this.brain.pointerAt(x, y, performance.now(), activity);
     if (activity) this.kick();
