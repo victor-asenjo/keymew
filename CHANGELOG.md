@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.15] - 2026-12-03
+
+- Two-colour cats: the white belly patch sits between a coloured neck and a coloured bottom, so the legs blend in.
+
 ## [0.2.14] - 2026-12-03
 
 - Two-colour cats get their white belly back, with the coloured neck between it and the white face.
