@@ -7,13 +7,14 @@ export type Pattern =
   | 'tabby'
   | 'tuxedo'
   | 'bicolor'
+  | 'socks'
   | 'calico'
   | 'tortie'
   | 'point'
   | 'spotted';
 
 export const PATTERNS: readonly Pattern[] = [
-  'solid', 'tabby', 'tuxedo', 'bicolor', 'calico', 'tortie', 'point', 'spotted',
+  'solid', 'tabby', 'tuxedo', 'bicolor', 'socks', 'calico', 'tortie', 'point', 'spotted',
 ];
 
 export interface Coat {

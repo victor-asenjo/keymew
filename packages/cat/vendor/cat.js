@@ -2546,7 +2546,7 @@ function _0x3c37(){const _0x348f8c=['#5c8a3a','#c26a1f','setIndex','Orthographic
           _0x57c1b4 = _0x461905 < 0.08,
           _0x2608db = _0x461905 > 0.7,
           _0x1787d1 =
-            _0x443098 === "bicolor" || _0x443098 === "tabbyWhite"
+            _0x443098 === "bicolor" || _0x443098 === "tabbyWhite" || _0x443098 === "socks"
               ? _0x3eaadc(_0x5499c7["white"], "#f8f6ef")
               : _0x342b3c;
         return {

@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.13] - 2026-12-03
+
+- New "Socks" pattern in the coat editor: a plain coat with white paws only.
+
 ## [0.2.12] - 2026-12-03
 
 - Two-colour cats wear a white chest bib instead of a full white belly, so the legs blend with the body.

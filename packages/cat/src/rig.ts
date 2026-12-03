@@ -819,7 +819,7 @@ export class CatRig {
 
   private sockColor(): string | null {
     const c = this.coat;
-    if (c.pattern === 'tuxedo' || c.pattern === 'bicolor') return c.white;
+    if (c.pattern === 'tuxedo' || c.pattern === 'bicolor' || c.pattern === 'socks') return c.white;
     if (c.pattern === 'point') return c.mark;
     return null;
   }

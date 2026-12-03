@@ -43,7 +43,9 @@ const COAT_PRESETS: Record<string, string> = {
 function customCoat(coat: Coat) {
   const pattern = coat.pattern === 'tuxedo' || coat.pattern === 'bicolor'
     ? 'bicolor'
-    : coat.pattern === 'tortie'
+    : coat.pattern === 'socks'
+      ? 'socks'
+      : coat.pattern === 'tortie'
       ? 'calico'
       : coat.pattern;
   return {

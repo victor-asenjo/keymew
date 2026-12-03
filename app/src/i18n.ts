@@ -21,7 +21,7 @@ const en = {
   mixYourOwn: 'Mix your own',
   pattern: 'Pattern',
   patterns: {
-    solid: 'Solid', tabby: 'Tabby', tuxedo: 'Tuxedo', bicolor: 'Bicolour', calico: 'Calico',
+    solid: 'Solid', tabby: 'Tabby', tuxedo: 'Tuxedo', bicolor: 'Bicolour', socks: 'Socks', calico: 'Calico',
     tortie: 'Tortoiseshell', point: 'Colourpoint', spotted: 'Spotted',
   },
   fur: 'Fur', markings: 'Markings', patch: 'Second patch', whites: 'White parts', eyes: 'Eyes', eye2: 'Other eye', nose: 'Nose',
@@ -105,7 +105,7 @@ const es: Dict = {
   mixYourOwn: 'Crea el tuyo',
   pattern: 'Patrón',
   patterns: {
-    solid: 'Liso', tabby: 'Atigrado', tuxedo: 'Esmoquin', bicolor: 'Bicolor', calico: 'Calicó',
+    solid: 'Liso', tabby: 'Atigrado', tuxedo: 'Esmoquin', bicolor: 'Bicolor', socks: 'Calcetines', calico: 'Calicó',
     tortie: 'Carey', point: 'Colorpoint', spotted: 'Moteado',
   },
   fur: 'Pelo', markings: 'Marcas', patch: 'Segunda mancha', whites: 'Zonas blancas', eyes: 'Ojos', eye2: 'El otro ojo', nose: 'Nariz',

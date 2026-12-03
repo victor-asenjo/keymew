@@ -69,3 +69,4 @@ Working log for Keymew 0.1. Machine-readable status: `implementation-status.json
 - 0.2.10: bicolor paints only a triangular face blaze (head canvas is the 2nd one); body stays plain fur.
 - 0.2.11: reverted 0.2.10 blaze (owner preferred 0.2.9); bicolor whiskers use the line colour for contrast.
 - 0.2.12: bicolor belly ellipse shrunk to a chest bib.
+- 0.2.13: Socks pattern (custom coats): plain body, white paws.
